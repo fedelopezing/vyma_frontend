@@ -1,44 +1,36 @@
 'use server';
 
-import { api } from "@/lib/axios";
-import { isAxiosError } from "axios";
-import {signIn} from "@/@core";
-
+import { AuthError } from 'next-auth';
+import {signIn, signOut} from "@/lib/auth";
+import {LoginFormData} from "@/@core";
 
 export async function authenticate(
     prevState: string | undefined,
-    formData: FormData
+    formData: LoginFormData,
 ) {
   try {
-    const credentials = Object.fromEntries(formData);
     const result = await signIn('credentials', {
-      ...credentials,
+      ...formData,
       redirect: false,
     });
-
-    // Verifier to check if the credentials are valid
-    if (result?.error) {
-      throw new Error(result.error || 'Error desconocido durante la autenticación');
-    }
 
     return 'success';
 
   } catch (error) {
-    return 'CredentialsSignin';
-  }
-}
-
-
-const login = async (data: { email: string; password: string }) => {
-  try {
-    const response = await api.post('/login', data);
-    return response.data;
-
-  } catch (error) {
-    if (isAxiosError(error)) {
-      throw new Error(error.response?.data.message || 'Error del servidor, por favor intenta mas tarde');
+    console.error(error)
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case 'CredentialsSignin':
+          return 'Invalid credentials.';
+        default:
+          return 'Something went wrong.';
+      }
     }
+    throw error;
   }
 }
 
-export { login };
+export const logout = async () => {
+  console.log('logout');
+  await signOut({ redirectTo: '/login' });
+}

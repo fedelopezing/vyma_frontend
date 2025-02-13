@@ -1,8 +1,8 @@
 //types
-export {LoginSchema} from "@/@core/types/auth.types";
+export { LoginSchema, type LoginFormData } from "@/@core/types/auth.types";
 
-//actions
-export * from './actions/auth/auth.actions';
+// actions
+// export { authenticate, login } from './actions/auth/auth.actions';
 
-//config
-export * from './config/auth.config';
+// config
+// export { authConfig, signIn, signOut, auth, handlers } from './config/auth.config';

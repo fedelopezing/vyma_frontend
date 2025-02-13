@@ -29,6 +29,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import {logout} from "@/@core/actions/auth/auth.actions";
 
 export function NavUser({user}: {
   user: {
@@ -100,7 +101,7 @@ export function NavUser({user}: {
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator/>
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={logout}>
                 <LogOut/>
                 Log out
               </DropdownMenuItem>

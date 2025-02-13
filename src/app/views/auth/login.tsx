@@ -18,15 +18,18 @@ import {
   FormLabel,
   FormMessage
 } from "@/components/ui/form";
-// import {useRouter} from "next/navigation";
-// import {authenticate} from "@/@core";
-// import {LoginFormData, LoginSchema} from "@/@core/types/auth.types";
+
+import { authenticate } from '@/@core/actions/auth/auth.actions';
+
 
 import Image from "next/image";
-import {LoginSchema} from "@/@core";
 import {ButtonLoader} from "@/components/ui/button-loader";
+import {LoginFormData, LoginSchema} from "@/@core";
+import { useRouter } from 'next/navigation';
 
 const LoginView = () => {
+  const router = useRouter();
+
   // Define the form
   const form = useForm({
     resolver: zodResolver(LoginSchema),
@@ -36,9 +39,14 @@ const LoginView = () => {
     },
   });
 
-  const onSubmit = async (data: any) => {
-    console.log(data);
-    toast.success('Login exitoso');
+  const onSubmit = async (data: LoginFormData) => {
+    const result = await authenticate(undefined, data);
+    if (result === "success") {
+      toast.success("Inicio de sesión exitoso"); // Muestra un mensaje de éxito
+      router.push("/dashboard"); // Redirige al dashboard
+    } else {
+      toast.error(result); // Muestra un mensaje de error
+    }
   };
 
 
