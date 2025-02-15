@@ -1,7 +1,8 @@
-import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
+import NextAuth from 'next-auth';
 import { z } from 'zod';
-import {authConfig} from "@/@core/config/auth.config";
+
+import {authConfig} from "@/@core";
 
 export const { auth, signIn, signOut } = NextAuth({
   ...authConfig,

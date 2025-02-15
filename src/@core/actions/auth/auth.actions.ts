@@ -1,8 +1,9 @@
 'use server';
 
 import { AuthError } from 'next-auth';
-import {signIn, signOut} from "@/lib/auth";
+
 import {LoginFormData} from "@/@core";
+import {signIn, signOut} from "@/lib";
 
 export async function authenticate(
     prevState: string | undefined,
@@ -31,6 +32,5 @@ export async function authenticate(
 }
 
 export const logout = async () => {
-  console.log('logout');
   await signOut({ redirectTo: '/login' });
 }

@@ -2,7 +2,7 @@
 export { LoginSchema, type LoginFormData } from "@/@core/types/auth.types";
 
 // actions
-// export { authenticate, login } from './actions/auth/auth.actions';
+export { authenticate, logout } from './actions/auth/auth.actions';
 
 // config
-// export { authConfig, signIn, signOut, auth, handlers } from './config/auth.config';
+export { authConfig } from './config/auth.config';

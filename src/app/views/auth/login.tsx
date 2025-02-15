@@ -1,8 +1,9 @@
 'use client';
 
 // Libraries
+import Image from "next/image";
 import {toast} from "react-toastify";
-// import { ButtonLoader } from "@/components";
+import {useRouter} from 'next/navigation';
 
 // Zod
 import {zodResolver} from "@hookform/resolvers/zod";
@@ -19,13 +20,10 @@ import {
   FormMessage
 } from "@/components/ui/form";
 
-import { authenticate } from '@/@core/actions/auth/auth.actions';
-
-
-import Image from "next/image";
+// Components
 import {ButtonLoader} from "@/components/ui/button-loader";
-import {LoginFormData, LoginSchema} from "@/@core";
-import { useRouter } from 'next/navigation';
+import {authenticate, LoginFormData, LoginSchema} from "@/@core";
+
 
 const LoginView = () => {
   const router = useRouter();
