@@ -40,10 +40,10 @@ const LoginView = () => {
   const onSubmit = async (data: LoginFormData) => {
     const result = await authenticate(undefined, data);
     if (result === "success") {
-      toast.success("Inicio de sesión exitoso"); // Muestra un mensaje de éxito
-      router.push("/dashboard"); // Redirige al dashboard
+      toast.success("Inicio de sesión exitoso");
+      router.push("/dashboard");
     } else {
-      toast.error(result); // Muestra un mensaje de error
+      toast.error(result);
     }
   };
 
