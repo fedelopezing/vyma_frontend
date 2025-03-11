@@ -29,10 +29,10 @@ export const authConfig = {
 
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnDashboard = nextUrl.pathname.startsWith("/dashboard");
+      const isOnDashboard = nextUrl.pathname.startsWith("/admin");
 
       if (isOnDashboard) return isLoggedIn;
-      if (isLoggedIn) return Response.redirect(new URL("/dashboard", nextUrl));
+      if (isLoggedIn) return Response.redirect(new URL("/admin/calendario", nextUrl));
       return true;
     },
   },

@@ -5,9 +5,10 @@ export {
   type User,
   type Auth,
 } from "@/@core/types/auth.types";
+export {type MenuItemType} from '@/@core/types/menu-item.type';
 
 // actions
-export {authenticate, logout, login} from './actions/auth/auth.actions';
+export {authenticate, logout} from './actions/auth/auth.actions';
 
 // config
 export {authConfig} from './config/auth.config';

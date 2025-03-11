@@ -1,24 +1,23 @@
 import Credentials from 'next-auth/providers/credentials';
 import NextAuth from 'next-auth';
-import { z } from 'zod';
 
-import {authConfig, login} from "@/@core";
+import {authConfig} from "@/@core";
+import {isAxiosError} from "axios";
+import {api} from "@/lib/axios";
 
 export const { auth, signIn, signOut } = NextAuth({
   ...authConfig,
   providers: [
     Credentials({
       async authorize(credentials) {
-        const parsedCredentials = z
-          .object({ email: z.string().email(), password: z.string().min(6) })
-          .safeParse(credentials);
+        try {
+          const response = await api.post('/auth/login', {email: credentials.email, password: credentials.password});
+          return response.data;
 
-        if (!parsedCredentials.success) return null;
-
-        const response = await login(parsedCredentials.data);
-        if (!response) return null;
-
-        return response;
+        }catch (error) {
+          const message = isAxiosError(error) ? error.response?.data.message : 'Error del servidor, por favor intenta más tarde';
+          throw new Error(message);
+        }
       },
     }),
   ]

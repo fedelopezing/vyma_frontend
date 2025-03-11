@@ -6,8 +6,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -87,4 +85,12 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.title {
+  @apply text-2xl font-semibold;
+}
+
+.btn-primary{
+  @apply font-semibold;
 }
