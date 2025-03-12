@@ -80,7 +80,7 @@ const data = {
         },
         {
           title: "Servicios",
-          url: "#",
+          url: "/admin/configuraciones/servicios",
         },
         {
           title: "Quantum",
