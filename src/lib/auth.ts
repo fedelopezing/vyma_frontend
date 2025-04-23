@@ -1,9 +1,9 @@
 import Credentials from 'next-auth/providers/credentials';
 import NextAuth from 'next-auth';
 
-import {authConfig} from "@/@core";
 import {isAxiosError} from "axios";
 import {api} from "@/lib/axios";
+import {authConfig} from "@/@core/config/auth.config";
 
 export const { auth, signIn, signOut } = NextAuth({
   ...authConfig,

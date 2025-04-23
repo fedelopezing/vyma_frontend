@@ -1,5 +1,7 @@
-export {getSession, getCurrentUser, getToken} from "@/lib/session";
+// export {getSession, getCurrentUser, getToken} from "@/lib/session";
+
+export {formatCurrency} from "@/lib/utils";
 
 export {api} from "@/lib/axios";
 
-export {auth, signIn, signOut} from '@/lib/auth';
+export {signIn, signOut} from '@/lib/auth';

@@ -13,5 +13,5 @@ export {authenticate, logout} from './actions/auth/auth.actions';
 export {getServices} from './actions/admin/config/services.actions';
 
 // config
-export {authConfig} from './config/auth.config';
+// export {authConfig} from './config/auth.config';
 

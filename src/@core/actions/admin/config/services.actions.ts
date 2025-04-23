@@ -1,13 +1,12 @@
 import {api} from "@/lib";
 
-const getServices = async (name = '') => {
+const getServices = async (searchTerm = '') => {
   try {
-    const response = await api.get(`/services?name=${name}`);
+    const response = await api.get(`/services?name=${searchTerm}`);
     return response.data;
-
   } catch (error) {
-    console.error(error);
+    throw error instanceof Error ? error : new Error(String(error));
   }
-}
+};
 
 export {getServices}
