@@ -2,9 +2,10 @@ import axios from "axios";
 
 // Rutas públicas que no requieren autenticación
 const publicRoutes = ["/login", "/register"];
+const url = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3100";
 
 const api = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api/v1`,
+  baseURL: `${url}/api/v1`,
   headers: { "Content-Type": "application/json" },
 });
 

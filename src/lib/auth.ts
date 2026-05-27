@@ -10,8 +10,10 @@ export const { auth, signIn, signOut } = NextAuth({
   providers: [
     Credentials({
       async authorize(credentials) {
+        console.log('credentials', credentials);
         try {
           const response = await api.post('/auth/login', {email: credentials.email, password: credentials.password});
+          console.log('response', response.data);
           return response.data;
 
         }catch (error) {
