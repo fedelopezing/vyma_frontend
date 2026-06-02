@@ -1,73 +1,117 @@
-# [PROJECT_NAME] Constitution
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: 1.0.0 → 2.0.0 (MAJOR — Testing principle redefined from "no tests" to "TDD for critical components")
 
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+Modified principles:
+  - II. No Testing → II. Selective TDD (BREAKING redefinition)
+
+Added sections:
+  - Technology Stack (pinned versions from package.json)
+
+Removed sections:
+  - None
+
+Templates requiring updates:
+  ✅ plan-template.md — "Testing" field updated to reflect "TDD for critical components" guidance
+  ✅ tasks-template.md — Tests are OPTIONAL per template; TDD tasks MUST be added for critical components
+  ✅ spec-template.md — No change required; already supports optional testing per user story
+
+Follow-up TODOs:
+  - None. All placeholders resolved.
+-->
+
+# vyma-frontend Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
+### I. Clean Code
 
-<!-- Example: I. Library-First -->
+Code MUST be readable, maintainable, and purposefully structured at all times.
 
-[PRINCIPLE_1_DESCRIPTION]
+- Every function, component, and module MUST have a single, clear responsibility.
+- Naming MUST be explicit and self-documenting; abbreviations are forbidden.
+- Code duplication MUST be eliminated by extracting shared logic into reusable hooks, utilities, or components.
+- `any` typing is strictly forbidden in TypeScript. All types MUST be explicit and match API contracts.
+- Dead code, commented-out blocks, and unused imports MUST NOT be committed to the repository.
 
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### II. Selective TDD (NON-NEGOTIABLE — SUPERSEDES ALL OTHER GUIDANCE)
 
-### [PRINCIPLE_2_NAME]
+TDD MUST be applied to critical and complex components. It MUST NOT be applied indiscriminately to all code.
 
-<!-- Example: II. CLI Interface -->
+- **Critical components** requiring TDD: custom hooks encapsulating business logic, data-fetching layers,
+  form validation schemas (Zod), and shared utility functions.
+- **Non-critical components** (simple presentational UI, layout wrappers, static pages) MUST NOT have tests
+  written for them unless they contain conditional logic.
+- The Red-Green-Refactor cycle MUST be followed for all TDD tasks: write a failing test → implement until
+  it passes → refactor.
+- Tests MUST be written and confirmed failing BEFORE the implementation is written.
+- This principle supersedes any prior guidance stating "no tests". TDD is now mandatory for
+  critical components as defined above.
 
-[PRINCIPLE_2_DESCRIPTION]
+### III. Simple UX & Responsive Design
 
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every user interface MUST be simple, intuitive, and fully responsive across all device sizes.
 
-### [PRINCIPLE_3_NAME]
+- UI MUST follow a mobile-first approach. Breakpoints MUST use Tailwind CSS responsive prefixes (`sm:`, `md:`, `lg:`).
+- Component interactions MUST be discoverable without documentation; affordances must be visually obvious.
+- Loading states (skeletons/spinners), error states (toasts/error boundaries), and empty states MUST be
+  defined for every asynchronous component.
+- Accessibility (A11y): semantic HTML and ARIA attributes MUST be used where native elements are insufficient.
+- Visual hierarchy MUST guide the user's attention; avoid cluttered or information-dense layouts.
 
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
+### IV. Minimal Dependencies
 
-[PRINCIPLE_3_DESCRIPTION]
+External dependencies MUST be justified by a clear need that cannot be addressed with native platform APIs
+or existing approved packages.
 
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Before adding a dependency, the team MUST confirm it cannot be achieved with already-installed packages.
+- Dependencies MUST be pinned to the versions defined in `package.json` and MUST NOT be upgraded without
+  a documented rationale and validation.
+- Packages added for development convenience only MUST be placed in `devDependencies`.
+- Transitive dependency risk MUST be evaluated before adding any new package to production dependencies.
 
-### [PRINCIPLE_4_NAME]
+### V. Separation of Concerns
 
-<!-- Example: IV. Integration Testing -->
+Business logic, data fetching, state management, and UI rendering MUST be fully decoupled into distinct layers.
 
-[PRINCIPLE_4_DESCRIPTION]
+- **Remote State**: TanStack React Query MUST be used for all server state, caching, and synchronization.
+  Remote data MUST NOT be duplicated into local `useState` or global stores.
+- **Form Handling**: All forms MUST use React Hook Form for state and Zod for client-side validation.
+- **UI Layer**: Presentational components MUST be stateless where possible, receiving data and callbacks
+  via props. Business logic MUST live in custom hooks.
+- **Page/Layout Layer**: Pages under `app/` MUST act as thin orchestrators; they MUST NOT contain
+  inline business logic.
 
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## Technology Stack
 
-### [PRINCIPLE_5_NAME]
+All development MUST use the exact versions pinned in `package.json`. No upgrades without explicit approval.
 
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
+| Technology    | Version   | Source              |
+|---------------|-----------|---------------------|
+| Next.js       | 15.1.6    | `next`              |
+| React         | 19.0.0    | `react`             |
+| Tailwind CSS  | 3.4.1     | `tailwindcss`       |
+| TypeScript    | ^5        | `typescript`        |
+| React Query   | ^5.67.3   | `@tanstack/react-query` |
+| React HookForm| ^7.54.2   | `react-hook-form`   |
+| Zod           | ^3.24.1   | `zod`               |
 
-[PRINCIPLE_5_DESCRIPTION]
-
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-## [SECTION_2_NAME]
-
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: Pinning versions ensures reproducibility, prevents unexpected breaking changes, and keeps the
+team aligned on a single, tested baseline.
 
 ## Governance
 
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the supreme authority for all architectural and development decisions in the
+`vyma-frontend` project. It supersedes all other guidance, including linter defaults, framework
+recommendations, and third-party tooling opinions.
 
-[GOVERNANCE_RULES]
+- **Amendment procedure**: Any principle change MUST be proposed as a constitution amendment, versioned
+  semantically, and documented with a rationale before being applied.
+- **Versioning policy**: MAJOR = breaking redefinition; MINOR = new principle or section; PATCH = wording fix.
+- **Compliance**: All pull requests MUST be reviewed against this constitution. Non-compliant code MUST
+  NOT be merged.
+- **Runtime guidance**: See `.agents/rules/frontend-tech-lead.md` for detailed architectural patterns
+  and review protocols.
 
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 2.0.0 | **Ratified**: 2026-06-02 | **Last Amended**: 2026-06-02
