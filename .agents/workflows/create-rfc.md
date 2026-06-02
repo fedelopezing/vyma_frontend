@@ -18,13 +18,13 @@ Iteración: Si las respuestas generan nuevas dependencias críticas de UI, el ag
 Instrucción de apoyo: "Todas mis respuestas están arriba. Ahora sí, genera el RFC Arquitectónico de Frontend inicial siguiendo la estructura de tu configuración."
 
 Fase 3: Generación del Borrador del RFC (Drafting)
-El agente crea el documento técnico (RFC - Request For Comments) enfocado en la interfaz.
+El agente crea el documento técnico (RFC - Request For Comments) enfocado exclusivamente en la interfaz de Administración (Backoffice).
 Acción del Agente: Produce un documento técnico estructurado que incluye:
-- Rutas de Next.js afectadas y paradigma de renderizado (Server Components vs Client Components).
-- Diagrama o árbol de jerarquía de componentes.
+- Rutas de Next.js afectadas y paradigma de renderizado para el panel admin (Server Components vs Client Components).
+- Diagrama o árbol de jerarquía de componentes (Listados, Formularios, Tablas, etc.).
 - Estructura de Interfaces (Typescript) y Props.
-- Estrategia para el fetching de datos y gestión de estado.
-Acción del Usuario (Revisión): Lees y evalúas la propuesta técnica de componentes y estado.
+- Estrategia para el fetching de datos protegidos (con JWT) y gestión de estado.
+Acción del Usuario (Revisión): Lees y evalúas la propuesta técnica de componentes y estado para la herramienta administrativa.
 
 Fase 4: Iteración y Refinamiento (Review)
 Aquí refinas la propuesta para que se adapte al estándar del proyecto.
