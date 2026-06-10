@@ -1,10 +1,10 @@
-'use client';
-import {useEffect} from "react";
-import {DashboardView} from "@/app/views/admin/dashboard";
-import {useBreadcrumb} from "@/contexts/breadcrumb-context";
+"use client";
+import { useEffect } from "react";
+import { DashboardView } from "@/app/views/admin/dashboard";
+import { useBreadcrumb } from "@/contexts/breadcrumb-context";
 
 const DashboardPage = () => {
-  const {setItems} = useBreadcrumb();
+  const { setItems } = useBreadcrumb();
 
   useEffect(() => {
     setItems([
@@ -13,7 +13,7 @@ const DashboardPage = () => {
     ]);
   }, [setItems]);
 
-  return <DashboardView/>
-}
+  return <DashboardView />;
+};
 
 export default DashboardPage;

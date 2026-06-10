@@ -1,10 +1,10 @@
-'use client';
-import {useEffect} from "react";
-import {useBreadcrumb} from "@/contexts/breadcrumb-context";
-import {ProfessionalsView} from "@/app/views/configuration/professionals";
+"use client";
+import { useEffect } from "react";
+import { useBreadcrumb } from "@/contexts/breadcrumb-context";
+import { ProfessionalsView } from "@/app/views/configuration/professionals";
 
 const ProfessionalsPage = () => {
-  const {setItems} = useBreadcrumb();
+  const { setItems } = useBreadcrumb();
 
   useEffect(() => {
     setItems([
@@ -13,9 +13,7 @@ const ProfessionalsPage = () => {
     ]);
   }, [setItems]);
 
-  return (
-      <ProfessionalsView/>
-  );
-}
+  return <ProfessionalsView />;
+};
 
 export default ProfessionalsPage;

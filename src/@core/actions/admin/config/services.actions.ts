@@ -1,6 +1,6 @@
-import {api} from "@/lib";
+import { api } from "@/lib";
 
-const getServices = async (searchTerm = '') => {
+const getServices = async (searchTerm = "") => {
   try {
     const response = await api.get(`/services?name=${searchTerm}`);
     return response.data;
@@ -9,4 +9,4 @@ const getServices = async (searchTerm = '') => {
   }
 };
 
-export {getServices}
+export { getServices };

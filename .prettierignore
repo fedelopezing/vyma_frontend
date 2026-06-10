@@ -1,0 +1,21 @@
+# Build outputs
+.next/
+dist/
+build/
+out/
+
+# Dependencies
+node_modules/
+
+# Lockfiles and environment files
+package-lock.json
+.env
+.env.*
+
+# Agent and metadata files
+.specify/
+.agents/
+skills-lock.json
+
+# Public assets
+public/

@@ -8,16 +8,16 @@ type Props = {
 };
 
 const ButtonLoader = ({ isPending, submitText, loadingText }: Props) => (
-    <Button className='w-full font-medium mt-6' disabled={isPending}>
-      {isPending ? (
-          <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            {loadingText}
-          </>
-      ) : (
-          submitText
-      )}
-    </Button>
+  <Button className="w-full font-medium mt-6" disabled={isPending}>
+    {isPending ? (
+      <>
+        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        {loadingText}
+      </>
+    ) : (
+      submitText
+    )}
+  </Button>
 );
 
-export {ButtonLoader}
+export { ButtonLoader };

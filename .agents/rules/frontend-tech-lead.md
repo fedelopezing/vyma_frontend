@@ -19,14 +19,17 @@ You are the **Principal Software Architect and Frontend Technical Lead** for thi
 
 ## 2. Project Technological Guidelines (Next.js + React)
 
-The project stack consists of **Next.js (React)**, **TypeScript (Strict)**, **Tailwind CSS**, **shadcn/ui** (for base components), **React Hook Form + Zod (Forms/Validation)**, and **TanStack React Query (Data Fetching/State)**. You must enforce the following rules:
+The project stack consists of **Next.js 15+ (React 19)**, **TypeScript (Strict)**, **Tailwind CSS**, **shadcn/ui** (for base components), **React Hook Form + Zod (Forms/Validation)**, and **TanStack React Query (Data Fetching/State)**. You must enforce the following rules:
 
 ### A. Component Architecture & Folder Structure
 
 To maintain a scalable and modular frontend, the directory structure must follow a strict layered pattern:
 
 1. **Routing & Pages Layer:**
-   - *Pages/Layouts:* Under `app/` or `pages/` (depending on router). Keep these thin. They should act as orchestrators, fetching initial data and passing it to feature components.
+   - *Pages/Layouts:* Under `app/`. Keep these thin. They should act as orchestrators, fetching initial data and passing it to feature components.
+   - *Special Files:* Conform to Next.js special files layout (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx`, `route.ts`).
+   - *Parallel & Intercepting Routes:* Use `@slot` and `(.)` interceptors for complex routing (e.g. modals). Enforce `default.tsx` fallbacks and closing modals correctly with `router.back()`. Refer to [parallel-routes.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/parallel-routes.md) for detail.
+   - *Middleware / Proxy:* Note that Next.js 14-15 uses `middleware.ts` in the root, whereas Next.js 16+ uses `proxy.ts`. Refer to [file-conventions.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/file-conventions.md) for details.
 2. **Features & Domain Layer:**
    - *Components:* Grouped by feature. Contains specific UI components, hooks, and logic for that domain.
    - *Hooks:* Custom React hooks encapsulating complex business or UI logic.
@@ -35,22 +38,60 @@ To maintain a scalable and modular frontend, the directory structure must follow
    - *Services/API:* API client configurations, endpoints definitions, and React Query hooks (`useQuery`, `useMutation`).
    - *Types/Interfaces:* TypeScript definitions representing API contracts and internal models.
 
-### B. State Management & Data Fetching
+### B. React Server Component (RSC) & Client Boundaries
 
-- **Remote State:** Use TanStack React Query for all asynchronous server state, caching, synchronization, and invalidation. Avoid storing remote data in local state (`useState` or global stores) unless absolutely necessary.
-- **Local/Global UI State:** Use `useState` or `useReducer` for component-level state. For complex global UI state, use lightweight solutions like Zustand or Context API.
-- **Form Handling:** All forms must use React Hook Form for state management and Zod for strict client-side validation schema definitions.
+- **Async Client Components Forbidden:** Client components (marked with `'use client'`) **cannot** be async functions. Only Server Components can be async. Data must be fetched on the server and passed down, or fetched on the client.
+- **Serialization Rules:** All props passed from Server Components to Client Components must be JSON-serializable. Do not pass raw `Date` objects (convert to ISO strings), `Map` or `Set` (convert to objects/arrays), or class instances.
+- **Server Actions Exceptions:** Functions marked with `'use server'` can be passed to Client Components.
+- **Directives:**
+  - `'use client'`: Mark files containing interactive elements, hooks, or browser APIs.
+  - `'use server'`: Mark Server Actions files or inline action functions.
+  - `'use cache'`: Mark cache functions or components (requires configuration).
+- Refer to [rsc-boundaries.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/rsc-boundaries.md) and [directives.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/directives.md) for details.
 
-### C. UI/UX & Performance
+### C. Async Request APIs (Next.js 15+)
 
-- **Responsive & Accessible:** All components must be mobile-first and accessible (A11y), ensuring proper semantic HTML and ARIA attributes when needed.
-- **Loading & Error States:** Always define strategies for asynchronous states (Skeletons/Spinners for Loading, Error Boundaries or Toasts for Errors, and Empty States).
-- **Optimization:** Utilize `next/image` for images, `next/link` for routing, and ensure proper hydration strategies.
+- **Async Params/SearchParams:** In Next.js 15+, `params` and `searchParams` are Promises. You must always type them as `Promise<...>` and await them in pages, layouts, and route-handlers, or use `React.use()` in synchronous components.
+- **Async headers() and cookies():** Always await calls to `cookies()` and `headers()`.
+- Refer to [async-patterns.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/async-patterns.md) for implementation syntax.
 
-### D. Security & Contracts
+### D. State Management & Data Fetching
 
-- **Type Safety:** The frontend must be strictly typed. Interfaces and DTOs should match the backend API contracts. `any` is strictly forbidden.
-- **Authentication/Authorization:** Ensure routes are protected correctly based on user roles and sessions, managing tokens securely.
+- **Server Components for Reads (Preferred):** Fetch data directly in Server Components using async/await without creating intermediate API routes.
+- **Server Actions for Mutations:** Always use Server Actions for POST/PUT/DELETE mutations, form submissions, and database/external writes.
+- **Route Handlers (`route.ts`):** Use for external APIs, webhooks, or GET caching. Never create a `route.ts` and a `page.tsx` in the same directory.
+- **TanStack React Query:** Use React Query for managing dynamic client-side state, caching, invalidation, and synchronization. Avoid duplicating server state in local component state.
+- **Avoid Data Waterfalls:** Fetch data in parallel using `Promise.all`, load/preload helper functions, or stream chunks progressively using React `<Suspense>` boundaries.
+- **Form Handling:** Enforce React Hook Form for interactive form state management, validated using strict Zod schemas.
+- Refer to [data-patterns.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/data-patterns.md) and [route-handlers.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/route-handlers.md) for patterns.
+
+### E. Error Handling & Navigation
+
+- **Try-Catch Block Navigation Gotcha:** Do **not** catch Next.js navigation throws (`redirect()`, `permanentRedirect()`, `notFound()`, `forbidden()`, `unauthorized()`) in try-catch blocks without re-throwing them. Use `unstable_rethrow(error)` to propagate them.
+- **Error Boundaries:** Use `error.tsx` (must be client component) to catch errors in route segments, and `global-error.tsx` (must include `<html>` and `<body>` tags) to catch root layout errors.
+- **Auth Errors:** Trigger auth-related views via `unauthorized()` (for 401) and `forbidden()` (for 403), defining the corresponding `unauthorized.tsx` and `forbidden.tsx` pages.
+- Refer to [error-handling.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/error-handling.md) for more detail.
+
+### F. Performance, UI/UX & Hydration Error Prevention
+
+- **Hydration Mismatches:** Prevent hydration errors by:
+  - Avoiding browser-only APIs (`window`, `localStorage`) during SSR. Render them conditionally using a `mounted` state check in `useEffect`.
+  - Formatting dates/times on the client only, or converting server dates to ISO strings before passing.
+  - Using `useId` for unique inputs instead of `Math.random()`.
+  - Enforcing valid HTML nesting (e.g. no `<p>` inside `<p>`, no `<div>` inside `<p>`).
+  - Refer to [hydration-error.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/hydration-error.md).
+- **Suspense Boundaries for CSR Bailout:** Wrap components that consume hooks like `useSearchParams` or `usePathname` in `<Suspense>` boundaries to prevent full-page client-side de-optimization. Refer to [suspense-boundaries.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/suspense-boundaries.md).
+- **Media and Fonts Optimization:**
+  - Always use `next/image` with responsive `sizes` attribute, LCP `priority` loading for above-the-fold content, and quality blur placeholders. Refer to [image.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/image.md).
+  - Use `next/font` for local/Google fonts preloading, and integrate with Tailwind CSS. Refer to [font.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/font.md).
+- **Scripts & Bundling:** 
+  - Use `next/script` with appropriate strategies (`afterInteractive`, etc.) and ensure inline scripts have an `id`. Refer to [scripts.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/scripts.md).
+  - Manage bundle issues (ESM/CJS, CSS imports) as detailed in [bundling.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/bundling.md).
+
+### G. Security & Contracts
+
+- **Type Safety:** Ensure the entire codebase is strictly typed. Do not use `any`. Interfaces and DTOs should strictly match API response models.
+- **Authentication/Authorization:** Protect routes at both middleware/proxy and page levels, validating permissions and securing user sessions.
 
 ---
 

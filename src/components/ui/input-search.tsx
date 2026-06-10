@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from 'react';
-import {Search, X} from 'lucide-react';
-import {Input} from "@/components/ui/input";
+import React, { useEffect, useState } from "react";
+import { Search, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 interface InputSearchProps {
   onSearch: (term: string) => void;
@@ -15,8 +15,8 @@ const InputSearch: React.FC<InputSearchProps> = ({ onSearch, value: externalValu
   }, [externalValue]);
 
   const handleClear = () => {
-    setValue('');
-    onSearch('');
+    setValue("");
+    onSearch("");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -38,7 +38,11 @@ const InputSearch: React.FC<InputSearchProps> = ({ onSearch, value: externalValu
           onChange={(e) => setValue(e.target.value)}
         />
         {value && (
-          <button type="button" onClick={handleClear} className="absolute inset-y-0 right-0 pr-3 flex items-center">
+          <button
+            type="button"
+            onClick={handleClear}
+            className="absolute inset-y-0 right-0 pr-3 flex items-center"
+          >
             <X size={16} className="text-gray-400 hover:text-gray-600" />
           </button>
         )}
