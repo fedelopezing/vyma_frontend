@@ -3,8 +3,11 @@
 import { AuthError } from "next-auth";
 import { unstable_rethrow } from "next/navigation";
 
-import { LoginFormData } from "@/@core";
+import { LoginFormData, ActivateFormData } from "@/@core";
 import { signIn, signOut } from "@/lib";
+import { auth } from "@/lib/auth";
+import { api } from "@/lib/axios";
+import { isAxiosError } from "axios";
 
 // Bloqueo 6 resuelto: prevState eliminado — no se usa useActionState, sino useTransition
 export async function authenticate(formData: LoginFormData): Promise<string> {
@@ -25,5 +28,34 @@ export async function authenticate(formData: LoginFormData): Promise<string> {
 
 // Bloqueo 7 resuelto: logout unificado como function declaration (consistencia con authenticate)
 export async function logout() {
-  await signOut({ redirectTo: "/login" });
+  try {
+    const session = await auth();
+    if (session?.access_token) {
+      await api.post(
+        "/auth/logout",
+        {},
+        { headers: { Authorization: `Bearer ${session.access_token}` } }
+      );
+    }
+  } catch (error) {
+    console.error("Error logging out in backend:", error);
+  } finally {
+    await signOut({ redirectTo: "/login" });
+  }
+}
+
+// Activar cuenta
+export async function activateAccount(token: string, formData: ActivateFormData): Promise<string> {
+  try {
+    await api.post("/auth/activate", {
+      token,
+      password: formData.password,
+    });
+    return "success";
+  } catch (error) {
+    if (isAxiosError<{ message: string }>(error)) {
+      return error.response?.data?.message || "Error al activar la cuenta, intenta más tarde";
+    }
+    return "Error al activar la cuenta, intenta más tarde";
+  }
 }

@@ -5,7 +5,8 @@ import type { User } from "@/@core";
 declare module "next-auth" {
   interface Session {
     access_token: string;
-    user: User & DefaultSession["user"];
+    refresh_token: string;
+    user: User & Omit<DefaultSession["user"], "emailVerified">;
   }
 }
 
@@ -13,6 +14,7 @@ declare module "next-auth" {
 declare module "@auth/core/jwt" {
   interface JWT {
     access_token: string;
+    refresh_token: string;
     user: User;
   }
 }

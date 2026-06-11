@@ -5,7 +5,7 @@ import type { Auth } from "@/@core";
 const ROUTES = {
   signIn: "/login",
   dashboard: "/admin/calendario",
-  publicPaths: ["/login", "/forgot-password"],
+  publicPaths: ["/login", "/forgot-password", "/activate"],
 } as const;
 
 export const authConfig = {
@@ -24,6 +24,7 @@ export const authConfig = {
         // La declaración en next-auth.d.ts garantiza la forma correcta en runtime.
         const authData = user as unknown as Auth;
         token.access_token = authData.access_token;
+        token.refresh_token = authData.refresh_token;
         token.user = authData.user;
       }
       return token;
@@ -32,7 +33,8 @@ export const authConfig = {
     // Exponer el token en la sesión del cliente (tipos garantizados por next-auth.d.ts)
     async session({ session, token }) {
       session.access_token = token.access_token;
-      session.user = token.user;
+      session.refresh_token = token.refresh_token;
+      session.user = token.user as unknown as typeof session.user;
       return session;
     },
 
