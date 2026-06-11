@@ -10,9 +10,8 @@ export const LoginSchema = z.object({
   }),
 });
 
-//Login Form Data
-export type LoginFormData = Pick<Login, "email" | "password">;
-export type Login = z.infer<typeof LoginSchema>;
+//Login Form Data — tipo inferido directamente del schema (§4.2)
+export type LoginFormData = z.infer<typeof LoginSchema>;
 
 //Authentication Response
 export type Auth = {

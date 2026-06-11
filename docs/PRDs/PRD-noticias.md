@@ -30,7 +30,6 @@ El alcance de este módulo está estructurado en torno a los tres componentes de
 - [ ] **Internacionalización (i18n):** Enrutamiento simétrico para acceder al detalle en ambos idiomas (`/noticias/slug-es` y `/en/news/slug-en`).
 
 ### B. Aplicación Web Admin (Next.js) - *Proyecto Admin*
-- [ ] **Portal de Inicio de Sesión (Login):** Pantalla limpia de autenticación por credenciales (email/password) que consume el token JWT del backend.
 - [ ] **Dashboard / Listado de Gestión:**
   - Tabla interactiva que lista todas las noticias almacenadas en la base de datos (tanto borradores como publicadas).
   - Columnas: Título, Categoría, Estado (Borrador/Publicado), Fecha de Creación y Acciones (Editar/Eliminar).

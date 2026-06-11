@@ -1,9 +1,16 @@
 import type { NextAuthConfig } from "next-auth";
-import { JWT } from "next-auth";
+import type { Auth } from "@/@core";
+
+// Rutas centralizadas — evitar hardcoding disperso (§4.2)
+const ROUTES = {
+  signIn: "/login",
+  dashboard: "/admin/calendario",
+  publicPaths: ["/login", "/forgot-password"],
+} as const;
 
 export const authConfig = {
   pages: {
-    signIn: "/login",
+    signIn: ROUTES.signIn,
   },
   session: {
     strategy: "jwt",
@@ -12,36 +19,40 @@ export const authConfig = {
     // Persistir datos del usuario en el token JWT
     async jwt({ token, user }) {
       if (user) {
-        const userAuth = user as JWT;
-        token.access_token = userAuth.access_token;
-        token.user = userAuth.user;
+        // NextAuth v5 beta: authorize() retorna nuestro Auth del backend.
+        // El sistema de tipos interno no lo conoce sin el cast intermedio.
+        // La declaración en next-auth.d.ts garantiza la forma correcta en runtime.
+        const authData = user as unknown as Auth;
+        token.access_token = authData.access_token;
+        token.user = authData.user;
       }
       return token;
     },
 
-    // Exponer el token en la sesión del cliente
+    // Exponer el token en la sesión del cliente (tipos garantizados por next-auth.d.ts)
     async session({ session, token }) {
-      const userAuth = token as JWT;
-      session.access_token = userAuth.access_token;
-      session.user = userAuth.user;
+      session.access_token = token.access_token;
+      session.user = token.user;
       return session;
     },
 
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const isOnAdmin = nextUrl.pathname.startsWith("/admin");
+      const isPublic = ROUTES.publicPaths.some((p) =>
+        nextUrl.pathname.startsWith(p)
+      );
 
-      // Si el usuario está en /admin y no está logueado, redirigir al login
+      // Usuario no autenticado intentando acceder a área protegida
       if (isOnAdmin && !isLoggedIn) {
-        return Response.redirect(new URL("/login", nextUrl));
+        return Response.redirect(new URL(ROUTES.signIn, nextUrl));
       }
 
-      // Si el usuario está logueado pero no está en /admin, redirigir a /admin/calendario
-      if (isLoggedIn && !isOnAdmin) {
-        return Response.redirect(new URL("/admin/calendario", nextUrl));
+      // Usuario autenticado intentando acceder a ruta pública (ej. /login)
+      if (isLoggedIn && isPublic) {
+        return Response.redirect(new URL(ROUTES.dashboard, nextUrl));
       }
 
-      // Permitir acceso en otros casos
       return true;
     },
   },
