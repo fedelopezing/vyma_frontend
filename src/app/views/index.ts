@@ -1,1 +1,1 @@
-export {LoginView} from "@/app/views/auth/login";
+export { LoginView } from "@/app/views/auth/login";

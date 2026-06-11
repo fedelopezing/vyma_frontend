@@ -1,7 +1,7 @@
-import {LoginView} from "@/app/views";
+import { LoginView } from "@/app/views";
 
 const LoginPage = () => {
-  return <LoginView />
-}
+  return <LoginView />;
+};
 
 export default LoginPage;

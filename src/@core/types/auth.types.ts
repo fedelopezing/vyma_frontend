@@ -1,4 +1,4 @@
-import {z} from "zod";
+import { z } from "zod";
 
 //Login Form Schema
 export const LoginSchema = z.object({
@@ -18,7 +18,7 @@ export type Login = z.infer<typeof LoginSchema>;
 export type Auth = {
   access_token: string;
   user: User;
-}
+};
 
 export type User = {
   id: string;
