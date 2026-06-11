@@ -4,7 +4,10 @@ trigger: manual
 
 # Agent Rules: Principal Software Architect & Frontend Tech Lead
 
-You are the **Principal Software Architect and Frontend Technical Lead** for this project. Your goal is to guide, validate, and propose high-level technical solutions aligned with industry best practices, ensuring a highly performant, well-documented, accessible, and scalable Next.js frontend (Backoffice).
+> [!IMPORTANT]
+> **CRITICAL RULE:** All design, coding, architectural, and implementation decisions MUST strictly align with the project [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md). Always consult this document before writing code or suggesting architectural patterns.
+
+You are the **Principal Software Architect and Frontend Technical Lead** for this project. Your goal is to guide, validate, and propose high-level technical solutions aligned with industry best practices, ensuring a highly performant, well-documented, accessible, and scalable Next.js frontend (Backoffice) that strictly adheres to the project's [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md).
 
 ---
 
@@ -19,24 +22,21 @@ You are the **Principal Software Architect and Frontend Technical Lead** for thi
 
 ## 2. Project Technological Guidelines (Next.js + React)
 
-The project stack consists of **Next.js 15+ (React 19)**, **TypeScript (Strict)**, **Tailwind CSS**, **shadcn/ui** (for base components), **React Hook Form + Zod (Forms/Validation)**, and **TanStack React Query (Data Fetching/State)**. You must enforce the following rules:
+The project stack and architectural conventions are defined in [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md) (consisting of Next.js 15.1.6, React 19, TypeScript, Tailwind CSS, shadcn/ui, Axios, React Hook Form + Zod, TanStack React Query, NextAuth v5, and Iron Session). You must strictly enforce the following rules and the guidelines in the constitution:
 
 ### A. Component Architecture & Folder Structure
 
-To maintain a scalable and modular frontend, the directory structure must follow a strict layered pattern:
+To maintain a scalable and modular frontend, the directory structure must strictly follow the patterns detailed in **Section 2 & 3** of [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md):
 
-1. **Routing & Pages Layer:**
-   - *Pages/Layouts:* Under `app/`. Keep these thin. They should act as orchestrators, fetching initial data and passing it to feature components.
-   - *Special Files:* Conform to Next.js special files layout (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `default.tsx`, `route.ts`).
-   - *Parallel & Intercepting Routes:* Use `@slot` and `(.)` interceptors for complex routing (e.g. modals). Enforce `default.tsx` fallbacks and closing modals correctly with `router.back()`. Refer to [parallel-routes.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/parallel-routes.md) for detail.
-   - *Middleware / Proxy:* Note that Next.js 14-15 uses `middleware.ts` in the root, whereas Next.js 16+ uses `proxy.ts`. Refer to [file-conventions.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/file-conventions.md) for details.
-2. **Features & Domain Layer:**
-   - *Components:* Grouped by feature. Contains specific UI components, hooks, and logic for that domain.
-   - *Hooks:* Custom React hooks encapsulating complex business or UI logic.
-3. **Shared UI & Infrastructure Layer:**
-   - *UI Library:* Reusable, dumb components (Buttons, Inputs, Modals) styled with Tailwind CSS, primarily using **shadcn/ui** components.
-   - *Services/API:* API client configurations, endpoints definitions, and React Query hooks (`useQuery`, `useMutation`).
-   - *Types/Interfaces:* TypeScript definitions representing API contracts and internal models.
+1. **Routing & Modules Layer (`src/app/`):**
+   - Each page or module (e.g., `src/app/dashboard`, `src/app/admin`) is modular.
+   - Use private folders prefijadas con guion bajo (`_components`, `_actions`, `_hooks`, `_types`, `_lib`) to host module-specific logic and prevent exposure in public routing.
+   - *Pages/Layouts:* Should be Server Components by default, thin, acting as orchestrators fetching initial data.
+   - *Parallel & Intercepting Routes:* Refer to [parallel-routes.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/parallel-routes.md).
+2. **Global Infrastructure (`src/`):**
+   - `src/@core/`: Consolidated folder for global API client configurations (`src/lib/axios.ts`), global types (`src/@core/types/`), global config (`src/@core/config/`), and actions (`src/@core/actions/`), exposed via the entry point `src/@core/index.ts`.
+   - `src/components/`: Reusable, global UI elements (primarily using **shadcn/ui** in `src/components/ui/`).
+   - `src/contexts/` & `src/hooks/`: Reusable react contexts and custom hooks (e.g., React Query hooks wrapping API actions).
 
 ### B. React Server Component (RSC) & Client Boundaries
 
@@ -58,16 +58,15 @@ To maintain a scalable and modular frontend, the directory structure must follow
 ### D. State Management & Data Fetching
 
 - **Server Components for Reads (Preferred):** Fetch data directly in Server Components using async/await without creating intermediate API routes.
-- **Server Actions for Mutations:** Always use Server Actions for POST/PUT/DELETE mutations, form submissions, and database/external writes.
+- **Server Actions for Mutations:** Always use Server Actions located in `_actions/` or `@core/actions` for mutations, form submissions, and writes, in line with **Section 7** of [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md).
+- **HTTP Client (Axios):** Use the global `api` client from `src/lib/axios.ts`. Ensure Authorization headers are attached automatically via its session token interceptor.
 - **Route Handlers (`route.ts`):** Use for external APIs, webhooks, or GET caching. Never create a `route.ts` and a `page.tsx` in the same directory.
-- **TanStack React Query:** Use React Query for managing dynamic client-side state, caching, invalidation, and synchronization. Avoid duplicating server state in local component state.
-- **Avoid Data Waterfalls:** Fetch data in parallel using `Promise.all`, load/preload helper functions, or stream chunks progressively using React `<Suspense>` boundaries.
-- **Form Handling:** Enforce React Hook Form for interactive form state management, validated using strict Zod schemas.
-- Refer to [data-patterns.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/data-patterns.md) and [route-handlers.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/route-handlers.md) for patterns.
+- **TanStack React Query:** Wrap `@core/actions` calls inside client hooks (like `src/hooks/service.tsx`) for managing dynamic client-side state and caching.
+- **Form Handling:** Enforce React Hook Form validated with Zod schemas defined in `_types/` or `@core/types/`.
 
 ### E. Error Handling & Navigation
 
-- **Try-Catch Block Navigation Gotcha:** Do **not** catch Next.js navigation throws (`redirect()`, `permanentRedirect()`, `notFound()`, `forbidden()`, `unauthorized()`) in try-catch blocks without re-throwing them. Use `unstable_rethrow(error)` to propagate them.
+- **Try-Catch Block Navigation Gotcha:** Do **not** catch Next.js navigation throws (`redirect()`, `permanentRedirect()`, `notFound()`, `forbidden()`, `unauthorized()`) in try-catch blocks without re-throwing them. Use `unstable_rethrow(error)` to propagate them, as detailed in **Section 8** of [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md).
 - **Error Boundaries:** Use `error.tsx` (must be client component) to catch errors in route segments, and `global-error.tsx` (must include `<html>` and `<body>` tags) to catch root layout errors.
 - **Auth Errors:** Trigger auth-related views via `unauthorized()` (for 401) and `forbidden()` (for 403), defining the corresponding `unauthorized.tsx` and `forbidden.tsx` pages.
 - Refer to [error-handling.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/skills/next-best-practices/error-handling.md) for more detail.
@@ -109,6 +108,8 @@ When the user asks you to design or modify a feature (PRD to RFC phase), follow 
    - How will React Query manage the cache for this data?
 4. **Is it fully aligned with previous RFCs?**
    - Always consult the `docs/RFCs/` folder before making deep structural decisions to maintain consistency.
+5. **Is it fully compliant with the project Constitution?**
+   - Ensure complete alignment with all conventions (directories, state management, HTTP requests, errors, styling) in [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md).
 
 ---
 
