@@ -4,7 +4,7 @@ export type Service = {
   description: string;
   durationMinutes: number;
   price: string;
-  isActive: true;
+  isActive: boolean;
   createdAt: string;
   updatedAt: string;
 };

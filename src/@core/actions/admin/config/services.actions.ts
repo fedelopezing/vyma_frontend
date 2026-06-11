@@ -1,12 +1,7 @@
 import { api } from "@/lib";
+import type { Service } from "@/@core";
 
-const getServices = async (searchTerm = "") => {
-  try {
-    const response = await api.get(`/services?name=${searchTerm}`);
-    return response.data;
-  } catch (error) {
-    throw error instanceof Error ? error : new Error(String(error));
-  }
-};
-
-export { getServices };
+export async function getServices(searchTerm = ""): Promise<Service[]> {
+  const { data } = await api.get<Service[]>(`/services?name=${searchTerm}`);
+  return data;
+}

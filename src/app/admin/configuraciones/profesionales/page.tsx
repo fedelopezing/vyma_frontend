@@ -1,19 +1,21 @@
-"use client";
-import { useEffect } from "react";
-import { useBreadcrumb } from "@/contexts/breadcrumb-context";
-import { ProfessionalsView } from "@/app/views/configuration/professionals";
+import type { Metadata } from "next";
+import { BreadcrumbSetter } from "@/components/sidebar/breadcrumb-setter";
+import { ProfessionalsView } from "./_components/ProfessionalsView";
 
-const ProfessionalsPage = () => {
-  const { setItems } = useBreadcrumb();
-
-  useEffect(() => {
-    setItems([
-      { title: "Configuraciones" },
-      { title: "Profesionales", url: "/admin/configuraciones/profesionales" },
-    ]);
-  }, [setItems]);
-
-  return <ProfessionalsView />;
+export const metadata: Metadata = {
+  title: "Profesionales",
 };
 
-export default ProfessionalsPage;
+export default function ProfessionalsPage() {
+  return (
+    <>
+      <BreadcrumbSetter
+        items={[
+          { title: "Configuraciones" },
+          { title: "Profesionales", url: "/admin/configuraciones/profesionales" },
+        ]}
+      />
+      <ProfessionalsView />
+    </>
+  );
+}

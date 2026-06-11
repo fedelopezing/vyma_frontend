@@ -1,19 +1,21 @@
-"use client";
-import { useEffect } from "react";
-import { useBreadcrumb } from "@/contexts/breadcrumb-context";
-import { ServicesView } from "@/app/views/configuration/services";
+import type { Metadata } from "next";
+import { BreadcrumbSetter } from "@/components/sidebar/breadcrumb-setter";
+import { ServicesView } from "./_components/ServicesView";
 
-const ProfessionalsPage = () => {
-  const { setItems } = useBreadcrumb();
-
-  useEffect(() => {
-    setItems([
-      { title: "Configuraciones" },
-      { title: "Servicios", url: "/admin/configuraciones/servicios" },
-    ]);
-  }, [setItems]);
-
-  return <ServicesView />;
+export const metadata: Metadata = {
+  title: "Servicios",
 };
 
-export default ProfessionalsPage;
+export default function ServicesPage() {
+  return (
+    <>
+      <BreadcrumbSetter
+        items={[
+          { title: "Configuraciones" },
+          { title: "Servicios", url: "/admin/configuraciones/servicios" },
+        ]}
+      />
+      <ServicesView />
+    </>
+  );
+}

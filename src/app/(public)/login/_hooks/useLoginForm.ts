@@ -26,7 +26,7 @@ export function useLoginForm() {
 
       if (result === "success") {
         toast.success("Inicio de sesión exitoso");
-        router.push("/dashboard");
+        router.push("/admin/calendario");
       } else {
         toast.error(result);
       }
