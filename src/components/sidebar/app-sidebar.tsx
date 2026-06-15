@@ -1,171 +1,90 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
-  AudioWaveform,
+  LayoutDashboard,
+  Users,
+  CreditCard,
   CalendarDays,
-  Command,
-  Frame,
-  GalleryVerticalEnd,
-  Map,
-  PieChart,
-  Settings2,
+  BarChart,
+  Settings,
 } from "lucide-react";
 
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { TeamSwitcher } from "@/components/sidebar/team-switcher";
 import { NavMain } from "@/components/sidebar/nav-main";
-import { NavUser } from "@/components/sidebar/nav-user";
 
-// This is sample data.
 const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  teams: [
-    {
-      name: "Acme Inc",
-      logo: GalleryVerticalEnd,
-      plan: "Enterprise",
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
-  ],
   navMain: [
     {
-      title: "Calendario",
+      title: "Dashboard",
       url: "/admin/calendario",
-      icon: CalendarDays,
+      icon: LayoutDashboard,
       isActive: true,
+    },
+    {
+      title: "Personnel",
+      url: "#",
+      icon: Users,
       items: [
-        // {
-        //   title: "History",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Starred",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Settings",
-        //   url: "#",
-        // },
+        { title: "Lista de Personal", url: "/admin/configuraciones/profesionales" },
+        { title: "Turnos y Horarios", url: "#" },
+        { title: "Liquidaciones", url: "#" },
       ],
     },
     {
-      title: "Configuraciones",
+      title: "Billing",
       url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "Profesionales",
-          url: "/admin/configuraciones/profesionales",
-        },
-        {
-          title: "Servicios",
-          url: "/admin/configuraciones/servicios",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    // {
-    //   title: "Documentation",
-    //   url: "#",
-    //   icon: BookOpen,
-    //   items: [
-    //     {
-    //       title: "Introduction",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Get Started",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Tutorials",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Changelog",
-    //       url: "#",
-    //     },
-    //   ],
-    // },
-    // {
-    //   title: "Settings",
-    //   url: "#",
-    //   icon: Settings2,
-    //   items: [
-    //     {
-    //       title: "General",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Team",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Billing",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Limits",
-    //       url: "#",
-    //     },
-    //   ],
-    // },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
+      icon: CreditCard,
     },
     {
-      name: "Sales & Marketing",
+      title: "Bookings",
       url: "#",
-      icon: PieChart,
+      icon: CalendarDays,
     },
     {
-      name: "Travel",
+      title: "Reports",
       url: "#",
-      icon: Map,
+      icon: BarChart,
+    },
+    {
+      title: "Settings",
+      url: "#",
+      icon: Settings,
     },
   ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+    <Sidebar collapsible="none" {...props} className="border-r border-border/60 !bg-background/80 backdrop-blur-md min-h-svh h-svh">
+      <SidebarHeader className="pt-8 px-8">
+        <div className="flex flex-col gap-1 justify-start">
+          <div className="flex items-center justify-start h-8">
+            <Image
+              src="/images/svgs/logo-alt.svg"
+              alt="Vyma Logo"
+              width={110}
+              height={32}
+              className="h-8 w-auto object-contain"
+              priority
+            />
+          </div>
+          <p className="text-[10px] font-mono text-muted-foreground/50 tracking-[0.2em] uppercase pl-0.5 select-none">
+            Management Suite
+          </p>
+        </div>
       </SidebarHeader>
+
       <SidebarContent>
         <NavMain items={data.navMain} />
-        {/*<NavProjects projects={data.projects}/>*/}
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={data.user} />
-      </SidebarFooter>
+
       <SidebarRail />
     </Sidebar>
   );
