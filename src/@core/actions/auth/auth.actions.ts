@@ -17,6 +17,11 @@ export async function authenticate(formData: LoginFormData): Promise<string> {
       redirect: false,
     });
 
+    const session = await auth();
+    if (session?.requiresCompanySelection) {
+      return "requires_selection";
+    }
+
     return "success";
   } catch (error) {
     unstable_rethrow(error);
@@ -30,11 +35,11 @@ export async function authenticate(formData: LoginFormData): Promise<string> {
 export async function logout() {
   try {
     const session = await auth();
-    if (session?.access_token) {
+    if (session?.accessToken) {
       await api.post(
         "/auth/logout",
         {},
-        { headers: { Authorization: `Bearer ${session.access_token}` } }
+        { headers: { Authorization: `Bearer ${session.accessToken}` } }
       );
     }
   } catch (error) {

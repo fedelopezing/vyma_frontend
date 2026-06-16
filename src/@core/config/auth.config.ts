@@ -1,5 +1,6 @@
-import type { NextAuthConfig } from "next-auth";
-import type { Auth } from "@/@core";
+import type { NextAuthConfig, Session } from "next-auth";
+import type { JWT } from "next-auth/jwt";
+import type { LoginResponse } from "@/@core/types/auth.types";
 
 // Rutas centralizadas — evitar hardcoding disperso (§4.2)
 const ROUTES = {
@@ -7,6 +8,99 @@ const ROUTES = {
   dashboard: "/admin/calendario",
   publicPaths: ["/login", "/forgot-password", "/activate"],
 } as const;
+
+/**
+ * Maneja la lógica de actualización y persistencia del token JWT.
+ */
+function handleJwtToken(
+  token: JWT,
+  user?: unknown,
+  trigger?: "signIn" | "signUp" | "update",
+  session?: Partial<Session>,
+): JWT {
+  // Trigger "update" es llamado cuando el frontend recibe los tokens definitivos
+  if (trigger === "update" && session) {
+    return {
+      ...token,
+      accessToken: session.accessToken,
+      refreshToken: session.refreshToken,
+      requiresCompanySelection: false,
+      companyUuid: session.companyUuid,
+      ...(session.user ? { user: session.user } : {}),
+    };
+  }
+
+  if (user) {
+    const authData = user as unknown as LoginResponse;
+    if (authData.requiresCompanySelection) {
+      return {
+        ...token,
+        requiresCompanySelection: true,
+        selectionToken: authData.selectionToken,
+        companies: authData.companies,
+      };
+    } else {
+      return {
+        ...token,
+        requiresCompanySelection: false,
+        accessToken: authData.accessToken,
+        refreshToken: authData.refreshToken,
+        user: authData.user,
+      };
+    }
+  }
+
+  return token;
+}
+
+/**
+ * Sincroniza la sesión expuesta al cliente con los datos almacenados en el JWT.
+ */
+function syncSession(session: Session, token: JWT): Session {
+  session.accessToken = token.accessToken;
+  session.refreshToken = token.refreshToken;
+  session.requiresCompanySelection = token.requiresCompanySelection;
+  session.selectionToken = token.selectionToken;
+  session.companyUuid = token.companyUuid;
+  session.companies = token.companies;
+
+  if (token.user) {
+    session.user = token.user;
+  }
+  return session;
+}
+
+/**
+ * Define la ruta de redirección en base al estado del usuario y la ruta solicitada.
+ * Retorna true si tiene autorización, o una URL/ruta a redirigir en caso contrario.
+ */
+function evaluateAccess(
+  isLoggedIn: boolean,
+  requiresSelection: boolean,
+  pathname: string,
+): string | boolean {
+  const isOnAdmin = pathname.startsWith("/admin");
+  const isSelectCompany = pathname === "/select-company";
+  const isPublic = ROUTES.publicPaths.some((p) => pathname.startsWith(p));
+
+  // 1. Si no está logueado y va a un área protegida (admin o selección de empresa)
+  if (!isLoggedIn && (isOnAdmin || isSelectCompany)) {
+    return ROUTES.signIn;
+  }
+
+  // 2. Si está logueado pero requiere seleccionar empresa (Multi-Tenant)
+  if (isLoggedIn && requiresSelection) {
+    return isSelectCompany ? true : "/select-company";
+  }
+
+  // 3. Si ya está logueado, NO requiere selección, pero intenta ir a rutas públicas o de selección
+  if (isLoggedIn && !requiresSelection && (isPublic || isSelectCompany)) {
+    return ROUTES.dashboard;
+  }
+
+  // 4. Permitir el paso por defecto
+  return true;
+}
 
 export const authConfig = {
   pages: {
@@ -16,46 +110,24 @@ export const authConfig = {
     strategy: "jwt",
   },
   callbacks: {
-    // Persistir datos del usuario en el token JWT
-    async jwt({ token, user }) {
-      if (user) {
-        // NextAuth v5 beta: authorize() retorna nuestro Auth del backend.
-        // El sistema de tipos interno no lo conoce sin el cast intermedio.
-        // La declaración en next-auth.d.ts garantiza la forma correcta en runtime.
-        const authData = user as unknown as Auth;
-        token.access_token = authData.access_token;
-        token.refresh_token = authData.refresh_token;
-        token.user = authData.user;
-      }
-      return token;
+    async jwt({ token, user, trigger, session }) {
+      return handleJwtToken(token, user, trigger, session);
     },
 
-    // Exponer el token en la sesión del cliente (tipos garantizados por next-auth.d.ts)
     async session({ session, token }) {
-      session.access_token = token.access_token;
-      session.refresh_token = token.refresh_token;
-      session.user = token.user as unknown as typeof session.user;
-      return session;
+      return syncSession(session, token);
     },
 
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnAdmin = nextUrl.pathname.startsWith("/admin");
-      const isPublic = ROUTES.publicPaths.some((p) =>
-        nextUrl.pathname.startsWith(p)
-      );
+      const requiresSelection = auth?.requiresCompanySelection === true;
+      const accessResult = evaluateAccess(isLoggedIn, requiresSelection, nextUrl.pathname);
 
-      // Usuario no autenticado intentando acceder a área protegida
-      if (isOnAdmin && !isLoggedIn) {
-        return Response.redirect(new URL(ROUTES.signIn, nextUrl));
+      if (typeof accessResult === "string") {
+        return Response.redirect(new URL(accessResult, nextUrl));
       }
 
-      // Usuario autenticado intentando acceder a ruta pública (ej. /login)
-      if (isLoggedIn && isPublic) {
-        return Response.redirect(new URL(ROUTES.dashboard, nextUrl));
-      }
-
-      return true;
+      return accessResult;
     },
   },
   providers: [],

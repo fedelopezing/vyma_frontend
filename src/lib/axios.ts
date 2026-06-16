@@ -9,7 +9,7 @@ declare module "axios" {
 }
 
 interface AuthTokens {
-  access_token: string;
+  accessToken: string;
 }
 
 // ── Configuración Base ───────────────────────────────────────────────────────
@@ -58,8 +58,8 @@ const onRequest = async (
         const response = await fetch("/api/auth/session");
         if (response.ok) {
           const session = await response.json();
-          if (session?.access_token) {
-            cachedAccessToken = session.access_token;
+          if (session?.accessToken) {
+            cachedAccessToken = session.accessToken;
           }
         }
       } catch (error) {
@@ -104,14 +104,14 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
         throw new Error("Fallo al renovar el token");
       }
 
-      const { access_token } = (await res.json()) as AuthTokens;
+      const { accessToken } = (await res.json()) as AuthTokens;
 
       // Actualizamos la caché en memoria y procesamos la cola pendiente
-      cachedAccessToken = access_token;
-      processQueue(null, access_token);
+      cachedAccessToken = accessToken;
+      processQueue(null, accessToken);
 
       // Reintentamos la petición original fallida
-      originalRequest.headers.set("Authorization", `Bearer ${access_token}`);
+      originalRequest.headers.set("Authorization", `Bearer ${accessToken}`);
       return api(originalRequest);
     } catch (refreshError) {
       // Si el refresh falla (ej. refresh token expirado), limpiamos la caché y deslogueamos

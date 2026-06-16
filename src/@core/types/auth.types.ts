@@ -17,6 +17,10 @@ export const ActivateAccountSchema = z
     path: ["confirmPassword"],
   });
 
+export const SelectCompanySchema = z.object({
+  companyUuid: z.string().uuid("Selección inválida"),
+});
+
 // ── Form Data ─────────────────────────────────────────────────────────────────
 
 export type LoginFormData = z.infer<typeof LoginSchema>;
@@ -25,8 +29,8 @@ export type ActivateFormData = z.infer<typeof ActivateAccountSchema>;
 // ── API Responses ─────────────────────────────────────────────────────────────
 
 export type AuthTokens = {
-  access_token: string;
-  refresh_token: string;
+  accessToken: string;
+  refreshToken: string;
 };
 
 export type Auth = AuthTokens & {
@@ -34,6 +38,30 @@ export type Auth = AuthTokens & {
 };
 
 export type RefreshResponse = AuthTokens; // /auth/refresh devuelve solo tokens
+
+export type CompanyOption = {
+  uuid: string;
+  name: string;
+  role: string;
+  logoUrl?: string;
+};
+
+// Respuesta de login exitosa para el caso Single Tenant o Superadmin
+export type AuthSuccess = {
+  requiresCompanySelection: false;
+  accessToken: string;
+  refreshToken: string;
+  user: User;
+};
+
+// Respuesta de login cuando el usuario tiene múltiples empresas (Multi-Tenant)
+export type AuthRequiresSelection = {
+  requiresCompanySelection: true;
+  selectionToken: string; // JWT temporal
+  companies: CompanyOption[];
+};
+
+export type LoginResponse = AuthSuccess | AuthRequiresSelection;
 
 // ── Entidades ─────────────────────────────────────────────────────────────────
 

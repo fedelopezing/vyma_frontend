@@ -1,20 +1,37 @@
 import type { DefaultSession } from "next-auth";
-import type { User } from "@/@core";
+import type { User as CoreUser } from "@/@core";
+import type { CompanyOption } from "@/@core/types/auth.types";
 
-// Augmentation de Session (usada en session callback y getServerSession)
 declare module "next-auth" {
+  // Extend NextAuth User object that is returned by the provider
+  interface User extends CoreUser {
+    requiresCompanySelection?: boolean;
+    selectionToken?: string;
+    companyUuid?: string;
+    companies?: CompanyOption[];
+    accessToken?: string;
+    refreshToken?: string;
+  }
+
   interface Session {
-    access_token: string;
-    refresh_token: string;
-    user: User & Omit<DefaultSession["user"], "emailVerified">;
+    accessToken?: string;
+    refreshToken?: string;
+    requiresCompanySelection?: boolean;
+    selectionToken?: string;
+    companyUuid?: string;
+    companies?: CompanyOption[];
+    user: CoreUser & Omit<DefaultSession["user"], "emailVerified">;
   }
 }
 
-// Augmentation de JWT — debe apuntar a @auth/core/jwt donde vive la interfaz real
 declare module "@auth/core/jwt" {
   interface JWT {
-    access_token: string;
-    refresh_token: string;
-    user: User;
+    accessToken?: string;
+    refreshToken?: string;
+    requiresCompanySelection?: boolean;
+    selectionToken?: string;
+    companyUuid?: string;
+    companies?: CompanyOption[];
+    user: CoreUser;
   }
 }
