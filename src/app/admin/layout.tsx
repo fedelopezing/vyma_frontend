@@ -1,6 +1,6 @@
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Bell, Search, User, Building2, ChevronDown, Plus } from "lucide-react";
+import { Bell, Search, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,10 +10,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { auth } from "@/lib/auth";
+import { SessionProvider } from "next-auth/react";
+import { CompanySwitcher } from "@/components/admin/company-switcher";
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+const RootLayout = async ({ children }: { children: React.ReactNode }) => {
+  const session = await auth();
+
   return (
-    <SidebarProvider>
+    <SessionProvider session={session}>
+      <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="relative bg-background overflow-hidden flex flex-col">
         {/* Subtle Background Glow from Login */}
@@ -25,41 +31,10 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         <header className="grid grid-cols-3 h-16 shrink-0 items-center border-b border-border/60 bg-background/80 backdrop-blur-md px-10 relative z-40">
           {/* Left Side: Company Switcher */}
           <div className="flex items-center justify-start">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-2 px-3 py-2 bg-secondary/30 hover:bg-secondary/40 text-foreground rounded-xl border border-border/30 hover:border-border/50 transition-all text-sm font-medium outline-none focus-visible:ring-1 focus-visible:ring-primary/50 cursor-pointer h-10">
-                  <Building2 className="w-4 h-4 text-primary shrink-0" />
-                  <span className="truncate max-w-[120px] font-semibold text-xs tracking-wide">
-                    Vyma S.A.
-                  </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="w-56 mt-2 border-border/50 bg-background/95 backdrop-blur-md"
-              >
-                <DropdownMenuLabel className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">
-                  Cambiar Empresa
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-border/50" />
-                <DropdownMenuItem className="cursor-pointer flex items-center justify-between font-medium focus:bg-primary/10 focus:text-primary">
-                  <span>Vyma S.A.</span>
-                  <span className="w-2 h-2 bg-primary rounded-full"></span>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer text-muted-foreground hover:text-foreground focus:bg-secondary/40 focus:text-foreground">
-                  Empresa Constructora
-                </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer text-muted-foreground hover:text-foreground focus:bg-secondary/40 focus:text-foreground">
-                  Limpieza Express
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-border/50" />
-                <DropdownMenuItem className="cursor-pointer flex items-center gap-2 text-primary focus:text-primary focus:bg-primary/10">
-                  <Plus className="w-4 h-4" />
-                  <span>Nueva Empresa</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <CompanySwitcher 
+              companies={session?.companies || []} 
+              currentCompanyId={session?.companyUuid} 
+            />
           </div>
 
           {/* Center: Search (Small) */}
@@ -111,6 +86,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         <main className="relative z-10 flex-1 overflow-y-auto w-full min-h-screen">{children}</main>
       </SidebarInset>
     </SidebarProvider>
+    </SessionProvider>
   );
 };
 

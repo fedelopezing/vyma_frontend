@@ -73,4 +73,10 @@ export type User = {
   gender: string | null;
   birthdate: string | null;
   emailVerified: string | null; // ISO string, no Date (serializable para NextAuth)
+  role?: string;
+  company?: {
+    id: string;
+    uuid: string;
+    name: string;
+  };
 };

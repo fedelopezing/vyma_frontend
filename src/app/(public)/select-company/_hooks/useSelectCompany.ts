@@ -3,6 +3,7 @@ import { useSession } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { logout } from "@/@core/actions/auth/auth.actions";
+import type { AuthSuccess } from "@/@core/types/auth.types";
 
 export function useSelectCompany() {
   const router = useRouter();
@@ -10,7 +11,7 @@ export function useSelectCompany() {
   const [isLoggingOut, startLogoutTransition] = useTransition();
 
   const selectCompanyMutation = useMutation({
-    mutationFn: async (companyUuid: string) => {
+    mutationFn: async (companyUuid: string): Promise<AuthSuccess> => {
       const res = await fetch("/api/auth/select-company", {
         method: "POST",
         headers: {
@@ -24,7 +25,7 @@ export function useSelectCompany() {
         throw new Error(errorData.message || "Error al seleccionar la organización");
       }
 
-      return res.json();
+      return res.json() as Promise<AuthSuccess>;
     },
     onSuccess: async (data, companyUuid) => {
       // NextAuth session update. Trigger update in jwt callback.

@@ -1,6 +1,7 @@
 import type { NextAuthConfig, Session } from "next-auth";
 import type { JWT } from "next-auth/jwt";
 import type { LoginResponse } from "@/@core/types/auth.types";
+import { capitalize } from "@/lib/utils";
 
 // Rutas centralizadas — evitar hardcoding disperso (§4.2)
 const ROUTES = {
@@ -9,9 +10,6 @@ const ROUTES = {
   publicPaths: ["/login", "/forgot-password", "/activate"],
 } as const;
 
-/**
- * Maneja la lógica de actualización y persistencia del token JWT.
- */
 function handleJwtToken(
   token: JWT,
   user?: unknown,
@@ -20,32 +18,70 @@ function handleJwtToken(
 ): JWT {
   // Trigger "update" es llamado cuando el frontend recibe los tokens definitivos
   if (trigger === "update" && session) {
+    const updatedUser = session.user
+      ? ({
+          ...session.user,
+        } as typeof session.user & { company?: { id?: string; uuid?: string; name?: string } })
+      : undefined;
+
+    if (updatedUser?.company) {
+      updatedUser.company.name = capitalize(updatedUser.company.name);
+    }
+
     return {
       ...token,
       accessToken: session.accessToken,
       refreshToken: session.refreshToken,
       requiresCompanySelection: false,
       companyUuid: session.companyUuid,
-      ...(session.user ? { user: session.user } : {}),
+      ...(updatedUser ? { user: updatedUser } : {}),
     };
   }
 
   if (user) {
     const authData = user as unknown as LoginResponse;
     if (authData.requiresCompanySelection) {
+      // Capitalizar nombres en la lista de selección
+      const capitalizedCompanies =
+        authData.companies?.map((c) => ({
+          ...c,
+          name: capitalize(c.name),
+        })) || [];
+
       return {
         ...token,
         requiresCompanySelection: true,
         selectionToken: authData.selectionToken,
-        companies: authData.companies,
+        companies: capitalizedCompanies,
       };
     } else {
+      const userObj = { ...authData.user };
+      if (userObj.company) {
+        userObj.company = {
+          ...userObj.company,
+          name: capitalize(userObj.company.name),
+        };
+      }
+
+      // Normalización para Single-Tenant: Mapeamos la empresa individual al array de compañías
+      const normalizedCompanies = userObj.company
+        ? [
+            {
+              uuid: userObj.company.uuid,
+              name: userObj.company.name,
+              role: userObj.role || "unknown", // Idealmente el role viene en el authData
+            },
+          ]
+        : [];
+
       return {
         ...token,
         requiresCompanySelection: false,
         accessToken: authData.accessToken,
         refreshToken: authData.refreshToken,
-        user: authData.user,
+        user: userObj,
+        companies: normalizedCompanies,
+        companyUuid: userObj.company?.uuid,
       };
     }
   }
@@ -65,7 +101,7 @@ function syncSession(session: Session, token: JWT): Session {
   session.companies = token.companies;
 
   if (token.user) {
-    session.user = token.user;
+    session.user = token.user as typeof session.user;
   }
   return session;
 }

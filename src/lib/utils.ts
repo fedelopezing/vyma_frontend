@@ -31,4 +31,16 @@ export function getAvatarStyles(index: number): string {
   return styles[index % styles.length];
 }
 
+/**
+ * Capitaliza el nombre de la empresa a Title Case (ej. "vyma s.a." -> "Vyma S.A.")
+ */
+export function capitalize(str?: string): string {
+  if (!str) return "";
+  return str
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+    .replace(/\bS\.a\b/gi, "S.A.")
+    .replace(/\bSa\b/gi, "S.A.");
+}
+
 export { formatCurrency };
