@@ -82,9 +82,14 @@ export const columns: ColumnDef<Professional>[] = [
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-40 border-border/50 bg-background/95 backdrop-blur-md">
-            <DropdownMenuLabel className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">Acciones</DropdownMenuLabel>
-            <DropdownMenuItem 
+          <DropdownMenuContent
+            align="end"
+            className="w-40 border-border/50 bg-background/95 backdrop-blur-md"
+          >
+            <DropdownMenuLabel className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+              Acciones
+            </DropdownMenuLabel>
+            <DropdownMenuItem
               onClick={() => navigator.clipboard.writeText(professional.id)}
               className="cursor-pointer text-xs"
             >

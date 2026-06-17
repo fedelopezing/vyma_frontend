@@ -19,7 +19,6 @@ import { LoginHero } from "./LoginHero";
 import Link from "next/link";
 import styles from "./LoginForm.module.css";
 
-
 export function LoginForm() {
   const { form, isPending, onSubmit } = useLoginForm();
   const [showPassword, setShowPassword] = useState(false);
@@ -71,7 +70,9 @@ export function LoginForm() {
                   name="password"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <FormLabel className="text-xs text-muted-foreground ml-1">Contraseña</FormLabel>
+                      <FormLabel className="text-xs text-muted-foreground ml-1">
+                        Contraseña
+                      </FormLabel>
                       <FormControl>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -149,7 +150,10 @@ export function LoginForm() {
 
       <footer className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
         <div className="pointer-events-auto">
-          <a className="text-[11px] text-muted-foreground/50 hover:text-muted-foreground transition-colors duration-200" href="#">
+          <a
+            className="text-[11px] text-muted-foreground/50 hover:text-muted-foreground transition-colors duration-200"
+            href="#"
+          >
             © 2024 Vyma Admin Suite • Ayuda
           </a>
         </div>
@@ -157,4 +161,3 @@ export function LoginForm() {
     </div>
   );
 }
-

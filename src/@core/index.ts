@@ -1,5 +1,14 @@
 //types
-export { LoginSchema, type LoginFormData, type User, type Auth, type AuthTokens, type RefreshResponse, type ActivateFormData, ActivateAccountSchema } from "@/@core/types/auth.types";
+export {
+  LoginSchema,
+  type LoginFormData,
+  type User,
+  type Auth,
+  type AuthTokens,
+  type RefreshResponse,
+  type ActivateFormData,
+  ActivateAccountSchema,
+} from "@/@core/types/auth.types";
 export { type MenuItemType } from "@/@core/types/menu-item.type";
 export { type Service } from "@/@core/types/services.types";
 export { type Professional } from "@/@core/types/professionals.types";

@@ -29,12 +29,19 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-2 px-3 py-2 bg-secondary/30 hover:bg-secondary/40 text-foreground rounded-xl border border-border/30 hover:border-border/50 transition-all text-sm font-medium outline-none focus-visible:ring-1 focus-visible:ring-primary/50 cursor-pointer h-10">
                   <Building2 className="w-4 h-4 text-primary shrink-0" />
-                  <span className="truncate max-w-[120px] font-semibold text-xs tracking-wide">Vyma S.A.</span>
+                  <span className="truncate max-w-[120px] font-semibold text-xs tracking-wide">
+                    Vyma S.A.
+                  </span>
                   <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56 mt-2 border-border/50 bg-background/95 backdrop-blur-md">
-                <DropdownMenuLabel className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Cambiar Empresa</DropdownMenuLabel>
+              <DropdownMenuContent
+                align="start"
+                className="w-56 mt-2 border-border/50 bg-background/95 backdrop-blur-md"
+              >
+                <DropdownMenuLabel className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">
+                  Cambiar Empresa
+                </DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-border/50" />
                 <DropdownMenuItem className="cursor-pointer flex items-center justify-between font-medium focus:bg-primary/10 focus:text-primary">
                   <span>Vyma S.A.</span>
@@ -73,13 +80,15 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
               <Bell className="w-5 h-5" />
               <span className="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
             </button>
-            
+
             <div className="flex items-center gap-3 pl-4 border-l border-border/50">
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-bold leading-none text-foreground">Admin User</p>
-                <p className="text-[10px] text-muted-foreground font-mono mt-1 uppercase tracking-wider">Super Admin</p>
+                <p className="text-[10px] text-muted-foreground font-mono mt-1 uppercase tracking-wider">
+                  Super Admin
+                </p>
               </div>
-              
+
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity hover:opacity-80 flex items-center justify-center w-9 h-9 bg-secondary/50 border border-border/50">
@@ -99,9 +108,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           </div>
         </header>
 
-        <main className="relative z-10 flex-1 overflow-y-auto w-full min-h-screen">
-          {children}
-        </main>
+        <main className="relative z-10 flex-1 overflow-y-auto w-full min-h-screen">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

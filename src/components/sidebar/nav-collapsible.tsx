@@ -20,7 +20,7 @@ const NavCollapsible = ({ item }: { item: MenuItemType }) => {
     <Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton 
+          <SidebarMenuButton
             tooltip={item.title}
             isActive={item.isActive}
             className="flex items-center gap-4 px-4 py-5 rounded-none rounded-lg group transition-colors duration-200 ease-in-out border-l-2 data-[active=true]:bg-secondary/40 data-[active=true]:text-primary data-[active=true]:border-primary border-transparent hover:bg-secondary/40 hover:text-foreground hover:border-border/50"
@@ -36,7 +36,11 @@ const NavCollapsible = ({ item }: { item: MenuItemType }) => {
               const isSubActive = subItem.url !== "#" && pathname === subItem.url;
               return (
                 <SidebarMenuSubItem key={subItem.title}>
-                  <SidebarMenuSubButton asChild isActive={isSubActive} className="hover:text-primary transition-colors text-muted-foreground py-2 h-auto text-xs font-medium data-[active=true]:text-primary data-[active=true]:font-semibold">
+                  <SidebarMenuSubButton
+                    asChild
+                    isActive={isSubActive}
+                    className="hover:text-primary transition-colors text-muted-foreground py-2 h-auto text-xs font-medium data-[active=true]:text-primary data-[active=true]:font-semibold"
+                  >
                     <Link href={subItem.url}>
                       <span>{subItem.title}</span>
                     </Link>

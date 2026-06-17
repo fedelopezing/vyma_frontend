@@ -24,12 +24,10 @@ export function ActivateForm({ token }: ActivateFormProps) {
   return (
     <div className="h-screen bg-[url(/images/webps/bg-body.webp)] bg-cover bg-no-repeat bg-center flex justify-center">
       <div className="flex flex-col justify-center max-w-96 w-full px-8">
-
         <ActivateHero />
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
-
             <FormField
               control={form.control}
               name="password"

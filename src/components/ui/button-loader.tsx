@@ -23,4 +23,3 @@ const ButtonLoader = ({ isPending, submitText, loadingText, className }: Props) 
 );
 
 export { ButtonLoader };
-

@@ -2,21 +2,9 @@
 
 import * as React from "react";
 import Image from "next/image";
-import {
-  LayoutDashboard,
-  Users,
-  CreditCard,
-  CalendarDays,
-  BarChart,
-  Settings,
-} from "lucide-react";
+import { LayoutDashboard, Users, CreditCard, CalendarDays, BarChart, Settings } from "lucide-react";
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarRail,
-} from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from "@/components/ui/sidebar";
 import { NavMain } from "@/components/sidebar/nav-main";
 
 const data = {
@@ -62,7 +50,11 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="none" {...props} className="border-r border-border/60 !bg-background/80 backdrop-blur-md min-h-svh h-svh">
+    <Sidebar
+      collapsible="none"
+      {...props}
+      className="border-r border-border/60 !bg-background/80 backdrop-blur-md min-h-svh h-svh"
+    >
       <SidebarHeader className="pt-8 px-8">
         <div className="flex flex-col gap-1 justify-start">
           <div className="flex items-center justify-start h-8">

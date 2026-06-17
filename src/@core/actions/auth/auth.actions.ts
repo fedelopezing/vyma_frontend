@@ -39,7 +39,7 @@ export async function logout() {
       await api.post(
         "/auth/logout",
         {},
-        { headers: { Authorization: `Bearer ${session.accessToken}` } }
+        { headers: { Authorization: `Bearer ${session.accessToken}` } },
       );
     }
   } catch (error) {

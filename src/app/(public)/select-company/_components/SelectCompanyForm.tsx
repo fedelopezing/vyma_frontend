@@ -25,13 +25,7 @@ export function SelectCompanyForm({ companies }: SelectCompanyFormProps) {
       {/* Header Section */}
       <header className="w-full mb-8 flex flex-col items-center text-center">
         <div className="h-14 mb-8 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
-          <Image
-            src="/images/svgs/logo-alt.svg"
-            alt="Vyma logo"
-            width={150}
-            height={64}
-            priority
-          />
+          <Image src="/images/svgs/logo-alt.svg" alt="Vyma logo" width={150} height={64} priority />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-white mb-2">
           Selecciona una empresa
@@ -60,7 +54,9 @@ export function SelectCompanyForm({ companies }: SelectCompanyFormProps) {
               disabled={isSelecting || isLoggingOut}
               className="w-full flex items-center p-4 bg-[#1c1b1b] hover:bg-[#2a2a2a] border border-[#3c4948]/30 hover:border-[#4edad3]/50 rounded-xl transition-all duration-200 group text-left relative hover:-translate-y-[2px] hover:shadow-[0_10px_30px_-10px_rgba(78,218,211,0.1)] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4 shrink-0 transition-colors ${getAvatarStyles(index)}`}>
+              <div
+                className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4 shrink-0 transition-colors ${getAvatarStyles(index)}`}
+              >
                 {getInitials(company.name)}
               </div>
               <div className="flex-grow flex flex-col">

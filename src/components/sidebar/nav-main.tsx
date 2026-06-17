@@ -20,7 +20,7 @@ export function NavMain({ items }: { items: MenuItemType[] }) {
         {items.map((item, index) => {
           const isItemActive = item.url !== "#" && pathname === item.url;
           const hasActiveSubitem = item.items?.some(
-            (subItem) => subItem.url !== "#" && pathname === subItem.url
+            (subItem) => subItem.url !== "#" && pathname === subItem.url,
           );
           const isActive = isItemActive || hasActiveSubitem;
 
@@ -28,7 +28,7 @@ export function NavMain({ items }: { items: MenuItemType[] }) {
             <NavCollapsible key={index} item={{ ...item, isActive }} />
           ) : (
             <SidebarMenuItem key={index}>
-              <SidebarMenuButton 
+              <SidebarMenuButton
                 asChild
                 tooltip={item.title}
                 isActive={isActive}

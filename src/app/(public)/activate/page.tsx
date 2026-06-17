@@ -23,7 +23,8 @@ export default async function ActivatePage({ searchParams }: PageProps) {
             Enlace Inválido
           </h1>
           <p className="text-muted-foreground mb-6">
-            El enlace de activación es inválido o no contiene un token de seguridad. Por favor, solicita un nuevo enlace.
+            El enlace de activación es inválido o no contiene un token de seguridad. Por favor,
+            solicita un nuevo enlace.
           </p>
           <Button asChild>
             <Link href="/login">Ir a Iniciar Sesión</Link>
