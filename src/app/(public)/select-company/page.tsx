@@ -28,18 +28,27 @@ export default async function SelectCompanyPage() {
 
   return (
     <SessionProvider session={session}>
-      <div className="min-h-screen flex items-center justify-center p-4 bg-[#09090B] relative overflow-hidden">
-        {/* Subtle Background Shader */}
-        <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#09090B]/50 to-[#09090B]"></div>
-          {/* Ornamental Gradients matching the Login screen style */}
-          <div className="absolute -top-20 -left-20 w-96 h-96 bg-teal-500/10 rounded-full blur-[100px]"></div>
-          <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-indigo-600/10 rounded-full blur-[100px]"></div>
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background relative overflow-hidden transition-all duration-300">
+        {/* Subtle Background Glow matching Login screen style */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary blur-[120px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-500 blur-[120px] rounded-full"></div>
         </div>
 
-        <div className="relative z-10 w-full">
+        <div className="relative z-10 w-full max-w-[460px]">
           <SelectCompanyForm companies={session.companies} />
         </div>
+
+        <footer className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
+          <div className="pointer-events-auto">
+            <a
+              className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-200"
+              href="#"
+            >
+              © 2026 Vyma Enterprise Platform • Ayuda & Términos
+            </a>
+          </div>
+        </footer>
       </div>
     </SessionProvider>
   );

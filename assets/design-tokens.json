@@ -1,0 +1,191 @@
+{
+  "name": "Vyma Design Tokens",
+  "version": "1.0.0",
+  "color": {
+    "primary": {
+      "50": {
+        "$value": "#E6FAF6",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#B8F2E7",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#8AEAD8",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#5CE2C9",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#3EDBBD",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#21DEBE",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#18B59B",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#128A76",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#0C5E51",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#06332C",
+        "$type": "color"
+      }
+    },
+    "secondary": {
+      "500": {
+        "$value": "#0F172A",
+        "$type": "color"
+      }
+    },
+    "accent": {
+      "500": {
+        "$value": "#38BDF8",
+        "$type": "color"
+      }
+    }
+  },
+  "brand": "ClaudeKit Marketing - Primary",
+  "primitive": {
+    "color": {
+      "primary": {
+        "50": {
+          "$value": "#E6FAF6",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#E6FAF6",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#BAFFFF",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#87FFFF",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#54FFF1",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#21DEBE",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#18B59B",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#009272",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#006B4B",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#004525",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "50": {
+          "$value": "#F5FDFF",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#DBE3F6",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#A8B0C3",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#757D90",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#424A5D",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#0F172A",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#000004",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "accent": {
+        "50": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#D1FFFF",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#9EFFFF",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#6BF0FF",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#38BDF8",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#1297D2",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#0071AC",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#004A85",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#00245F",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

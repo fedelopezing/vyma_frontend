@@ -53,7 +53,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar
       collapsible="none"
       {...props}
-      className="border-r border-border/60 !bg-background/80 backdrop-blur-md min-h-svh h-svh"
+      className="border-r border-sidebar-border bg-sidebar/95 backdrop-blur-md min-h-svh h-svh"
     >
       <SidebarHeader className="pt-8 px-8">
         <div className="flex flex-col gap-1 justify-start">
@@ -67,7 +67,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               priority
             />
           </div>
-          <p className="text-[10px] font-mono text-muted-foreground/50 tracking-[0.2em] uppercase pl-0.5 select-none">
+          <p className="text-[10px] font-mono text-sidebar-foreground/50 tracking-[0.2em] uppercase pl-0.5 select-none">
             Management Suite
           </p>
         </div>

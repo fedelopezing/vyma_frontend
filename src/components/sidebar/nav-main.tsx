@@ -32,7 +32,7 @@ export function NavMain({ items }: { items: MenuItemType[] }) {
                 asChild
                 tooltip={item.title}
                 isActive={isActive}
-                className="flex items-center gap-4 px-4 py-5 rounded-none rounded-lg group transition-colors duration-200 ease-in-out border-l-2 data-[active=true]:bg-secondary/40 data-[active=true]:text-primary data-[active=true]:border-primary border-transparent hover:bg-secondary/40 hover:text-foreground hover:border-border/50"
+                className="flex items-center gap-4 px-4 py-5 rounded-none rounded-lg group transition-colors duration-200 ease-in-out border-l-2 data-[active=true]:bg-sidebar-accent/50 data-[active=true]:text-sidebar-primary data-[active=true]:border-sidebar-primary border-transparent hover:bg-sidebar-accent/50 hover:text-sidebar-foreground hover:border-sidebar-border/50"
               >
                 <Link href={item.url}>
                   {item.icon && <item.icon className="w-5 h-5 shrink-0" />}
