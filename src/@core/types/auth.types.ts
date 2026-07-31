@@ -1,24 +1,69 @@
 import { z } from "zod";
 
-//Login Form Schema
+// ── Schemas Zod ───────────────────────────────────────────────────────────────
+
 export const LoginSchema = z.object({
-  password: z.string().min(6, {
-    message: "El campo debe tener al menos 6 caracteres.",
-  }),
-  email: z.string().email({
-    message: "El campo debe ser de tipo email.",
-  }),
+  email: z.string().email({ message: "Email inválido." }),
+  password: z.string().min(6, { message: "Mínimo 6 caracteres." }),
 });
 
-//Login Form Data
-export type LoginFormData = Pick<Login, "email" | "password">;
-export type Login = z.infer<typeof LoginSchema>;
+export const ActivateAccountSchema = z
+  .object({
+    password: z.string().min(8, { message: "Mínimo 8 caracteres." }),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Las contraseñas no coinciden.",
+    path: ["confirmPassword"],
+  });
 
-//Authentication Response
-export type Auth = {
-  access_token: string;
+export const SelectCompanySchema = z.object({
+  companyUuid: z.string().uuid("Selección inválida"),
+});
+
+// ── Form Data ─────────────────────────────────────────────────────────────────
+
+export type LoginFormData = z.infer<typeof LoginSchema>;
+export type ActivateFormData = z.infer<typeof ActivateAccountSchema>;
+
+// ── API Responses ─────────────────────────────────────────────────────────────
+
+export type AuthTokens = {
+  accessToken: string;
+  refreshToken: string;
+};
+
+export type Auth = AuthTokens & {
   user: User;
 };
+
+export type RefreshResponse = AuthTokens; // /auth/refresh devuelve solo tokens
+
+export type CompanyOption = {
+  uuid: string;
+  name: string;
+  role: string;
+  logoUrl?: string;
+};
+
+// Respuesta de login exitosa para el caso Single Tenant o Superadmin
+export type AuthSuccess = {
+  requiresCompanySelection: false;
+  accessToken: string;
+  refreshToken: string;
+  user: User;
+};
+
+// Respuesta de login cuando el usuario tiene múltiples empresas (Multi-Tenant)
+export type AuthRequiresSelection = {
+  requiresCompanySelection: true;
+  selectionToken: string; // JWT temporal
+  companies: CompanyOption[];
+};
+
+export type LoginResponse = AuthSuccess | AuthRequiresSelection;
+
+// ── Entidades ─────────────────────────────────────────────────────────────────
 
 export type User = {
   id: string;
@@ -27,5 +72,11 @@ export type User = {
   avatar: string | null;
   gender: string | null;
   birthdate: string | null;
-  emailVerified: Date | null;
+  emailVerified: string | null; // ISO string, no Date (serializable para NextAuth)
+  role?: string;
+  company?: {
+    id: string;
+    uuid: string;
+    name: string;
+  };
 };
