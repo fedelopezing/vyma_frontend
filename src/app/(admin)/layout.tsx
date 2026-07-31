@@ -13,9 +13,27 @@ import { LogoutButton } from "@/components/auth/logout-button";
 import { auth } from "@/lib/auth";
 import { SessionProvider } from "next-auth/react";
 import { CompanySwitcher } from "@/components/admin/company-switcher";
+import { capitalize } from "@/lib/utils";
 
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
   const session = await auth();
+
+  const activeCompany = session?.companies?.find((c) => c.uuid === session?.companyUuid);
+  const rawRole = activeCompany?.role || session?.user?.role;
+  const userRoleFormatted = rawRole
+    ? rawRole.toLowerCase() === "superadmin"
+      ? "Super Admin"
+      : rawRole
+          .toLowerCase()
+          .replace(/_/g, " ")
+          .split(" ")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(" ")
+    : "Usuario";
+
+  const userName = session?.user?.name ? capitalize(session.user.name) : "Usuario";
+  const userEmail = session?.user?.email;
+  const userAvatar = session?.user?.avatar;
 
   return (
     <SessionProvider session={session}>
@@ -58,20 +76,32 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
 
             <div className="flex items-center gap-3 pl-4 border-l border-border/50">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold leading-none text-foreground">Admin User</p>
+                <p className="text-sm font-bold leading-none text-foreground">{userName}</p>
                 <p className="text-[10px] text-muted-foreground font-mono mt-1 uppercase tracking-wider">
-                  Super Admin
+                  {userRoleFormatted}
                 </p>
               </div>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity hover:opacity-80 flex items-center justify-center w-9 h-9 bg-secondary/50 border border-border/50">
-                    <User className="w-5 h-5 text-muted-foreground" />
+                  <button className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity hover:opacity-80 flex items-center justify-center w-9 h-9 bg-secondary/50 border border-border/50 overflow-hidden">
+                    {userAvatar ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="w-5 h-5 text-muted-foreground" />
+                    )}
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 mt-2 border-border/50">
-                  <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{userName}</p>
+                      {userEmail && (
+                        <p className="text-xs leading-none text-muted-foreground">{userEmail}</p>
+                      )}
+                    </div>
+                  </DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-border/50" />
                   <DropdownMenuItem className="cursor-pointer">Perfil</DropdownMenuItem>
                   <DropdownMenuItem className="cursor-pointer">Ajustes</DropdownMenuItem>

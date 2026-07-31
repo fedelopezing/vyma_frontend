@@ -12,7 +12,7 @@ export default function ProfessionalsPage() {
       <BreadcrumbSetter
         items={[
           { title: "Configuraciones" },
-          { title: "Profesionales", url: "/admin/configuraciones/profesionales" },
+          { title: "Profesionales", url: "/configuraciones/profesionales" },
         ]}
       />
       <ProfessionalsView />

@@ -10,7 +10,7 @@ export default function DashboardPage() {
   return (
     <>
       <BreadcrumbSetter
-        items={[{ title: "Dashboard", url: "/admin/calendario" }, { title: "Estadísticas" }]}
+        items={[{ title: "Dashboard", url: "/dashboard" }, { title: "Estadísticas" }]}
       />
       <DashboardView />
     </>

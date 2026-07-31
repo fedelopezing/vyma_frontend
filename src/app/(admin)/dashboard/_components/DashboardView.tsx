@@ -6,7 +6,7 @@ export function DashboardView() {
       <PageHeader
         title="Dashboard de Estadísticas"
         subtitle="Analiza el rendimiento, turnos completados y la eficiencia operativa en tiempo real."
-        breadcrumbs={[{ title: "Dashboard", url: "/admin/calendario" }, { title: "Estadísticas" }]}
+        breadcrumbs={[{ title: "Dashboard", url: "/dashboard" }, { title: "Estadísticas" }]}
       />
 
       <div className="flex flex-1 flex-col gap-4">

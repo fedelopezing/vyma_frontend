@@ -2,30 +2,29 @@
 
 import { Button } from "@/components/ui/button";
 import { ListFilter } from "lucide-react";
-import { DataTable } from "@/components/ui/datatable";
-import { columns } from "@/@core/config/professionals/columns";
-import { useProfessionals } from "@/hooks/professionals";
+import { ServiceTable } from "@/components/admin/config/service/service-table";
+import { useServices } from "@/hooks/service";
 import InputSearch from "@/components/ui/input-search";
-import StateWrapper from "@/components/admin/config/service/service-wrapper"; // Reusing state wrapper for now
+import StateWrapper from "@/components/admin/config/service/service-wrapper";
 import BtnAdd from "@/components/ui/btn-add";
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 
-export function ProfessionalsView() {
+export function ServicesView() {
   const [searchTerm, setSearchTerm] = useState("");
-  const { data, isLoading, isError } = useProfessionals(searchTerm);
+  const { data, isLoading, isError } = useServices(searchTerm);
 
   return (
     <StateWrapper isLoading={isLoading} isError={isError}>
       <div className="p-4 lg:px-8 py-6">
         <PageHeader
-          title="Gestión de Profesionales"
-          subtitle="Administra el personal especializado y sus roles de servicio en tus sucursales."
+          title="Gestión de Servicios"
+          subtitle="Administra los diferentes tipos de servicios de limpieza, tarifas y parámetros de asignación."
           breadcrumbs={[
             { title: "Configuraciones" },
-            { title: "Profesionales", url: "/admin/configuraciones/profesionales" },
+            { title: "Servicios", url: "/configuraciones/servicios" },
           ]}
-          action={<BtnAdd text="Profesional" />}
+          action={<BtnAdd text="Servicio" />}
         />
         <div className="rounded-xl bg-muted/50 p-8">
           <div className="flex mb-4">
@@ -34,7 +33,7 @@ export function ProfessionalsView() {
               <ListFilter /> Filtro
             </Button>
           </div>
-          <DataTable columns={columns} data={data ?? []} />
+          <ServiceTable services={data ?? []} />
         </div>
       </div>
     </StateWrapper>

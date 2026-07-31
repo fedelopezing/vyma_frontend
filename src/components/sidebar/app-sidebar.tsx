@@ -11,7 +11,7 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "/admin/calendario",
+      url: "/dashboard",
       icon: LayoutDashboard,
       isActive: true,
     },
@@ -20,7 +20,7 @@ const data = {
       url: "#",
       icon: Users,
       items: [
-        { title: "Lista de Personal", url: "/admin/configuraciones/profesionales" },
+        { title: "Lista de Personal", url: "/configuraciones/profesionales" },
         { title: "Turnos y Horarios", url: "#" },
         { title: "Liquidaciones", url: "#" },
       ],

@@ -6,7 +6,7 @@ import { capitalize } from "@/lib/utils";
 // Rutas centralizadas — evitar hardcoding disperso (§4.2)
 const ROUTES = {
   signIn: "/login",
-  dashboard: "/admin/calendario",
+  dashboard: "/dashboard",
   publicPaths: ["/login", "/forgot-password", "/activate"],
 } as const;
 
@@ -115,12 +115,12 @@ function evaluateAccess(
   requiresSelection: boolean,
   pathname: string,
 ): string | boolean {
-  const isOnAdmin = pathname.startsWith("/admin");
   const isSelectCompany = pathname === "/select-company";
   const isPublic = ROUTES.publicPaths.some((p) => pathname.startsWith(p));
+  const isProtected = !isPublic && !isSelectCompany;
 
-  // 1. Si no está logueado y va a un área protegida (admin o selección de empresa)
-  if (!isLoggedIn && (isOnAdmin || isSelectCompany)) {
+  // 1. Si no está logueado y va a un área protegida
+  if (!isLoggedIn && isProtected) {
     return ROUTES.signIn;
   }
 

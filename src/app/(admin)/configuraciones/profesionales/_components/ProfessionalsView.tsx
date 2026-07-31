@@ -2,29 +2,30 @@
 
 import { Button } from "@/components/ui/button";
 import { ListFilter } from "lucide-react";
-import { ServiceTable } from "@/components/admin/config/service/service-table";
-import { useServices } from "@/hooks/service";
+import { DataTable } from "@/components/ui/datatable";
+import { columns } from "@/@core/config/professionals/columns";
+import { useProfessionals } from "@/hooks/professionals";
 import InputSearch from "@/components/ui/input-search";
 import StateWrapper from "@/components/admin/config/service/service-wrapper";
 import BtnAdd from "@/components/ui/btn-add";
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 
-export function ServicesView() {
+export function ProfessionalsView() {
   const [searchTerm, setSearchTerm] = useState("");
-  const { data, isLoading, isError } = useServices(searchTerm);
+  const { data, isLoading, isError } = useProfessionals(searchTerm);
 
   return (
     <StateWrapper isLoading={isLoading} isError={isError}>
       <div className="p-4 lg:px-8 py-6">
         <PageHeader
-          title="Gestión de Servicios"
-          subtitle="Administra los diferentes tipos de servicios de limpieza, tarifas y parámetros de asignación."
+          title="Gestión de Profesionales"
+          subtitle="Administra el personal especializado y sus roles de servicio en tus sucursales."
           breadcrumbs={[
             { title: "Configuraciones" },
-            { title: "Servicios", url: "/admin/configuraciones/servicios" },
+            { title: "Profesionales", url: "/configuraciones/profesionales" },
           ]}
-          action={<BtnAdd text="Servicio" />}
+          action={<BtnAdd text="Profesional" />}
         />
         <div className="rounded-xl bg-muted/50 p-8">
           <div className="flex mb-4">
@@ -33,7 +34,7 @@ export function ServicesView() {
               <ListFilter /> Filtro
             </Button>
           </div>
-          <ServiceTable services={data ?? []} />
+          <DataTable columns={columns} data={data ?? []} />
         </div>
       </div>
     </StateWrapper>

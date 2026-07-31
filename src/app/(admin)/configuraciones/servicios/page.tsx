@@ -12,7 +12,7 @@ export default function ServicesPage() {
       <BreadcrumbSetter
         items={[
           { title: "Configuraciones" },
-          { title: "Servicios", url: "/admin/configuraciones/servicios" },
+          { title: "Servicios", url: "/configuraciones/servicios" },
         ]}
       />
       <ServicesView />

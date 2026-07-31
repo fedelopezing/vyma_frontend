@@ -19,7 +19,7 @@ export default async function SelectCompanyPage() {
   }
 
   if (!session.requiresCompanySelection) {
-    redirect("/admin/calendario");
+    redirect("/dashboard");
   }
 
   if (!session.companies || session.companies.length === 0) {

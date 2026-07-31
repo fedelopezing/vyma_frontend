@@ -36,7 +36,7 @@ export function useSelectCompany() {
         user: data.user,
       });
 
-      router.push("/admin/calendario");
+      router.push("/dashboard");
       router.refresh(); // Ensure RSC state is re-evaluated
     },
   });
