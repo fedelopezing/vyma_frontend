@@ -3,18 +3,30 @@ import Image from "next/image";
 export function LoginHero() {
   return (
     <div className="flex flex-col items-center text-center mb-8 w-full">
-      <div className="h-14 mb-6 flex items-center justify-center">
-        <Image src="/images/svgs/logo-alt.svg" alt="Vyma logo" width={150} height={64} priority />
+      {/* Brand Logo with micro-interaction */}
+      <div className="h-14 mb-6 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
+        <Image
+          src="/images/svgs/logo-alt.svg"
+          alt="Vyma SaaS logo"
+          width={140}
+          height={56}
+          priority
+        />
       </div>
-      <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">¡Hola!</h1>
-      <div className="space-y-1">
-        <p className="text-sm text-primary font-medium tracking-wide">
-          Organiza tu tiempo con armonía.
-        </p>
-        <p className="text-xs text-muted-foreground max-w-[280px] mx-auto leading-relaxed mt-2">
-          Ingresa tus credenciales para acceder al panel de administración.
-        </p>
+
+      {/* Enterprise Tag Badge */}
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-semibold tracking-wide uppercase mb-3">
+        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+        Vyma Enterprise Platform
       </div>
+
+      {/* Main Heading & Subtitle */}
+      <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground mb-2">
+        Bienvenido de nuevo
+      </h1>
+      <p className="text-xs sm:text-sm text-muted-foreground max-w-[300px] leading-relaxed">
+        Ingresa tus credenciales para gestionar tus espacios de trabajo y servicios.
+      </p>
     </div>
   );
 }

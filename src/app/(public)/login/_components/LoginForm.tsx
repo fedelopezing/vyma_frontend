@@ -47,15 +47,17 @@ export function LoginForm() {
                   name="email"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <FormLabel className="text-xs text-muted-foreground ml-1">Email</FormLabel>
+                      <FormLabel className="text-xs font-medium text-muted-foreground ml-1">
+                        Correo corporativo
+                      </FormLabel>
                       <FormControl>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Mail className="h-[20px] w-[20px] text-muted-foreground group-focus-within:text-primary transition-colors duration-200" />
+                            <Mail className="h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors duration-200" />
                           </div>
                           <Input
-                            placeholder="nombre@ejemplo.com"
-                            className="w-full pl-11 pr-4 h-12 bg-secondary/40 border-none rounded-xl text-foreground placeholder:text-muted-foreground/60 transition-all duration-200 outline-none focus-visible:ring-1 focus-visible:ring-primary/40 focus:bg-secondary/60"
+                            placeholder="tu.nombre@empresa.com"
+                            className="w-full pl-11 pr-4 h-12 bg-secondary/40 border border-border/40 rounded-xl text-foreground placeholder:text-muted-foreground/50 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus:bg-secondary/60"
                             {...field}
                           />
                         </div>
@@ -70,30 +72,31 @@ export function LoginForm() {
                   name="password"
                   render={({ field }) => (
                     <FormItem className="space-y-1.5">
-                      <FormLabel className="text-xs text-muted-foreground ml-1">
-                        Contraseña
+                      <FormLabel className="text-xs font-medium text-muted-foreground ml-1">
+                        Contraseña de acceso
                       </FormLabel>
                       <FormControl>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Lock className="h-[20px] w-[20px] text-muted-foreground group-focus-within:text-primary transition-colors duration-200" />
+                            <Lock className="h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors duration-200" />
                           </div>
                           <Input
                             type={showPassword ? "text" : "password"}
                             placeholder="••••••••"
-                            className="w-full pl-11 pr-12 h-12 bg-secondary/40 border-none rounded-xl text-foreground placeholder:text-muted-foreground/60 transition-all duration-200 outline-none focus-visible:ring-1 focus-visible:ring-primary/40 focus:bg-secondary/60"
+                            className="w-full pl-11 pr-12 h-12 bg-secondary/40 border border-border/40 rounded-xl text-foreground placeholder:text-muted-foreground/50 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus:bg-secondary/60"
                             {...field}
                             autoComplete="off"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+                            aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                            className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer"
                           >
                             {showPassword ? (
-                              <EyeOff className="h-[20px] w-[20px]" />
+                              <EyeOff className="h-5 w-5" />
                             ) : (
-                              <Eye className="h-[20px] w-[20px]" />
+                              <Eye className="h-5 w-5" />
                             )}
                           </button>
                         </div>
@@ -105,43 +108,45 @@ export function LoginForm() {
 
                 <ButtonLoader
                   isPending={isPending}
-                  submitText="Iniciar Sesión"
-                  loadingText="Iniciando..."
-                  className="w-full h-12 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/95 active:scale-[0.98] transition-all duration-200 mt-6"
+                  submitText="Ingresar a la Plataforma"
+                  loadingText="Autenticando..."
+                  className="w-full h-12 bg-primary text-primary-foreground font-semibold rounded-xl hover:opacity-90 active:scale-[0.98] transition-all duration-200 mt-6 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30"
                 />
               </form>
             </Form>
 
             <p className="text-xs text-muted-foreground text-center mt-6">
-              ¿Olvidaste tu contraseña?{" "}
+              ¿Problemas para acceder?{" "}
               <Link
                 href="/forgot-password"
-                className="text-primary font-medium transition-colors hover:text-primary/80"
+                className="text-primary font-semibold transition-colors hover:underline"
               >
-                Recuperar
+                Recuperar clave
               </Link>
             </p>
 
             <div className="w-full flex items-center gap-4 py-2 mt-6">
               <div className="h-[1px] flex-1 bg-border/40"></div>
-              <span className="text-xs text-muted-foreground/60 font-medium">o accede con</span>
+              <span className="text-xs text-muted-foreground/70 font-medium">
+                o accede con identidad
+              </span>
               <div className="h-[1px] flex-1 bg-border/40"></div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 w-full mt-4">
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/35 border border-border/10 rounded-xl hover:bg-secondary/60 active:scale-[0.98] transition-all duration-200"
+                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/40 border border-border/40 rounded-xl hover:bg-secondary/80 active:scale-[0.98] transition-all duration-200 cursor-pointer"
               >
                 <GoogleIcon />
-                <span className="text-xs font-medium text-foreground">Google</span>
+                <span className="text-xs font-semibold text-foreground">Google</span>
               </button>
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/35 border border-border/10 rounded-xl hover:bg-secondary/60 active:scale-[0.98] transition-all duration-200"
+                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/40 border border-border/40 rounded-xl hover:bg-secondary/80 active:scale-[0.98] transition-all duration-200 cursor-pointer"
               >
-                <Key className="h-4 w-4 text-muted-foreground" />
-                <span className="text-xs font-medium text-foreground">SSO</span>
+                <Key className="h-4 w-4 text-primary" />
+                <span className="text-xs font-semibold text-foreground">SSO Enterprise</span>
               </button>
             </div>
           </div>
@@ -151,10 +156,10 @@ export function LoginForm() {
       <footer className="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
         <div className="pointer-events-auto">
           <a
-            className="text-[11px] text-muted-foreground/50 hover:text-muted-foreground transition-colors duration-200"
+            className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-200"
             href="#"
           >
-            © 2024 Vyma Admin Suite • Ayuda
+            © 2026 Vyma Enterprise Platform • Ayuda & Términos
           </a>
         </div>
       </footer>
