@@ -1,68 +1,234 @@
 ---
-description: Flujo de Trabajo para implementar el código detallado en un RFC Técnico utilizando el agente Senior Frontend Developer
+description: Implementa un módulo del admin Next.js capa por capa siguiendo el RFC aprobado.
 ---
 
-# Workflow: El Ejecutor Modular
+# Workflow: `/develop-module` — Implementación de Módulo Admin (Next.js)
 
-Este flujo de trabajo guía al agente **Senior Frontend Developer** ([frontend-developer.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/rules/frontend-developer.md)) en la implementación secuencial e incremental del código base de una funcionalidad, basándose en la sección **5. Sequential Implementation Plan** de un RFC Técnico aprobado (generado mediante [create-rfc.md](file:///c:/Users/fedel/Next/vyma_frontend/.agents/workflows/create-rfc.md)) y respetando siempre la [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md).
+Este workflow asiste al agente adoptando el rol de **Frontend Developer** y **Frontend Tech Lead** para implementar un módulo del admin panel capa por capa.
 
----
-
-## Fase 1: Lectura del RFC y Configuración del Checklist
-
-1. **Entrada:** El desarrollador humano proporciona la ruta del RFC técnico aprobado en `docs/RFCs/`.
-2. **Instrucción al Agente Senior Developer:**
-   > "Por favor, lee el RFC aprobado en `[Ruta del RFC, ej. docs/RFCs/001-admin-noticias.md]`. Extrae la sección `5. Sequential Implementation Plan` y crea un checklist local. Utiliza tu perfil para comenzar a implementar la primera tarea de la Capa 1."
-3. **Comportamiento del Agente:** El agente lee el RFC, extrae el plan de implementación y responde confirmando las tareas identificadas y la estructura de archivos que va a crear o modificar.
+- **Comando:** `/develop-module`
+- **Prerequisito:** RFC aprobado en `docs/RFCs/`.
 
 ---
 
-## Fase 2: Implementación Incremental por Capas
+## 📋 Instrucciones para el Agente
 
-El Senior Developer implementará la funcionalidad de manera incremental, capa por capa, para evitar errores de compilación masivos y asegurar que cada componente esté debidamente tipado y probado.
+### Fase 1: Lectura del RFC
 
-### Capa 1: Contratos, Interfaces y Tipos (Zod + TypeScript)
-- Crear los esquemas de validación Zod y las interfaces de TypeScript.
-- Ubicación: `src/@core/types/` (si son globales) o la carpeta privada `_types/` del módulo.
-- **Acción:** Escribir el código y validar que TypeScript no arroje errores de tipo.
-
-### Capa 2: Peticiones API y Acciones del Servidor (Axios + Server Actions)
-- Implementar las llamadas API con la instancia interceptada de Axios (`src/lib/axios.ts`) en `src/@core/actions/`.
-- Crear los Server Actions para mutaciones (formularios, acciones de botones) en la carpeta privada `_actions/` del módulo.
-- **Acción:** Validar la importación correcta de Axios y el uso correcto de `'use server'`.
-
-### Capa 3: UI Primitivas / Componentes Hoja (Tailwind + Shadcn/UI)
-- Desarrollar los componentes visuales interactivos y estáticos en `_components/` (ej. tablas, formularios, botones interactivos).
-- Marcar con `'use client'` únicamente los componentes hoja que requieran estado, efectos o APIs del navegador.
-- Seguir la estética premium de la [CONSTITUTION.md](file:///c:/Users/fedel/Next/vyma_frontend/CONSTITUTION.md) (animaciones suaves de hover, colores HSL armónicos de shadcn).
-
-### Capa 4: Custom Hooks y Estado (React Query)
-- Crear los custom hooks en `_hooks/` o `src/hooks/` envolviendo las consultas a la API con TanStack React Query.
-- Definir claves de consulta (`queryKey`) coherentes y manejar correctamente el estado de carga (`isLoading`, `isFetching`) y revalidación.
-
-### Capa 5: Ensamblaje de Vistas y Ruteo (RSC)
-- Integrar todos los componentes, hooks y acciones en las vistas principales del módulo (`page.tsx` y `layout.tsx`).
-- Asegurar que estas vistas sean Server Components por defecto y manejen la carga inicial de datos.
-- Configurar las pantallas de error y carga específicas mediante `error.tsx` y `loading.tsx`.
+1. Lee el RFC del módulo admin.
+2. Extrae el plan de implementación (tareas ordenadas).
+3. Lee `CONSTITUTION.md` secciones 5 (RSC) y 7 (Data Fetching) para reglas clave.
 
 ---
 
-## Fase 3: Verificación y Control de Calidad Local
+### Fase 2: Tipos y Contratos
 
-Antes de entregar cada tarea o dar por concluido el módulo, el agente debe:
-1. **Comprobar Next.js 15+ Params:** Validar que todos los `params` y `searchParams` dinámicos estén tipados como `Promise` y debidamente esperados con `await` o desenvueltos con `React.use()`.
-2. **Control de Redirecciones:** Asegurarse de no silenciar los redireccionamientos de Next.js (`redirect()`, `notFound()`) dentro de bloques `try-catch` genéricos.
-3. **Optimización de Imágenes y Fuentes:** Validar que no se usen etiquetas `<img>` y en su lugar se use el componente `Image` de `next/image` con tamaños y prioridades adecuadas.
-4. **Verificación de Compilación:** Proponer o ejecutar localmente comandos de análisis estático:
-   - `npm run lint` para reglas de código.
-   - `npm run build` para validar que el tipado y la compilación de producción no tengan errores.
+```typescript
+// src/@core/types/[feature].ts
+export interface Feature {
+  id: string;
+  title: string;
+  slug: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+```
+
+```typescript
+// src/app/(protected)/[module]/_types/index.ts
+import { z } from 'zod';
+
+export const FeatureSchema = z.object({
+  title: z.string().min(1, 'Title is required').max(255),
+  slug: z.string().min(1).max(255),
+  content: z.string().min(10),
+});
+
+export type FeatureFormData = z.infer<typeof FeatureSchema>;
+```
 
 ---
 
-## Fase 4: Handoff y Reporte de Progreso
+### Fase 3: Server Actions
 
-1. Por cada tarea completada, el agente debe actualizar su reporte indicando:
-   - Archivos creados o modificados con sus respectivas rutas clicables.
-   - Estado del checklist del plan (ej. `[x] Capa 1`, `[/] Capa 2`, `[ ] Capa 3`).
-   - Cualquier decisión técnica o supuesto asumido durante el desarrollo.
-2. Al finalizar todas las capas, el agente presentará el módulo listo para revisión humana y pruebas funcionales.
+```typescript
+// src/app/(protected)/[module]/_actions/create-feature.ts
+'use server';
+import { revalidatePath } from 'next/cache';
+import { unstable_rethrow } from 'next/navigation';
+import { api } from '@/lib';
+import type { FeatureFormData } from '../_types';
+
+export async function createFeature(data: FeatureFormData) {
+  try {
+    await api.post('/feature', data);
+    revalidatePath('/admin/feature');
+    return { success: true };
+  } catch (error) {
+    unstable_rethrow(error);
+    return { error: 'Failed to create feature. Please try again.' };
+  }
+}
+```
+
+---
+
+### Fase 4: React Query Hook
+
+```typescript
+// src/app/(protected)/[module]/_hooks/use-feature.ts
+'use client';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib';
+import type { Feature, PaginatedResponse } from '@/@core';
+
+export function useFeatures(page: number, search?: string) {
+  return useQuery<PaginatedResponse<Feature>>({
+    queryKey: ['features', page, search],
+    queryFn: async () => {
+      const params = new URLSearchParams({ page: String(page), limit: '20' });
+      if (search) params.set('search', search);
+      const { data } = await api.get<PaginatedResponse<Feature>>(`/feature?${params}`);
+      return data;
+    },
+    staleTime: 30_000,
+  });
+}
+```
+
+---
+
+### Fase 5: Componentes Client
+
+#### Tabla
+
+```tsx
+// src/app/(protected)/[module]/_components/FeatureTable.tsx
+'use client';
+import { useFeatures } from '../_hooks/use-feature';
+
+interface FeatureTableProps {
+  initialPage?: number;
+}
+
+export function FeatureTable({ initialPage = 1 }: FeatureTableProps) {
+  const { data, isLoading, error } = useFeatures(initialPage);
+
+  if (isLoading) return <FeatureTableSkeleton />;
+  if (error) return <div>Error loading features</div>;
+
+  return (
+    <table className="w-full">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Slug</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data?.data.map((feature) => (
+          <tr key={feature.id}>
+            <td>{feature.title}</td>
+            <td>{feature.slug}</td>
+            <td>{/* Edit / Delete buttons */}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+```
+
+#### Formulario con React Hook Form + Zod
+
+```tsx
+// src/app/(protected)/[module]/_components/FeatureForm.tsx
+'use client';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FeatureSchema, type FeatureFormData } from '../_types';
+import { createFeature } from '../_actions/create-feature';
+
+interface FeatureFormProps {
+  defaultValues?: Partial<FeatureFormData>;
+  featureId?: string;
+}
+
+export function FeatureForm({ defaultValues, featureId }: FeatureFormProps) {
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FeatureFormData>({
+    resolver: zodResolver(FeatureSchema),
+    defaultValues,
+  });
+
+  const onSubmit = async (data: FeatureFormData) => {
+    const result = featureId
+      ? await updateFeature(featureId, data)
+      : await createFeature(data);
+    if (result.error) toast.error(result.error);
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div>
+        <label htmlFor="title">Title</label>
+        <input id="title" {...register('title')} />
+        {errors.title && <p className="text-red-500">{errors.title.message}</p>}
+      </div>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Saving...' : 'Save'}
+      </button>
+    </form>
+  );
+}
+```
+
+---
+
+### Fase 6: Páginas (RSC)
+
+```tsx
+// src/app/(protected)/[module]/page.tsx
+import { api } from '@/lib';
+import type { PaginatedResponse, Feature } from '@/@core';
+import { FeatureTable } from './_components/FeatureTable';
+import Link from 'next/link';
+
+export default async function FeaturePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  const currentPage = Number(page ?? 1);
+
+  return (
+    <main className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Features</h1>
+        <Link href="/admin/feature/new">
+          <button>New Feature</button>
+        </Link>
+      </div>
+      <FeatureTable initialPage={currentPage} />
+    </main>
+  );
+}
+```
+
+---
+
+### Fase 7: Verificación
+
+1. `npm run build` → cero errores TypeScript.
+2. Verificar que todas las rutas cargan sin error en dev.
+3. Probar flujo completo: crear → listar → editar → eliminar.
+4. Informar al usuario archivos creados y próximo paso.
