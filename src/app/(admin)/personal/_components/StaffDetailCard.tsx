@@ -10,6 +10,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { formatCurrency, formatDate, getInitials } from "@/lib";
 import {
+  formatNationalId,
+  formatGender,
+  formatContractType,
+  formatPaymentType,
+  getWhatsAppLink,
+} from "../_lib/formatters";
+import {
   Pencil,
   RefreshCw,
   Trash2,
@@ -19,6 +26,7 @@ import {
   FileText,
   IdCard,
   MapPin,
+  MessageCircle,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -52,7 +60,7 @@ export function StaffDetailCard({ staffMember }: Props) {
                 Cédula (CI):
               </span>
               <span className="font-semibold font-mono text-foreground">
-                {staffMember.nationalId}
+                {formatNationalId(staffMember.nationalId)}
               </span>
             </div>
             <div className="flex justify-between items-center">
@@ -159,15 +167,30 @@ export function StaffDetailCard({ staffMember }: Props) {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Cédula</p>
-                  <p className="font-medium font-mono">{staffMember.nationalId}</p>
+                  <p className="font-medium font-mono">
+                    {formatNationalId(staffMember.nationalId)}
+                  </p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Género</p>
-                  <p className="font-medium">{staffMember.gender}</p>
+                  <p className="font-medium">{formatGender(staffMember.gender)}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Teléfono</p>
-                  <p className="font-medium">{staffMember.phone || "-"}</p>
+                  {staffMember.phone ? (
+                    <a
+                      href={getWhatsAppLink(staffMember.phone) ?? "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-emerald-400 transition-colors group"
+                      title="Abrir en WhatsApp Web"
+                    >
+                      <span>{staffMember.phone}</span>
+                      <MessageCircle className="h-3.5 w-3.5 text-emerald-500 group-hover:scale-110 transition-transform shrink-0" />
+                    </a>
+                  ) : (
+                    <p className="font-medium text-muted-foreground">-</p>
+                  )}
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Email</p>
@@ -193,7 +216,7 @@ export function StaffDetailCard({ staffMember }: Props) {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Tipo de Contrato</p>
-                  <p className="font-medium">{staffMember.contractType}</p>
+                  <p className="font-medium">{formatContractType(staffMember.contractType)}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Fecha de Ingreso</p>
@@ -219,7 +242,7 @@ export function StaffDetailCard({ staffMember }: Props) {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Tipo de Pago</p>
-                  <p className="font-medium">{staffMember.paymentType}</p>
+                  <p className="font-medium">{formatPaymentType(staffMember.paymentType)}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Cobertura IPS</p>

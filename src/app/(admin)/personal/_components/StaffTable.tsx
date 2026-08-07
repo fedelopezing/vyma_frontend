@@ -27,6 +27,7 @@ import {
 import { StaffStatus } from "@/@core";
 import { Eye, Pencil, Plus, Search, UserX } from "lucide-react";
 import { getInitials } from "@/lib";
+import { formatNationalId } from "../_lib/formatters";
 import { TablePagination } from "@/components/ui/table-pagination";
 
 export function StaffTable() {
@@ -154,7 +155,7 @@ export function StaffTable() {
                     </div>
                   </TableCell>
                   <TableCell className="text-sm font-mono text-muted-foreground">
-                    {staff.nationalId}
+                    {formatNationalId(staff.nationalId)}
                   </TableCell>
                   <TableCell className="text-sm">{staff.position}</TableCell>
                   <TableCell className="text-sm text-muted-foreground">

@@ -27,6 +27,7 @@ import { StaffMemberSchema, type StaffMemberFormData } from "../_types";
 import { createStaff } from "../_actions/create-staff";
 import { updateStaff } from "../_actions/update-staff";
 import { StaffGender, ContractType, PaymentType } from "@/@core";
+import { formatNumberWithDots, parseFormattedNumber } from "../_lib/formatters";
 
 interface Props {
   defaultValues?: Partial<StaffMemberFormData>;
@@ -105,7 +106,14 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Cédula de Identidad *</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input
+                        {...field}
+                        placeholder="Ej: 4.987.654"
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/[^\d.]/g, "");
+                          field.onChange(val);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -140,7 +148,15 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Teléfono</FormLabel>
                     <FormControl>
-                      <Input {...field} value={field.value || ""} />
+                      <Input
+                        {...field}
+                        value={field.value || ""}
+                        placeholder="Ej: +595 982 111333"
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/[^\d\s+-]/g, "");
+                          field.onChange(val);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -218,8 +234,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                       <SelectContent>
                         <SelectItem value={ContractType.FULL_TIME}>Tiempo Completo</SelectItem>
                         <SelectItem value={ContractType.PART_TIME}>Medio Tiempo</SelectItem>
-                        <SelectItem value={ContractType.CASUAL}>Ocasional</SelectItem>
-                        <SelectItem value={ContractType.CONTRACTOR}>Contratista</SelectItem>
+                        <SelectItem value={ContractType.CASUAL}>Ocasional / Eventual</SelectItem>
+                        <SelectItem value={ContractType.CONTRACTOR}>
+                          Contratista / Servicios
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -264,7 +282,15 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Salario Base *</FormLabel>
                     <FormControl>
-                      <Input type="number" {...field} />
+                      <Input
+                        type="text"
+                        placeholder="Ej: 3.000.000"
+                        value={formatNumberWithDots(field.value)}
+                        onChange={(e) => {
+                          const parsed = parseFormattedNumber(e.target.value);
+                          field.onChange(parsed);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -313,7 +339,15 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Tarifa por Hora</FormLabel>
                     <FormControl>
-                      <Input type="number" {...field} value={field.value ?? ""} />
+                      <Input
+                        type="text"
+                        placeholder="Ej: 25.000"
+                        value={formatNumberWithDots(field.value)}
+                        onChange={(e) => {
+                          const parsed = parseFormattedNumber(e.target.value);
+                          field.onChange(parsed);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
