@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { LayoutDashboard, Users, CreditCard, CalendarDays, BarChart, Settings } from "lucide-react";
+import { LayoutDashboard, Users } from "lucide-react";
 
 import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from "@/components/ui/sidebar";
 import { NavMain } from "@/components/sidebar/nav-main";
@@ -16,34 +16,10 @@ const data = {
       isActive: true,
     },
     {
-      title: "Personnel",
-      url: "#",
+      title: "Personal",
+      url: "/personal",
       icon: Users,
-      items: [
-        { title: "Lista de Personal", url: "/configuraciones/profesionales" },
-        { title: "Turnos y Horarios", url: "#" },
-        { title: "Liquidaciones", url: "#" },
-      ],
-    },
-    {
-      title: "Billing",
-      url: "#",
-      icon: CreditCard,
-    },
-    {
-      title: "Bookings",
-      url: "#",
-      icon: CalendarDays,
-    },
-    {
-      title: "Reports",
-      url: "#",
-      icon: BarChart,
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings,
+      items: [{ title: "Gestión de Personal", url: "/personal" }],
     },
   ],
 };

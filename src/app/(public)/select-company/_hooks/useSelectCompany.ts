@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { logout } from "@/@core/actions/auth/auth.actions";
 import type { AuthSuccess } from "@/@core/types/auth.types";
+import { setAuthCache } from "@/lib";
 
 export function useSelectCompany() {
   const router = useRouter();
@@ -28,6 +29,7 @@ export function useSelectCompany() {
       return res.json() as Promise<AuthSuccess>;
     },
     onSuccess: async (data, companyUuid) => {
+      setAuthCache(data.accessToken, companyUuid);
       // NextAuth session update. Trigger update in jwt callback.
       await update({
         accessToken: data.accessToken,

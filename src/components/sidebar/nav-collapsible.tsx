@@ -33,13 +33,16 @@ const NavCollapsible = ({ item }: { item: MenuItemType }) => {
         <CollapsibleContent>
           <SidebarMenuSub className="ml-6 border-l-transparent pl-4 space-y-1">
             {item.items?.map((subItem) => {
-              const isSubActive = subItem.url !== "#" && pathname === subItem.url;
+              const isSubActive =
+                subItem.url !== "#" &&
+                (pathname === subItem.url ||
+                  (subItem.url !== "/" && pathname.startsWith(`${subItem.url}/`)));
               return (
                 <SidebarMenuSubItem key={subItem.title}>
                   <SidebarMenuSubButton
                     asChild
                     isActive={isSubActive}
-                    className="hover:text-sidebar-primary transition-colors text-sidebar-foreground/70 py-2 h-auto text-xs font-medium data-[active=true]:text-sidebar-primary data-[active=true]:font-semibold"
+                    className="hover:bg-transparent hover:text-primary transition-colors text-sidebar-foreground/70 py-2 h-auto text-xs font-medium data-[active=true]:bg-transparent data-[active=true]:text-primary data-[active=true]:font-semibold"
                   >
                     <Link href={subItem.url}>
                       <span>{subItem.title}</span>

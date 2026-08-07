@@ -25,8 +25,19 @@ const api = axios.create({
 // ── Estado en Memoria (Caché & Colas) ────────────────────────────────────────
 
 let cachedAccessToken: string | null = null;
+let cachedCompanyId: string | null = null;
 let isRefreshing = false;
 let failedQueue: Array<{ resolve: (token: string) => void; reject: (err: unknown) => void }> = [];
+
+export const clearAuthCache = () => {
+  cachedAccessToken = null;
+  cachedCompanyId = null;
+};
+
+export const setAuthCache = (accessToken: string | null, companyId: string | null) => {
+  cachedAccessToken = accessToken;
+  cachedCompanyId = companyId;
+};
 
 const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((promise) => {
@@ -43,7 +54,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
 
 /**
  * Interceptor de Petición (Request)
- * Inyecta el token de autorización en rutas protegidas.
+ * Inyecta el token de autorización y el X-Company-Id en rutas protegidas.
  * Utiliza una caché en memoria para no penalizar el rendimiento con un fetch por petición.
  */
 const onRequest = async (
@@ -52,8 +63,8 @@ const onRequest = async (
   const isPublicRoute = publicRoutes.some((route) => config.url?.includes(route));
 
   if (!isPublicRoute && typeof window !== "undefined") {
-    // Si no tenemos token en memoria, lo vamos a buscar una sola vez
-    if (!cachedAccessToken) {
+    // Si no tenemos token o companyId en memoria, los traemos de la sesión
+    if (!cachedAccessToken || !cachedCompanyId) {
       try {
         const response = await fetch("/api/auth/session");
         if (response.ok) {
@@ -61,14 +72,22 @@ const onRequest = async (
           if (session?.accessToken) {
             cachedAccessToken = session.accessToken;
           }
+          if (session?.companyUuid) {
+            cachedCompanyId = session.companyUuid;
+          } else if (session?.user?.company?.uuid) {
+            cachedCompanyId = session.user.company.uuid;
+          }
         }
       } catch (error) {
-        console.error("Error obteniendo el token de sesión:", error);
+        console.error("Error obteniendo los datos de sesión:", error);
       }
     }
 
     if (cachedAccessToken) {
       config.headers.set("Authorization", `Bearer ${cachedAccessToken}`);
+    }
+    if (cachedCompanyId) {
+      config.headers.set("X-Company-Id", cachedCompanyId);
     }
   }
 
@@ -90,6 +109,9 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
         failedQueue.push({ resolve, reject });
       }).then((token) => {
         originalRequest.headers.set("Authorization", `Bearer ${token}`);
+        if (cachedCompanyId) {
+          originalRequest.headers.set("X-Company-Id", cachedCompanyId);
+        }
         return api(originalRequest);
       });
     }
@@ -112,10 +134,13 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
 
       // Reintentamos la petición original fallida
       originalRequest.headers.set("Authorization", `Bearer ${accessToken}`);
+      if (cachedCompanyId) {
+        originalRequest.headers.set("X-Company-Id", cachedCompanyId);
+      }
       return api(originalRequest);
     } catch (refreshError) {
       // Si el refresh falla (ej. refresh token expirado), limpiamos la caché y deslogueamos
-      cachedAccessToken = null;
+      clearAuthCache();
       processQueue(refreshError, null);
       if (typeof window !== "undefined") {
         window.location.href = "/login";

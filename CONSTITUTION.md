@@ -65,8 +65,11 @@ src/app/dashboard/
 │   ├── StatCard.tsx       # Componente de UI secundario
 │   └── AnalyticsChart.tsx # Componente interactivo cliente ('use client')
 │
-├── _actions/              # Server Actions exclusivas para mutaciones del módulo
+├── _actions/              # Server Actions y funciones de datos del servidor para el módulo
 │   └── updateProfile.ts
+│
+├── _metadata/             # Generadores de Metadata y objetos estáticos para SEO/Títulos de páginas
+│   └── dashboard.metadata.ts
 │
 ├── _hooks/                # Custom hooks específicos de la lógica del módulo
 │   └── useDashboardData.ts
