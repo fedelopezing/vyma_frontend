@@ -65,7 +65,8 @@ Every new module in `src/app/(protected)/[module]/` must follow:
 ├── loading.tsx         # Auto Suspense boundary
 ├── error.tsx           # 'use client' error boundary
 ├── _components/        # Client components (leaf, minimal)
-├── _actions/           # Server Actions for all mutations
+├── _actions/           # Server Actions & Server Data Functions
+├── _metadata/          # Metadata generators & static SEO objects
 ├── _hooks/             # React Query hooks (client-side)
 ├── _types/             # Zod schemas + inferred types
 └── _lib/               # Local helpers

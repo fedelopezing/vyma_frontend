@@ -12,13 +12,29 @@ const formatCurrency = (value: number, currency: string = "PYG") => {
   }).format(value);
 };
 
-export function getInitials(name: string): string {
-  return name
+export function getInitials(first: string, last?: string): string {
+  if (last) {
+    return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
+  }
+  return first
     .split(" ")
+    .filter(Boolean)
     .map((word) => word[0])
     .join("")
     .substring(0, 2)
     .toUpperCase();
+}
+
+/**
+ * Formatea una fecha ISO o string (YYYY-MM-DD) a formato DD/MM/YYYY.
+ */
+export function formatDate(dateStr?: string | null): string {
+  if (!dateStr) return "-";
+  const cleanDate = dateStr.split("T")[0];
+  const parts = cleanDate.split("-");
+  if (parts.length !== 3) return dateStr;
+  const [year, month, day] = parts;
+  return `${day}/${month}/${year}`;
 }
 
 export function getAvatarStyles(index: number): string {
