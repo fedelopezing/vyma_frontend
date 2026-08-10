@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pack": "next build && node -e \"const fs=require('fs'); if(fs.existsSync('public')) fs.cpSync('public', '.next/standalone/public', {recursive:true}); if(fs.existsSync('.next/static')) fs.cpSync('.next/static', '.next/standalone/.next/static', {recursive:true}); if(fs.existsSync('ecosystem.config.js')) fs.copyFileSync('ecosystem.config.js', '.next/standalone/ecosystem.config.js'); console.log('✅ Archivos estáticos copiados a .next/standalone');\"",
     "start": "next start",
     "lint": "next lint",
     "test:cov": "echo 'No tests defined yet'"

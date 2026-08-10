@@ -1,0 +1,74 @@
+name: Deploy to Production (CentOS 7)
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar .env.production
+        run: |
+          cat << 'EOF' > .env.production
+          NODE_ENV=production
+          NEXT_PUBLIC_API_URL="https://backend.puntocode.com.py"
+          AUTH_TRUST_HOST=true
+          AUTH_URL="https://vyma.puntocode.com.py"
+          NEXTAUTH_URL="https://vyma.puntocode.com.py"
+          AUTH_SECRET="${{ secrets.AUTH_SECRET }}"
+          SESSION_SECRET="${{ secrets.SESSION_SECRET }}"
+          EOF
+
+      - name: Compilar y empaquetar Next.js Standalone
+        run: npm run build:pack
+
+      - name: Limpiar compilación anterior en el servidor CentOS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            rm -rf /var/www/nodejs/vyma-admin/.next
+
+      - name: Copiar archivos compilados al servidor CentOS (SCP)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          source: ".next/standalone/*"
+          target: "/var/www/nodejs/vyma-admin"
+          strip_components: 2
+          overwrite: true
+
+      - name: Reiniciar aplicación en PM2 vía SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            cd /var/www/nodejs/vyma-admin
+            pm2 restart ecosystem.config.js --update-env || pm2 restart vyma-admin --update-env
