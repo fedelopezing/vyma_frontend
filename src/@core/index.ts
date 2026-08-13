@@ -13,6 +13,7 @@ export { type MenuItemType } from "@/@core/types/menu-item.type";
 export { type Service } from "@/@core/types/services.types";
 export { type Professional } from "@/@core/types/professionals.types";
 export * from "@/@core/types/staff.types";
+export * from "@/@core/types/clients.types";
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";

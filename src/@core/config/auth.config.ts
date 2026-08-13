@@ -139,6 +139,7 @@ function evaluateAccess(
 }
 
 export const authConfig = {
+  trustHost: true,
   pages: {
     signIn: ROUTES.signIn,
   },
