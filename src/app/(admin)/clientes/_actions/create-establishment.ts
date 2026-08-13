@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { EstablishmentSchema } from '../_types';
-import type { EstablishmentFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { EstablishmentSchema } from "../_types";
+import type { EstablishmentFormData } from "../_types";
 
 export async function createEstablishment(clientId: string, data: EstablishmentFormData) {
   const headers = await getAuthHeaders();
@@ -20,6 +20,6 @@ export async function createEstablishment(clientId: string, data: EstablishmentF
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el establecimiento' };
+    return { success: false, error: "Error al crear el establecimiento" };
   }
 }

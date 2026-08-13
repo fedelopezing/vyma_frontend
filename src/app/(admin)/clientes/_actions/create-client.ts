@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { ClientSchema } from '../_types';
-import type { ClientFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { ClientSchema } from "../_types";
+import type { ClientFormData } from "../_types";
 
 export async function createClient(data: ClientFormData) {
   const headers = await getAuthHeaders();
@@ -15,11 +15,11 @@ export async function createClient(data: ClientFormData) {
   }
 
   try {
-    await api.post('/clients', validated.data, { headers });
-    revalidatePath('/clientes');
+    await api.post("/clients", validated.data, { headers });
+    revalidatePath("/clientes");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el cliente' };
+    return { success: false, error: "Error al crear el cliente" };
   }
 }

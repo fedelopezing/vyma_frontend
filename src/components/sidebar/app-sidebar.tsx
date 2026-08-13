@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { LayoutDashboard, Users } from "lucide-react";
+import { LayoutDashboard, Users, Building2 } from "lucide-react";
 
 import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from "@/components/ui/sidebar";
 import { NavMain } from "@/components/sidebar/nav-main";
@@ -14,6 +14,12 @@ const data = {
       url: "/dashboard",
       icon: LayoutDashboard,
       isActive: true,
+    },
+    {
+      title: "Clientes",
+      url: "/clientes",
+      icon: Building2,
+      items: [{ title: "Gestión de Clientes", url: "/clientes" }],
     },
     {
       title: "Personal",

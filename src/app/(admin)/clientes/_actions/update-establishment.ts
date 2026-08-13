@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { EstablishmentSchema } from '../_types';
-import type { EstablishmentFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { EstablishmentSchema } from "../_types";
+import type { EstablishmentFormData } from "../_types";
 
 export async function updateEstablishment(
   clientId: string,
@@ -25,6 +25,6 @@ export async function updateEstablishment(
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al actualizar el establecimiento' };
+    return { success: false, error: "Error al actualizar el establecimiento" };
   }
 }

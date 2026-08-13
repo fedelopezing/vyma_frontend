@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Users, LayoutDashboard, Settings, type LucideIcon } from "lucide-react";
+import {
+  ChevronRight,
+  Users,
+  LayoutDashboard,
+  Settings,
+  Building2,
+  type LucideIcon,
+} from "lucide-react";
 import { useBreadcrumb } from "@/contexts/breadcrumb-context";
 
 export interface BreadcrumbItemOverride {
@@ -22,6 +29,7 @@ interface ModuleBreadcrumbProps {
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
   Personal: Users,
+  Clientes: Building2,
   Dashboard: LayoutDashboard,
   Configuraciones: Settings,
 };
@@ -47,7 +55,8 @@ export function ModuleBreadcrumb({ items: customItems, className }: ModuleBreadc
       let title = seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, " ");
 
       if (seg === "personal") title = "Personal";
-      if (seg === "nuevo") title = "Nuevo Colaborador";
+      if (seg === "clientes") title = "Clientes";
+      if (seg === "nuevo") title = "Nuevo";
       if (seg === "edit") title = "Editar";
       if (seg === "dashboard") title = "Dashboard";
       if (seg === "configuraciones") title = "Configuraciones";

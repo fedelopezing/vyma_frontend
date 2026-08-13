@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { StaffAssignmentSchema } from '../_types';
-import type { StaffAssignmentFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { StaffAssignmentSchema } from "../_types";
+import type { StaffAssignmentFormData } from "../_types";
 
 export async function assignStaff(
   clientId: string,
@@ -19,15 +19,13 @@ export async function assignStaff(
   }
 
   try {
-    await api.post(
-      `/clients/${clientId}/establishments/${establishmentId}/staff`,
-      validated.data,
-      { headers },
-    );
+    await api.post(`/clients/${clientId}/establishments/${establishmentId}/staff`, validated.data, {
+      headers,
+    });
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al asignar el colaborador' };
+    return { success: false, error: "Error al asignar el colaborador" };
   }
 }

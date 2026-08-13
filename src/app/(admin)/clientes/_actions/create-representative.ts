@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { RepresentativeSchema } from '../_types';
-import type { RepresentativeFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { RepresentativeSchema } from "../_types";
+import type { RepresentativeFormData } from "../_types";
 
 export async function createRepresentative(clientId: string, data: RepresentativeFormData) {
   const headers = await getAuthHeaders();
@@ -20,6 +20,6 @@ export async function createRepresentative(clientId: string, data: Representativ
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al agregar el representante' };
+    return { success: false, error: "Error al agregar el representante" };
   }
 }

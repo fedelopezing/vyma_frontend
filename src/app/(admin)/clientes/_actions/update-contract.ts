@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { ClientContractSchema } from '../_types';
-import type { ClientContractFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { ClientContractSchema } from "../_types";
+import type { ClientContractFormData } from "../_types";
 
 export async function updateContract(
   clientId: string,
@@ -29,6 +29,6 @@ export async function updateContract(
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al actualizar el contrato' };
+    return { success: false, error: "Error al actualizar el contrato" };
   }
 }
