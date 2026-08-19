@@ -35,7 +35,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar
       collapsible="none"
       {...props}
-      className="border-r border-sidebar-border bg-sidebar/95 backdrop-blur-md min-h-svh h-svh"
+      className="border-r border-sidebar-border bg-sidebar/95 backdrop-blur-md h-full"
     >
       <SidebarHeader className="pt-8 px-8">
         <div className="flex flex-col gap-1 justify-start">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTransition, useState } from "react";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -25,20 +25,22 @@ interface Props {
 
 export function DeleteEstablishmentDialog({ clientId, estId, estName }: Props) {
   const [isPending, startTransition] = useTransition();
+  const [open, setOpen] = useState(false);
 
   const handleDelete = () => {
     startTransition(async () => {
       const result = await deleteEstablishment(clientId, estId);
-      if (result.success) {
-        toast.success(`La sede ${estName} fue eliminada`);
+      if (!result.success) {
+        toast.error(result.error || "Ocurrió un error al eliminar");
       } else {
-        toast.error(result.error ?? "Error al eliminar la sede");
+        toast.success("Establecimiento eliminado correctamente");
+        setOpen(false);
       }
     });
   };
 
   return (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button
           variant="ghost"

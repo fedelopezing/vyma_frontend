@@ -1,6 +1,7 @@
 "use server";
 
-import { api } from "@/lib";
+import { api, handleActionError } from "@/lib";
+import type { ActionResult } from "@/@core";
 import { getAuthHeaders } from "@/lib";
 import { Establishment } from "@/@core";
 

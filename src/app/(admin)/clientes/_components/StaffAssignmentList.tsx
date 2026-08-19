@@ -51,11 +51,15 @@ export function StaffAssignmentList({
         startDate: new Date().toISOString().split("T")[0],
       });
 
-      if (result.success) {
+      if (!result.success) {
+        toast.error(
+          (result.details && !Array.isArray(result.details) && result.details.staffMemberId?.[0]) || 
+          result.error || 
+          "Error al asignar"
+        );
+      } else {
         toast.success("Colaborador asignado correctamente");
         setSelectedStaffId("");
-      } else {
-        toast.error(result.errors?.staffMemberId?.[0] || result.error || "Error al asignar");
       }
     } catch {
       toast.error("Error inesperado");
@@ -68,10 +72,10 @@ export function StaffAssignmentList({
     setUnassigningId(staffId);
     try {
       const result = await unassignStaff(clientId, establishmentId, staffId);
-      if (result.success) {
-        toast.success("Colaborador removido de la sede");
-      } else {
+      if (!result.success) {
         toast.error(result.error || "Error al remover colaborador");
+      } else {
+        toast.success("Colaborador removido de la sede");
       }
     } catch {
       toast.error("Error inesperado");

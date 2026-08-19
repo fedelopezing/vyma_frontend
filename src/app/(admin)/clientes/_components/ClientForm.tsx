@@ -136,6 +136,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
         payload.birthDate = undefined;
       }
 
+      if (!payload.birthDate?.trim()) payload.birthDate = undefined;
       if (!payload.emailPrimary?.trim()) payload.emailPrimary = undefined;
       if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
       if (!payload.phone?.trim()) payload.phone = undefined;

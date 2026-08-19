@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, getAuthHeaders } from "@/lib";
+import { api, getAuthHeaders, handleActionError } from "@/lib";
+import type { ActionResult } from "@/@core";
 import { ClientContractSchema } from "../_types";
 import type { ClientContractFormData } from "../_types";
 
@@ -10,12 +10,12 @@ export async function createContract(
   clientId: string,
   establishmentId: string,
   data: ClientContractFormData,
-) {
+): Promise<ActionResult<any>> {
   const headers = await getAuthHeaders();
 
   const validated = ClientContractSchema.safeParse(data);
   if (!validated.success) {
-    return { success: false, errors: validated.error.flatten().fieldErrors };
+    return { success: false, statusCode: 422, error: "Datos inválidos", details: validated.error.flatten().fieldErrors };
   }
 
   try {
@@ -25,9 +25,8 @@ export async function createContract(
       { headers },
     );
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
-    return { success: true };
+    return { success: true, data: undefined };
   } catch (error) {
-    unstable_rethrow(error);
-    return { success: false, error: "Error al crear el contrato" };
+    return handleActionError(error, "Error al crear el contrato");
   }
 }

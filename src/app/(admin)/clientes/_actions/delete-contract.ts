@@ -1,19 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, getAuthHeaders } from "@/lib";
+import { api, getAuthHeaders, handleActionError } from "@/lib";
+import type { ActionResult } from "@/@core";
 
-export async function deleteContract(clientId: string, establishmentId: string, id: string) {
+export async function deleteContract(clientId: string, establishmentId: string, id: string): Promise<ActionResult<any>> {
   const headers = await getAuthHeaders();
   try {
     await api.delete(`/clients/${clientId}/establishments/${establishmentId}/contracts/${id}`, {
       headers,
     });
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
-    return { success: true };
+    return { success: true, data: undefined };
   } catch (error) {
-    unstable_rethrow(error);
-    return { success: false, error: "Error al eliminar el contrato" };
+    return handleActionError(error, "Error al eliminar el contrato");
   }
 }

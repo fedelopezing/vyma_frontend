@@ -1,19 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, getAuthHeaders } from "@/lib";
+import { api, getAuthHeaders, handleActionError } from "@/lib";
+import type { ActionResult } from "@/@core";
 
-export async function unassignStaff(clientId: string, establishmentId: string, staffId: string) {
+export async function unassignStaff(clientId: string, establishmentId: string, staffId: string): Promise<ActionResult<any>> {
   const headers = await getAuthHeaders();
   try {
     await api.delete(`/clients/${clientId}/establishments/${establishmentId}/staff/${staffId}`, {
       headers,
     });
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
-    return { success: true };
+    return { success: true, data: undefined };
   } catch (error) {
-    unstable_rethrow(error);
-    return { success: false, error: "Error al remover el colaborador" };
+    return handleActionError(error, "Error al remover el colaborador");
   }
 }
