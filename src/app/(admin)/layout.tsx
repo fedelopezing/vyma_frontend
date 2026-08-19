@@ -119,9 +119,7 @@ const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
             </div>
           </header>
 
-          <div className="relative z-10 flex-1 overflow-y-auto w-full">
-            {children}
-          </div>
+          <div className="relative z-10 flex-1 overflow-y-auto w-full">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </SessionProvider>

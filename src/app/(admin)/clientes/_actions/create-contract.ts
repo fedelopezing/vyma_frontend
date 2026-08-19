@@ -15,7 +15,12 @@ export async function createContract(
 
   const validated = ClientContractSchema.safeParse(data);
   if (!validated.success) {
-    return { success: false, statusCode: 422, error: "Datos inválidos", details: validated.error.flatten().fieldErrors };
+    return {
+      success: false,
+      statusCode: 422,
+      error: "Datos inválidos",
+      details: validated.error.flatten().fieldErrors,
+    };
   }
 
   try {

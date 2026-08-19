@@ -6,12 +6,20 @@ import type { ActionResult } from "@/@core";
 import { RepresentativeSchema } from "../_types";
 import type { RepresentativeFormData } from "../_types";
 
-export async function createRepresentative(clientId: string, data: RepresentativeFormData): Promise<ActionResult> {
+export async function createRepresentative(
+  clientId: string,
+  data: RepresentativeFormData,
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = RepresentativeSchema.safeParse(data);
   if (!validated.success) {
-    return { success: false, statusCode: 422, error: "Datos inválidos", details: validated.error.flatten().fieldErrors };
+    return {
+      success: false,
+      statusCode: 422,
+      error: "Datos inválidos",
+      details: validated.error.flatten().fieldErrors,
+    };
   }
 
   try {

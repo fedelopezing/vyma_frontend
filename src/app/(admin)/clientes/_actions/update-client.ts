@@ -5,7 +5,10 @@ import { api, getAuthHeaders, handleActionError } from "@/lib";
 import { ClientSchema, type ClientFormData } from "../_types";
 import type { ActionResult } from "@/@core";
 
-export async function updateClient(id: string, data: ClientFormData): Promise<ActionResult<{ id: string }>> {
+export async function updateClient(
+  id: string,
+  data: ClientFormData,
+): Promise<ActionResult<{ id: string }>> {
   const headers = await getAuthHeaders();
 
   const validated = ClientSchema.safeParse(data);

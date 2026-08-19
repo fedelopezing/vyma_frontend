@@ -53,7 +53,7 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
       const payload = { ...data };
       const fullName = `${payload.firstName || ""} ${payload.lastName || ""}`.trim();
       payload.businessName = fullName || `Cliente ${payload.ruc}`;
-      
+
       if (!payload.phone?.trim()) payload.phone = undefined;
       if (!payload.firstName?.trim()) payload.firstName = undefined;
       if (!payload.lastName?.trim()) payload.lastName = undefined;
@@ -64,7 +64,13 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
         toast.success("Cliente creado correctamente");
         form.reset();
         setOpen(false);
-        if (onSuccess && "data" in result && typeof result.data === "object" && result.data !== null && "id" in result.data) {
+        if (
+          onSuccess &&
+          "data" in result &&
+          typeof result.data === "object" &&
+          result.data !== null &&
+          "id" in result.data
+        ) {
           const clientData = result.data as { id?: string };
           if (clientData.id) {
             onSuccess(clientData.id);
@@ -94,9 +100,7 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
             <UserPlus className="h-5 w-5 text-primary" />
             <SheetTitle>Nuevo Cliente Rápido</SheetTitle>
           </div>
-          <SheetDescription>
-            Registro ágil para clientes individuales y mostrador.
-          </SheetDescription>
+          <SheetDescription>Registro ágil para clientes individuales y mostrador.</SheetDescription>
         </SheetHeader>
 
         <Form {...form}>
@@ -138,7 +142,7 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
                 </FormItem>
               )}
             />
-            
+
             <FormField
               control={form.control}
               name="lastName"
@@ -154,14 +158,15 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
                 </FormItem>
               )}
             />
-            
+
             <FormField
               control={form.control}
               name="phone"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-muted-foreground font-normal">
-                    Teléfono / WhatsApp <span className="text-xs text-muted-foreground/70">(Opcional)</span>
+                    Teléfono / WhatsApp{" "}
+                    <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                   </FormLabel>
                   <FormControl>
                     <Input placeholder="Ej: 0981 123456" {...field} value={field.value || ""} />
@@ -172,7 +177,11 @@ export function QuickClientSheet({ onSuccess, trigger }: QuickClientSheetProps) 
             />
 
             <div className="flex justify-end pt-4">
-              <Button type="submit" className="w-full font-semibold" disabled={form.formState.isSubmitting}>
+              <Button
+                type="submit"
+                className="w-full font-semibold"
+                disabled={form.formState.isSubmitting}
+              >
                 {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Guardar Cliente
               </Button>

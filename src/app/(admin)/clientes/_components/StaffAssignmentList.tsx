@@ -53,9 +53,9 @@ export function StaffAssignmentList({
 
       if (!result.success) {
         toast.error(
-          (result.details && !Array.isArray(result.details) && result.details.staffMemberId?.[0]) || 
-          result.error || 
-          "Error al asignar"
+          (result.details && !Array.isArray(result.details) && result.details.staffMemberId?.[0]) ||
+            result.error ||
+            "Error al asignar",
         );
       } else {
         toast.success("Colaborador asignado correctamente");

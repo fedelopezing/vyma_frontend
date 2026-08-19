@@ -88,11 +88,19 @@ export function ClientForm({ initialData }: ClientFormProps) {
 
   const fiscalErrorsCount = FISCAL_FIELDS.filter((k) => errors[k as keyof ClientFormData]).length;
   const contactErrorsCount = CONTACT_FIELDS.filter((k) => errors[k as keyof ClientFormData]).length;
-  const domicileErrorsCount = DOMICILE_FIELDS.filter((k) => errors[k as keyof ClientFormData]).length;
+  const domicileErrorsCount = DOMICILE_FIELDS.filter(
+    (k) => errors[k as keyof ClientFormData],
+  ).length;
   const totalErrorsCount = fiscalErrorsCount + contactErrorsCount + domicileErrorsCount;
 
   const handleNextToContact = async () => {
-    const valid = await form.trigger(["clientType", "ruc", "businessName", "taxCondition", "businessForm"]);
+    const valid = await form.trigger([
+      "clientType",
+      "ruc",
+      "businessName",
+      "taxCondition",
+      "businessForm",
+    ]);
     if (valid) {
       setActiveTab("contacto");
     } else {
@@ -109,63 +117,69 @@ export function ClientForm({ initialData }: ClientFormProps) {
     }
   };
 
-  const onInvalid = useCallback((fieldErrors: FieldErrors<ClientFormData>) => {
-    toast.error("Por favor completa los campos obligatorios requeridos.");
-    if (clientType === ClientType.PERSONA_JURIDICA) {
-      const errorKeys = Object.keys(fieldErrors);
-      if (errorKeys.some((k) => FISCAL_FIELDS.includes(k))) {
-        setActiveTab("fiscal");
-      } else if (errorKeys.some((k) => CONTACT_FIELDS.includes(k))) {
-        setActiveTab("contacto");
-      } else if (errorKeys.some((k) => DOMICILE_FIELDS.includes(k))) {
-        setActiveTab("domicilio");
+  const onInvalid = useCallback(
+    (fieldErrors: FieldErrors<ClientFormData>) => {
+      toast.error("Por favor completa los campos obligatorios requeridos.");
+      if (clientType === ClientType.PERSONA_JURIDICA) {
+        const errorKeys = Object.keys(fieldErrors);
+        if (errorKeys.some((k) => FISCAL_FIELDS.includes(k))) {
+          setActiveTab("fiscal");
+        } else if (errorKeys.some((k) => CONTACT_FIELDS.includes(k))) {
+          setActiveTab("contacto");
+        } else if (errorKeys.some((k) => DOMICILE_FIELDS.includes(k))) {
+          setActiveTab("domicilio");
+        }
       }
-    }
-  }, [clientType]);
+    },
+    [clientType],
+  );
 
-  const onSubmit = useCallback(async (data: ClientFormData) => {
-    try {
-      const payload = { ...data };
-      if (payload.clientType === ClientType.PERSONA_FISICA) {
-        const fullName = `${payload.firstName || ""} ${payload.lastName || ""}`.trim();
-        payload.businessName = fullName || `Cliente ${payload.ruc}`;
-        payload.businessForm = undefined;
-      } else {
-        payload.firstName = undefined;
-        payload.lastName = undefined;
-        payload.birthDate = undefined;
+  const onSubmit = useCallback(
+    async (data: ClientFormData) => {
+      try {
+        const payload = { ...data };
+        if (payload.clientType === ClientType.PERSONA_FISICA) {
+          const fullName = `${payload.firstName || ""} ${payload.lastName || ""}`.trim();
+          payload.businessName = fullName || `Cliente ${payload.ruc}`;
+          payload.businessForm = undefined;
+        } else {
+          payload.firstName = undefined;
+          payload.lastName = undefined;
+          payload.birthDate = undefined;
+        }
+
+        if (!payload.birthDate?.trim()) payload.birthDate = undefined;
+        if (!payload.emailPrimary?.trim()) payload.emailPrimary = undefined;
+        if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
+        if (!payload.phone?.trim()) payload.phone = undefined;
+        if (!payload.fantasyName?.trim()) payload.fantasyName = undefined;
+        if (!payload.fiscalDepartment?.trim()) payload.fiscalDepartment = undefined;
+        if (!payload.fiscalDistrict?.trim()) payload.fiscalDistrict = undefined;
+        if (!payload.fiscalLocality?.trim()) payload.fiscalLocality = undefined;
+        if (!payload.fiscalNeighborhood?.trim()) payload.fiscalNeighborhood = undefined;
+        if (!payload.fiscalAddress?.trim()) payload.fiscalAddress = undefined;
+
+        let result;
+        if (initialData?.id) {
+          result = await updateClient(initialData.id, payload);
+        } else {
+          result = await createClient(payload);
+        }
+
+        if (result.success) {
+          toast.success(
+            initialData ? "Cliente actualizado correctamente" : "Cliente creado correctamente",
+          );
+          router.push("/clientes");
+        } else {
+          toast.error(result.error || "Ocurrió un error al guardar el cliente");
+        }
+      } catch {
+        toast.error("Ocurrió un error inesperado");
       }
-
-      if (!payload.birthDate?.trim()) payload.birthDate = undefined;
-      if (!payload.emailPrimary?.trim()) payload.emailPrimary = undefined;
-      if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
-      if (!payload.phone?.trim()) payload.phone = undefined;
-      if (!payload.fantasyName?.trim()) payload.fantasyName = undefined;
-      if (!payload.fiscalDepartment?.trim()) payload.fiscalDepartment = undefined;
-      if (!payload.fiscalDistrict?.trim()) payload.fiscalDistrict = undefined;
-      if (!payload.fiscalLocality?.trim()) payload.fiscalLocality = undefined;
-      if (!payload.fiscalNeighborhood?.trim()) payload.fiscalNeighborhood = undefined;
-      if (!payload.fiscalAddress?.trim()) payload.fiscalAddress = undefined;
-
-      let result;
-      if (initialData?.id) {
-        result = await updateClient(initialData.id, payload);
-      } else {
-        result = await createClient(payload);
-      }
-
-      if (result.success) {
-        toast.success(
-          initialData ? "Cliente actualizado correctamente" : "Cliente creado correctamente",
-        );
-        router.push("/clientes");
-      } else {
-        toast.error(result.error || "Ocurrió un error al guardar el cliente");
-      }
-    } catch {
-      toast.error("Ocurrió un error inesperado");
-    }
-  }, [initialData, router]);
+    },
+    [initialData, router],
+  );
 
   // Manejo de atajo de teclado: F12 o Ctrl+Enter / Cmd+Enter para guardar rápido
   useEffect(() => {
@@ -199,7 +213,10 @@ export function ClientForm({ initialData }: ClientFormProps) {
         <div className="space-y-1">
           <p className="font-semibold">
             No se puede {initialData ? "actualizar" : "crear"} el cliente. Hay {totalErrorsCount}{" "}
-            {totalErrorsCount === 1 ? "campo obligatorio pendiente" : "campos obligatorios pendientes"}.
+            {totalErrorsCount === 1
+              ? "campo obligatorio pendiente"
+              : "campos obligatorios pendientes"}
+            .
           </p>
         </div>
       </div>
@@ -209,7 +226,6 @@ export function ClientForm({ initialData }: ClientFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-8">
-        
         {/* Selector Global de Tipo de Cliente */}
         <Card className="border-border/60 shadow-sm">
           <CardHeader className="pb-4">
@@ -255,12 +271,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                         <div className="space-y-1 w-full">
                           <div className="flex items-center gap-2">
                             <User className="h-4 w-4 text-primary shrink-0" />
-                            <span className="font-semibold text-foreground">
-                              Persona Física
-                            </span>
+                            <span className="font-semibold text-foreground">Persona Física</span>
                           </div>
                           <p className="text-xs text-muted-foreground leading-relaxed">
-                            Para clientes particulares, profesionales independientes y consumidores finales.
+                            Para clientes particulares, profesionales independientes y consumidores
+                            finales.
                           </p>
                         </div>
                       </div>
@@ -290,9 +305,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
                         <div className="space-y-1 w-full">
                           <div className="flex items-center gap-2">
                             <Building2 className="h-4 w-4 text-primary shrink-0" />
-                            <span className="font-semibold text-foreground">
-                              Persona Jurídica
-                            </span>
+                            <span className="font-semibold text-foreground">Persona Jurídica</span>
                           </div>
                           <p className="text-xs text-muted-foreground leading-relaxed">
                             Para empresas, organizaciones, sucursales y sociedades comerciales.
@@ -317,11 +330,12 @@ export function ClientForm({ initialData }: ClientFormProps) {
               <CardHeader className="pb-4">
                 <CardTitle className="text-lg">Datos del Cliente</CardTitle>
                 <CardDescription>
-                  Completa los datos de identificación obligatorios (<strong>RUC/Cédula</strong>, <strong>Nombres</strong> y <strong>Apellidos</strong>). El resto de la información de contacto y domicilio es opcional.
+                  Completa los datos de identificación obligatorios (<strong>RUC/Cédula</strong>,{" "}
+                  <strong>Nombres</strong> y <strong>Apellidos</strong>). El resto de la información
+                  de contacto y domicilio es opcional.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                
                 {/* Sección Principal: Identificación (Obligatorios) */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <FormField
@@ -355,7 +369,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                           Nombres <span className="text-destructive">*</span>
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: Juan Carlos" {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Ej: Juan Carlos"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -371,7 +389,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                           Apellidos <span className="text-destructive">*</span>
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: Pérez González" {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Ej: Pérez González"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -387,10 +409,15 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground font-normal">
-                          Teléfono / WhatsApp <span className="text-xs text-muted-foreground/70">(Opcional)</span>
+                          Teléfono / WhatsApp{" "}
+                          <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="Ej: 0981 123456" {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Ej: 0981 123456"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -403,10 +430,16 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground font-normal">
-                          Correo Electrónico <span className="text-xs text-muted-foreground/70">(Opcional)</span>
+                          Correo Electrónico{" "}
+                          <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                         </FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="cliente@correo.com" {...field} value={field.value || ""} />
+                          <Input
+                            type="email"
+                            placeholder="cliente@correo.com"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -421,7 +454,9 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     name="taxCondition"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-muted-foreground font-normal">Condición IVA</FormLabel>
+                        <FormLabel className="text-muted-foreground font-normal">
+                          Condición IVA
+                        </FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
@@ -445,7 +480,8 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground font-normal">
-                          Fecha de Nacimiento <span className="text-xs text-muted-foreground/70">(Opcional)</span>
+                          Fecha de Nacimiento{" "}
+                          <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                         </FormLabel>
                         <FormControl>
                           <DateInput {...field} value={field.value || ""} />
@@ -461,17 +497,21 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground font-normal">
-                          Dirección / Domicilio <span className="text-xs text-muted-foreground/70">(Opcional)</span>
+                          Dirección / Domicilio{" "}
+                          <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="Av. Mariscal López 1234..." {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Av. Mariscal López 1234..."
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 </div>
-
               </CardContent>
             </Card>
 
@@ -480,7 +520,15 @@ export function ClientForm({ initialData }: ClientFormProps) {
             {/* Barra de Acciones con Atajo de Teclado F12 */}
             <div className="flex items-center justify-between pt-2">
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                Tip: Presiona <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">F12</kbd> o <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">Ctrl + Enter</kbd> para guardar al instante.
+                Tip: Presiona{" "}
+                <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">
+                  F12
+                </kbd>{" "}
+                o{" "}
+                <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">
+                  Ctrl + Enter
+                </kbd>{" "}
+                para guardar al instante.
               </span>
               <div className="flex items-center space-x-3">
                 <Button
@@ -576,7 +624,9 @@ export function ClientForm({ initialData }: ClientFormProps) {
                           <SelectContent>
                             <SelectItem value={BusinessForm.SA}>S.A.</SelectItem>
                             <SelectItem value={BusinessForm.SRL}>S.R.L.</SelectItem>
-                            <SelectItem value={BusinessForm.SUCURSAL_EXT}>Sucursal Extranjera</SelectItem>
+                            <SelectItem value={BusinessForm.SUCURSAL_EXT}>
+                              Sucursal Extranjera
+                            </SelectItem>
                             <SelectItem value={BusinessForm.SIMPLE}>EAS / Simple</SelectItem>
                           </SelectContent>
                         </Select>
@@ -656,7 +706,12 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem>
                         <FormLabel>Email Principal</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="contacto@empresa.com" {...field} value={field.value || ""} />
+                          <Input
+                            type="email"
+                            placeholder="contacto@empresa.com"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -669,7 +724,12 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem>
                         <FormLabel>Email Secundario</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="Opcional..." {...field} value={field.value || ""} />
+                          <Input
+                            type="email"
+                            placeholder="Opcional..."
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -682,7 +742,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem>
                         <FormLabel>Teléfono</FormLabel>
                         <FormControl>
-                          <Input placeholder="+595 981 123456" {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="+595 981 123456"
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -715,7 +779,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem>
                         <FormLabel>Departamento</FormLabel>
                         <FormControl>
-                          <Input placeholder="Asunción, Central..." {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Asunción, Central..."
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -741,7 +809,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem>
                         <FormLabel>Barrio</FormLabel>
                         <FormControl>
-                          <Input placeholder="Villa Morra..." {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Villa Morra..."
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -754,7 +826,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem className="md:col-span-2">
                         <FormLabel>Dirección Exacta</FormLabel>
                         <FormControl>
-                          <Input placeholder="Av. Mariscal López 1234..." {...field} value={field.value || ""} />
+                          <Input
+                            placeholder="Av. Mariscal López 1234..."
+                            {...field}
+                            value={field.value || ""}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -768,7 +844,8 @@ export function ClientForm({ initialData }: ClientFormProps) {
                   <AlertCircle className="h-5 w-5 mt-0.5 shrink-0" />
                   <div className="space-y-1">
                     <p className="font-semibold">
-                      No se puede {initialData ? "actualizar" : "crear"} el cliente. Hay {totalErrorsCount}{" "}
+                      No se puede {initialData ? "actualizar" : "crear"} el cliente. Hay{" "}
+                      {totalErrorsCount}{" "}
                       {totalErrorsCount === 1 ? "campo con error" : "campos con errores"}.
                     </p>
                   </div>
@@ -788,7 +865,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                   >
                     Cancelar
                   </Button>
-                  <Button type="submit" disabled={form.formState.isSubmitting} className="gap-2 shadow-sm font-semibold">
+                  <Button
+                    type="submit"
+                    disabled={form.formState.isSubmitting}
+                    className="gap-2 shadow-sm font-semibold"
+                  >
                     {form.formState.isSubmitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
