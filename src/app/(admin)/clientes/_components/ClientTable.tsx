@@ -206,8 +206,8 @@ export function ClientTable() {
       {clientsData && (
         <TablePagination
           page={page}
-          total={clientsData.total}
-          limit={clientsData.limit}
+          total={clientsData.meta.total}
+          limit={clientsData.meta.limit}
           onPageChange={setPage}
           entityName="clientes"
         />

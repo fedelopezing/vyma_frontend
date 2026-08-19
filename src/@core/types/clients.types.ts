@@ -1,3 +1,5 @@
+import type { PaginatedResponse } from "./api-response.types";
+
 // ─── Enums ───────────────────────────────────────────────────────────────────
 
 export enum ClientType {
@@ -166,13 +168,7 @@ export interface Client {
   updatedAt: string;
 }
 
-export interface PaginatedClientsResponse {
-  data: Client[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}
+export type PaginatedClientsResponse = PaginatedResponse<Client>;
 
 export interface ClientQueryParams {
   page?: number;

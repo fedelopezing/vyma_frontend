@@ -11,7 +11,7 @@ export async function updateContract(
   establishmentId: string,
   id: string,
   data: ClientContractFormData,
-): Promise<ActionResult<any>> {
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = ClientContractSchema.safeParse(data);

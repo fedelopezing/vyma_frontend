@@ -10,7 +10,7 @@ export async function updateEstablishment(
   clientId: string,
   id: string,
   data: EstablishmentFormData,
-): Promise<ActionResult<any>> {
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = EstablishmentSchema.safeParse(data);

@@ -6,7 +6,7 @@ import type { ActionResult } from "@/@core";
 import { RepresentativeSchema } from "../_types";
 import type { RepresentativeFormData } from "../_types";
 
-export async function createRepresentative(clientId: string, data: RepresentativeFormData): Promise<ActionResult<any>> {
+export async function createRepresentative(clientId: string, data: RepresentativeFormData): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = RepresentativeSchema.safeParse(data);

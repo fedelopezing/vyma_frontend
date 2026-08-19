@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { api, getAuthHeaders, handleActionError } from "@/lib";
 import type { ActionResult } from "@/@core";
 
-export async function deleteRepresentative(clientId: string, id: string): Promise<ActionResult<any>> {
+export async function deleteRepresentative(clientId: string, id: string): Promise<ActionResult> {
   const headers = await getAuthHeaders();
   try {
     await api.delete(`/clients/${clientId}/representatives/${id}`, { headers });

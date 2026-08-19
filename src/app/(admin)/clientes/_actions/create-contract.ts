@@ -10,7 +10,7 @@ export async function createContract(
   clientId: string,
   establishmentId: string,
   data: ClientContractFormData,
-): Promise<ActionResult<any>> {
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = ClientContractSchema.safeParse(data);

@@ -10,7 +10,7 @@ export async function updateRepresentative(
   clientId: string,
   id: string,
   data: RepresentativeFormData,
-): Promise<ActionResult<any>> {
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = RepresentativeSchema.safeParse(data);

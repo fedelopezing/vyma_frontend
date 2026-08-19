@@ -10,7 +10,7 @@ export async function assignStaff(
   clientId: string,
   establishmentId: string,
   data: StaffAssignmentFormData,
-): Promise<ActionResult<any>> {
+): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = StaffAssignmentSchema.safeParse(data);

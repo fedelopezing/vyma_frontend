@@ -6,7 +6,7 @@ import type { ActionResult } from "@/@core";
 import { EstablishmentSchema } from "../_types";
 import type { EstablishmentFormData } from "../_types";
 
-export async function createEstablishment(clientId: string, data: EstablishmentFormData): Promise<ActionResult<any>> {
+export async function createEstablishment(clientId: string, data: EstablishmentFormData): Promise<ActionResult> {
   const headers = await getAuthHeaders();
 
   const validated = EstablishmentSchema.safeParse(data);
