@@ -15,9 +15,9 @@ export async function createClient(data: ClientFormData) {
   }
 
   try {
-    await api.post("/clients", validated.data, { headers });
+    const res = await api.post("/clients", validated.data, { headers });
     revalidatePath("/clientes");
-    return { success: true };
+    return { success: true, data: res.data };
   } catch (error) {
     unstable_rethrow(error);
     return { success: false, error: "Error al crear el cliente" };

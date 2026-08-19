@@ -31,13 +31,14 @@ export type ActivateFormData = z.infer<typeof ActivateAccountSchema>;
 export type AuthTokens = {
   accessToken: string;
   refreshToken: string;
+  expiresIn?: number;
 };
 
 export type Auth = AuthTokens & {
   user: User;
 };
 
-export type RefreshResponse = AuthTokens; // /auth/refresh devuelve solo tokens
+export type RefreshResponse = AuthTokens; // /auth/refresh devuelve tokens y opcionalmente expiresIn
 
 export type CompanyOption = {
   uuid: string;
@@ -51,6 +52,7 @@ export type AuthSuccess = {
   requiresCompanySelection: false;
   accessToken: string;
   refreshToken: string;
+  expiresIn?: number;
   user: User;
 };
 

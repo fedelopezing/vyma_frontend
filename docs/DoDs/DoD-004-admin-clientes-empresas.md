@@ -5,23 +5,24 @@ Este documento detalla las pruebas y criterios de aceptación que deben cumplirs
 ---
 
 ## 1. Navegación y Acceso
-- [ ] En el menú lateral (Sidebar), existe una sección independiente llamada "Clientes" con el sub-ítem "Gestión de Clientes".
-- [ ] Al hacer clic, navega correctamente a `/clientes`.
-- [ ] El Breadcrumb superior refleja la ruta exacta: `Clientes > Gestión de Clientes`.
+- [x] En el menú lateral (Sidebar), existe una sección independiente llamada "Clientes" con el sub-ítem "Gestión de Clientes".
+- [x] Al hacer clic, navega correctamente a `/clientes`.
+- [x] El Breadcrumb superior refleja la ruta exacta: `Clientes > Gestión de Clientes`.
 
 ## 2. Gestión de Clientes (Ruta Principal `/clientes`)
-- [ ] **Listado:** La tabla de clientes carga y muestra los clientes (Nombre/Razón Social, RUC, Tipo, Contacto, Acciones).
-- [ ] **Filtros:**
-  - [ ] Buscar por texto (RUC o nombre) actualiza los resultados.
-  - [ ] Filtrar por Tipo (Persona Jurídica o Física) funciona correctamente.
+- [x] **Listado:** La tabla de clientes carga y muestra los clientes (Nombre/Razón Social, RUC, Tipo, Contacto, Acciones).
+- [x] **Filtros:**
+  - [x] Buscar por texto (RUC o nombre) actualiza los resultados.
+  - [x] Filtrar por Tipo (Persona Jurídica o Física) funciona correctamente.
   - [ ] La paginación funciona correctamente y muestra la cantidad real de registros.
-- [ ] **Creación:**
-  - [ ] El botón "Nuevo Cliente" redirige a `/clientes/nuevo`.
-  - [ ] El formulario muestra campos condicionales:
-    - [ ] **Persona Jurídica:** Pide Razón Social y Forma Societaria.
-    - [ ] **Persona Física:** Pide Nombres, Apellidos y Fecha de Nacimiento.
-  - [ ] Se validan los campos obligatorios (RUC, Tipo, Nombres/Razón Social).
-  - [ ] Al guardar, redirige a la lista y muestra el Toast de éxito.
+- [x] **Creación:**
+  - [x] El botón "Nuevo Cliente" redirige a `/clientes/nuevo`.
+  - [x] Se soporta "Creación Rápida" vía `QuickClientSheet` (para cajas/spa).
+  - [x] El formulario muestra campos condicionales y flujos adaptativos:
+    - [x] **Empresa (Fiscal):** Wizard de 3 pasos (Razón Social, RUC, Forma Societaria).
+    - [x] **Particular (Express):** Vista simple de 1 paso con campos fiscales colapsables.
+  - [x] Se validan los campos obligatorios y el RUC es dinámico según tipo de cliente.
+  - [x] Al guardar, redirige a la lista y muestra el Toast de éxito.
 - [ ] **Edición:** 
   - [ ] El botón de Editar (lápiz) redirige a `/clientes/[id]/edit` con los datos cargados en el formulario.
   - [ ] Guardar los cambios actualiza el registro correctamente.

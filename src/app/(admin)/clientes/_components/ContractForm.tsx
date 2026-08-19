@@ -14,6 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { DateInput } from "@/components/ui/date-input";
 import {
   Select,
   SelectContent,
@@ -206,7 +207,7 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
               <FormItem>
                 <FormLabel>Fecha de Inicio *</FormLabel>
                 <FormControl>
-                  <Input type="date" {...field} />
+                  <DateInput {...field} value={field.value || ""} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -220,7 +221,7 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
               <FormItem>
                 <FormLabel>Fecha de Fin</FormLabel>
                 <FormControl>
-                  <Input type="date" {...field} value={field.value || ""} />
+                  <DateInput {...field} value={field.value || ""} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

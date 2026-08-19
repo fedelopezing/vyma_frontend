@@ -8,10 +8,6 @@ declare module "axios" {
   }
 }
 
-interface AuthTokens {
-  accessToken: string;
-}
-
 // ── Configuración Base ───────────────────────────────────────────────────────
 
 const publicRoutes = ["/login", "/register", "/activate"];
@@ -121,15 +117,25 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
     isRefreshing = true;
 
     try {
-      const res = await fetch("/api/auth/refresh", { method: "POST" });
+      // Forzar la actualización de la sesión de NextAuth (desencadena token rotation)
+      const res = await fetch("/api/auth/session?update=true");
       if (!res.ok) {
-        throw new Error("Fallo al renovar el token");
+        throw new Error("Fallo al renovar la sesión");
       }
 
-      const { accessToken } = (await res.json()) as AuthTokens;
+      const session = await res.json();
+
+      if (!session?.accessToken || session.error === "RefreshAccessTokenError") {
+        throw new Error("Sesión inválida o expirada");
+      }
+
+      const accessToken = session.accessToken;
 
       // Actualizamos la caché en memoria y procesamos la cola pendiente
       cachedAccessToken = accessToken;
+      if (session.companyUuid) {
+        cachedCompanyId = session.companyUuid;
+      }
       processQueue(null, accessToken);
 
       // Reintentamos la petición original fallida
@@ -139,7 +145,7 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
       }
       return api(originalRequest);
     } catch (refreshError) {
-      // Si el refresh falla (ej. refresh token expirado), limpiamos la caché y deslogueamos
+      // Si el refresh falla (ej. refresh token expirado/revocado), limpiamos la caché y deslogueamos
       clearAuthCache();
       processQueue(refreshError, null);
       if (typeof window !== "undefined") {

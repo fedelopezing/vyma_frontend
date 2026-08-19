@@ -178,6 +178,7 @@ export interface ClientQueryParams {
   page?: number;
   limit?: number;
   search?: string;
+  clientType?: ClientType;
   type?: ClientType;
   ruc?: string;
   fantasyName?: string;
