@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTransition, useState } from "react";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -25,20 +25,22 @@ interface Props {
 
 export function DeleteRepresentativeDialog({ clientId, repId, repName }: Props) {
   const [isPending, startTransition] = useTransition();
+  const [open, setOpen] = useState(false);
 
   const handleDelete = () => {
     startTransition(async () => {
       const result = await deleteRepresentative(clientId, repId);
-      if (result.success) {
-        toast.success(`El representante ${repName} fue eliminado`);
+      if (!result.success) {
+        toast.error(result.error || "Error al eliminar el representante");
       } else {
-        toast.error(result.error ?? "Error al eliminar el representante");
+        toast.success(`El representante ${repName} fue eliminado`);
+        setOpen(false);
       }
     });
   };
 
   return (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button
           variant="ghost"

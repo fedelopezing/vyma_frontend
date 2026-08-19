@@ -1,3 +1,5 @@
+import type { PaginatedResponse } from "./api-response.types";
+
 export enum StaffStatus {
   ACTIVE = "ACTIVE",
   INACTIVE = "INACTIVE",
@@ -65,12 +67,7 @@ export interface StaffMember {
   updatedAt: string;
 }
 
-export interface PaginatedStaffResponse {
-  data: StaffMember[];
-  total: number;
-  page: number;
-  limit: number;
-}
+export type PaginatedStaffResponse = PaginatedResponse<StaffMember>;
 
 export interface StaffQueryParams {
   page?: number;

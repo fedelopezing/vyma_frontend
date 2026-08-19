@@ -13,6 +13,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { DateInput } from "@/components/ui/date-input";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -195,7 +196,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Fecha de Nacimiento</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} value={field.value || ""} />
+                      <DateInput {...field} value={field.value || ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -251,7 +252,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Fecha de Ingreso *</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} />
+                      <DateInput {...field} value={field.value || ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

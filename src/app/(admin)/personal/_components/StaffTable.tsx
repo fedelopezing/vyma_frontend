@@ -203,8 +203,8 @@ export function StaffTable() {
       {staffData && (
         <TablePagination
           page={page}
-          total={staffData.total}
-          limit={staffData.limit}
+          total={staffData.meta.total}
+          limit={staffData.meta.limit}
           onPageChange={setPage}
           entityName="colaboradores"
         />

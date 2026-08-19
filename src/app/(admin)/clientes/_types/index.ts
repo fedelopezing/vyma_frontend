@@ -16,20 +16,38 @@ export const ClientSchema = z
     clientType: z.nativeEnum(ClientType),
     ruc: z
       .string()
-      .min(5, "RUC inválido")
-      .max(20, "RUC no puede exceder 20 caracteres")
-      .regex(/^[\d-]+$/, "El RUC solo debe contener números y guiones"),
-    businessName: z.string().min(2, "Razón social requerida").max(200),
+      .min(1, "El RUC / Cédula es obligatorio")
+      .max(20, "El documento no puede exceder 20 caracteres")
+      .refine((val) => /^[\d-]+$/.test(val), {
+        message: "El documento solo debe contener números y guiones",
+      }),
+    businessName: z.string().max(200).optional().nullable(),
     fantasyName: z.string().max(200).nullable().optional(),
     taxCondition: z.nativeEnum(TaxCondition).default(TaxCondition.IVA_10),
     businessForm: z.nativeEnum(BusinessForm).nullable().optional(),
-    // Solo Persona Física (condicionales)
+    // Solo Persona Física
     firstName: z.string().max(100).nullable().optional(),
     lastName: z.string().max(100).nullable().optional(),
     birthDate: z.string().nullable().optional(),
     // Contacto
-    emailPrimary: z.string().email("Email inválido").max(150).nullable().optional(),
-    emailSecondary: z.string().email("Email inválido").max(150).nullable().optional(),
+    emailPrimary: z
+      .string()
+      .trim()
+      .max(150)
+      .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+        message: "Email inválido",
+      })
+      .nullable()
+      .optional(),
+    emailSecondary: z
+      .string()
+      .trim()
+      .max(150)
+      .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+        message: "Email inválido",
+      })
+      .nullable()
+      .optional(),
     phone: z.string().max(30).nullable().optional(),
     // Domicilio Fiscal
     fiscalDepartment: z.string().max(100).nullable().optional(),
@@ -39,19 +57,42 @@ export const ClientSchema = z
     fiscalAddress: z.string().max(255).nullable().optional(),
   })
   .superRefine((data, ctx) => {
+    if (data.clientType === ClientType.PERSONA_JURIDICA) {
+      if (!data.businessName || data.businessName.trim().length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["businessName"],
+          message: "Razón social requerida para Persona Jurídica",
+        });
+      }
+      if (!data.ruc || data.ruc.trim().length < 5) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["ruc"],
+          message: "RUC requerido para Persona Jurídica",
+        });
+      }
+    }
     if (data.clientType === ClientType.PERSONA_FISICA) {
-      if (!data.firstName || data.firstName.length < 2) {
+      if (!data.ruc || data.ruc.trim().length < 3) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["ruc"],
+          message: "El RUC o Cédula es obligatorio",
+        });
+      }
+      if (!data.firstName || data.firstName.trim().length < 2) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["firstName"],
-          message: "Nombre requerido para Persona Física",
+          message: "El nombre es obligatorio",
         });
       }
-      if (!data.lastName || data.lastName.length < 2) {
+      if (!data.lastName || data.lastName.trim().length < 2) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["lastName"],
-          message: "Apellido requerido para Persona Física",
+          message: "El apellido es obligatorio",
         });
       }
     }
@@ -89,7 +130,15 @@ export const EstablishmentSchema = z.object({
   estateFincaNumber: z.string().max(30).nullable().optional(),
   // Contacto
   phone: z.string().max(30).nullable().optional(),
-  email: z.string().email("Email inválido").max(150).nullable().optional(),
+  email: z
+    .string()
+    .trim()
+    .max(150)
+    .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Email inválido",
+    })
+    .nullable()
+    .optional(),
   address: z.string().max(255).nullable().optional(),
   locationReference: z.string().max(255).nullable().optional(),
   // Geocerca (opcional Fase 1)

@@ -10,13 +10,45 @@ const ROUTES = {
   publicPaths: ["/login", "/forgot-password", "/activate"],
 } as const;
 
-function handleJwtToken(
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3100";
+
+async function refreshAccessToken(token: JWT): Promise<JWT> {
+  try {
+    const response = await fetch(`${API_URL}/api/v1/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken: token.refreshToken }),
+    });
+
+    const refreshedData = await response.json();
+
+    if (!response.ok) {
+      throw refreshedData;
+    }
+
+    return {
+      ...token,
+      accessToken: refreshedData.accessToken,
+      refreshToken: refreshedData.refreshToken ?? token.refreshToken,
+      accessTokenExpires: Date.now() + (refreshedData.expiresIn || 900) * 1000,
+      error: undefined,
+    };
+  } catch (error) {
+    console.error("[NextAuth] Error refrescando el token:", error);
+    return {
+      ...token,
+      error: "RefreshAccessTokenError",
+    };
+  }
+}
+
+async function handleJwtToken(
   token: JWT,
   user?: unknown,
   trigger?: "signIn" | "signUp" | "update",
   session?: Partial<Session>,
-): JWT {
-  // Trigger "update" es llamado cuando el frontend recibe los tokens definitivos
+): Promise<JWT> {
+  // Trigger "update" es llamado cuando el frontend recibe los tokens definitivos o actualiza sesión
   if (trigger === "update" && session) {
     const updatedUser = session.user
       ? ({
@@ -30,14 +62,16 @@ function handleJwtToken(
 
     return {
       ...token,
-      accessToken: session.accessToken,
-      refreshToken: session.refreshToken,
+      accessToken: session.accessToken ?? token.accessToken,
+      refreshToken: session.refreshToken ?? token.refreshToken,
+      accessTokenExpires: session.accessTokenExpires ?? token.accessTokenExpires,
       requiresCompanySelection: false,
-      companyUuid: session.companyUuid,
+      companyUuid: session.companyUuid ?? token.companyUuid,
       ...(updatedUser ? { user: updatedUser } : {}),
     };
   }
 
+  // Inicio de sesión inicial
   if (user) {
     const authData = user as unknown as LoginResponse;
     if (authData.requiresCompanySelection) {
@@ -69,7 +103,7 @@ function handleJwtToken(
             {
               uuid: userObj.company.uuid,
               name: userObj.company.name,
-              role: userObj.role || "unknown", // Idealmente el role viene en el authData
+              role: userObj.role || "unknown",
             },
           ]
         : [];
@@ -79,11 +113,20 @@ function handleJwtToken(
         requiresCompanySelection: false,
         accessToken: authData.accessToken,
         refreshToken: authData.refreshToken,
+        accessTokenExpires: Date.now() + (authData.expiresIn || 900) * 1000,
         user: userObj,
         companies: normalizedCompanies,
         companyUuid: userObj.company?.uuid,
       };
     }
+  }
+
+  // Peticiones subsiguientes: si aún está vigente el token, retornar el actual
+  const shouldRefresh =
+    token.accessTokenExpires && Date.now() > token.accessTokenExpires - 60 * 1000;
+
+  if (shouldRefresh && token.refreshToken) {
+    return await refreshAccessToken(token);
   }
 
   return token;
@@ -95,6 +138,8 @@ function handleJwtToken(
 function syncSession(session: Session, token: JWT): Session {
   session.accessToken = token.accessToken;
   session.refreshToken = token.refreshToken;
+  session.accessTokenExpires = token.accessTokenExpires;
+  session.error = token.error;
   session.requiresCompanySelection = token.requiresCompanySelection;
   session.selectionToken = token.selectionToken;
   session.companyUuid = token.companyUuid;

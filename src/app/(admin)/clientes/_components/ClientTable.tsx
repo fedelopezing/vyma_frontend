@@ -32,13 +32,13 @@ import { TablePagination } from "@/components/ui/table-pagination";
 export function ClientTable() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [type, setType] = useState<ClientType | undefined>();
+  const [clientType, setClientType] = useState<ClientType | undefined>();
 
   const { data: clientsData, isLoading } = useClients({
     page,
     limit: 10,
     search: search || undefined,
-    type,
+    clientType,
   });
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -47,7 +47,7 @@ export function ClientTable() {
   };
 
   const handleTypeChange = (val: string) => {
-    setType(val === "ALL" ? undefined : (val as ClientType));
+    setClientType(val === "ALL" ? undefined : (val as ClientType));
     setPage(1);
   };
 
@@ -65,7 +65,7 @@ export function ClientTable() {
               className="pl-9 h-10 bg-background/50 focus:bg-background transition-colors"
             />
           </div>
-          <Select value={type ?? "ALL"} onValueChange={handleTypeChange}>
+          <Select value={clientType ?? "ALL"} onValueChange={handleTypeChange}>
             <SelectTrigger className="w-[180px] h-10 bg-background/50">
               <SelectValue placeholder="Tipo de Cliente" />
             </SelectTrigger>
@@ -206,8 +206,8 @@ export function ClientTable() {
       {clientsData && (
         <TablePagination
           page={page}
-          total={clientsData.total}
-          limit={clientsData.limit}
+          total={clientsData.meta.total}
+          limit={clientsData.meta.limit}
           onPageChange={setPage}
           entityName="clientes"
         />

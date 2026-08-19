@@ -38,9 +38,9 @@ const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
 
   return (
     <SessionProvider session={session}>
-      <SidebarProvider>
+      <SidebarProvider className="h-svh overflow-hidden">
         <AppSidebar />
-        <SidebarInset className="relative bg-background overflow-hidden flex flex-col">
+        <SidebarInset className="relative bg-background overflow-hidden flex flex-col h-svh">
           {/* Subtle Background Glow from Login */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10 z-0">
             <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary blur-[120px] rounded-full"></div>
@@ -119,9 +119,7 @@ const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
             </div>
           </header>
 
-          <main className="relative z-10 flex-1 overflow-y-auto w-full min-h-screen">
-            {children}
-          </main>
+          <div className="relative z-10 flex-1 overflow-y-auto w-full">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </SessionProvider>

@@ -135,12 +135,20 @@ input[type="number"] {
 /* Estilo estético para selector de fecha */
 input[type="date"] {
   color-scheme: dark;
+  position: relative;
+  padding-right: 2.25rem;
 }
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   filter: invert(0.8);
   opacity: 0.8;
   transition: opacity 0.2s ease;
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  height: 1.125rem;
 }
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;

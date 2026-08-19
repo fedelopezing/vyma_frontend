@@ -14,6 +14,7 @@ export { type Service } from "@/@core/types/services.types";
 export { type Professional } from "@/@core/types/professionals.types";
 export * from "@/@core/types/staff.types";
 export * from "@/@core/types/clients.types";
+export * from "@/@core/types/api-response.types";
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";
