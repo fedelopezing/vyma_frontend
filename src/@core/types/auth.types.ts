@@ -45,6 +45,7 @@ export type CompanyOption = {
   name: string;
   role: string;
   logoUrl?: string;
+  activeModules?: string[];
 };
 
 // Respuesta de login exitosa para el caso Single Tenant o Superadmin
@@ -76,9 +77,11 @@ export type User = {
   birthdate: string | null;
   emailVerified: string | null; // ISO string, no Date (serializable para NextAuth)
   role?: string;
+  isSuperAdmin?: boolean;
   company?: {
     id: string;
     uuid: string;
     name: string;
+    activeModules?: string[];
   };
 };

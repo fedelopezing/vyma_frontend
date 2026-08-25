@@ -5,6 +5,7 @@ export type MenuItemType = {
   url: string;
   icon?: LucideIcon;
   isActive?: boolean;
+  module?: string;
   items?: {
     title: string;
     url: string;

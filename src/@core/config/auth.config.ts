@@ -104,6 +104,7 @@ async function handleJwtToken(
               uuid: userObj.company.uuid,
               name: userObj.company.name,
               role: userObj.role || "unknown",
+              activeModules: userObj.company.activeModules,
             },
           ]
         : [];

@@ -1,0 +1,136 @@
+import {
+  LayoutDashboard,
+  Newspaper,
+  CalendarDays,
+  UserCheck,
+  Megaphone,
+  TrendingUp,
+  Clock,
+  Coffee,
+  Settings2,
+  Users,
+  Building2,
+} from "lucide-react";
+import type { MenuItemType } from "@/@core/types/menu-item.type";
+
+export enum CompanyModule {
+  NEWS = "NEWS",
+  EXCHANGE_RATES = "EXCHANGE_RATES",
+  MEMBERS = "MEMBERS",
+  EVENTS = "EVENTS",
+  ADS = "ADS",
+  SCHEDULES = "SCHEDULES",
+  SCHEDULE_BREAKS = "SCHEDULE_BREAKS",
+  SERVICES = "SERVICES",
+  STAFF = "STAFF",
+  CLIENTS = "CLIENTS",
+}
+
+/**
+ * Ítems base que siempre se muestran en el sidebar, independientemente de los módulos activos.
+ */
+export const BASE_NAV_ITEMS: MenuItemType[] = [
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: LayoutDashboard,
+  },
+];
+
+/**
+ * Registro maestro de módulos disponibles y su configuración de navegación correspondiente.
+ */
+export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
+  [CompanyModule.NEWS]: {
+    title: "Noticias",
+    url: "/news",
+    icon: Newspaper,
+    module: CompanyModule.NEWS,
+    items: [{ title: "Gestión de Noticias", url: "/news" }],
+  },
+  [CompanyModule.EVENTS]: {
+    title: "Eventos",
+    url: "/eventos",
+    icon: CalendarDays,
+    module: CompanyModule.EVENTS,
+    items: [{ title: "Gestión de Eventos", url: "/eventos" }],
+  },
+  [CompanyModule.MEMBERS]: {
+    title: "Socios",
+    url: "/socios",
+    icon: UserCheck,
+    module: CompanyModule.MEMBERS,
+    items: [{ title: "Gestión de Socios", url: "/socios" }],
+  },
+  [CompanyModule.ADS]: {
+    title: "Publicidad",
+    url: "/publicidad",
+    icon: Megaphone,
+    module: CompanyModule.ADS,
+    items: [{ title: "Gestión de Avisos", url: "/publicidad" }],
+  },
+  [CompanyModule.EXCHANGE_RATES]: {
+    title: "Tipos de Cambio",
+    url: "/tipos-de-cambio",
+    icon: TrendingUp,
+    module: CompanyModule.EXCHANGE_RATES,
+    items: [{ title: "Cotizaciones", url: "/tipos-de-cambio" }],
+  },
+  [CompanyModule.SCHEDULES]: {
+    title: "Horarios",
+    url: "/horarios",
+    icon: Clock,
+    module: CompanyModule.SCHEDULES,
+    items: [{ title: "Gestión de Horarios", url: "/horarios" }],
+  },
+  [CompanyModule.SCHEDULE_BREAKS]: {
+    title: "Descansos",
+    url: "/descansos",
+    icon: Coffee,
+    module: CompanyModule.SCHEDULE_BREAKS,
+    items: [{ title: "Gestión de Descansos", url: "/descansos" }],
+  },
+  [CompanyModule.SERVICES]: {
+    title: "Servicios",
+    url: "/servicios",
+    icon: Settings2,
+    module: CompanyModule.SERVICES,
+    items: [{ title: "Gestión de Servicios", url: "/servicios" }],
+  },
+  [CompanyModule.STAFF]: {
+    title: "Personal",
+    url: "/personal",
+    icon: Users,
+    module: CompanyModule.STAFF,
+    items: [{ title: "Gestión de Personal", url: "/personal" }],
+  },
+  [CompanyModule.CLIENTS]: {
+    title: "Clientes",
+    url: "/clientes",
+    icon: Building2,
+    module: CompanyModule.CLIENTS,
+    items: [{ title: "Gestión de Clientes", url: "/clientes" }],
+  },
+};
+
+/**
+ * Construye dinámicamente la lista de items del menú filtrando según los módulos activos de la empresa.
+ * @param activeModules Lista de códigos de módulo activos (ej: ['NEWS', 'EVENTS', ...])
+ * @param isSuperAdmin Si es superadmin ve todos los módulos disponibles
+ * @returns Lista de MenuItemType ordenada para el Sidebar
+ */
+export function buildNavItems(activeModules?: string[], isSuperAdmin: boolean = false): MenuItemType[] {
+  if (isSuperAdmin) {
+    return [...BASE_NAV_ITEMS, ...Object.values(MODULE_NAV_REGISTRY)];
+  }
+
+  if (!activeModules || activeModules.length === 0) {
+    return BASE_NAV_ITEMS;
+  }
+
+  const moduleNavItems = activeModules
+    .map((moduleCode) => MODULE_NAV_REGISTRY[moduleCode.toUpperCase()])
+    .filter((item): item is MenuItemType => Boolean(item));
+
+  return [...BASE_NAV_ITEMS, ...moduleNavItems];
+}
