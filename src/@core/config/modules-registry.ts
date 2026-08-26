@@ -119,7 +119,10 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
  * @param isSuperAdmin Si es superadmin ve todos los módulos disponibles
  * @returns Lista de MenuItemType ordenada para el Sidebar
  */
-export function buildNavItems(activeModules?: string[], isSuperAdmin: boolean = false): MenuItemType[] {
+export function buildNavItems(
+  activeModules?: string[],
+  isSuperAdmin: boolean = false,
+): MenuItemType[] {
   if (isSuperAdmin) {
     return [...BASE_NAV_ITEMS, ...Object.values(MODULE_NAV_REGISTRY)];
   }

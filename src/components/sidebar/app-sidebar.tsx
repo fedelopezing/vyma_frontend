@@ -13,7 +13,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const navItems = React.useMemo(() => {
     const activeCompany = session?.companies?.find((c) => c.uuid === session?.companyUuid);
-    const activeModules = activeCompany?.activeModules || session?.user?.company?.activeModules || [];
+    const activeModules =
+      activeCompany?.activeModules || session?.user?.company?.activeModules || [];
     const isSuperAdmin =
       session?.user?.role?.toLowerCase() === "superadmin" || !!session?.user?.isSuperAdmin;
 

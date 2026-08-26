@@ -59,4 +59,33 @@ export function capitalize(str?: string): string {
     .replace(/\bSa\b/gi, "S.A.");
 }
 
+/**
+ * Valida de forma segura si un valor pertenece a un Enum de TypeScript.
+ * Si es válido lo retorna tipado, de lo contrario retorna el valor por defecto o string vacío.
+ */
+export function parseEnumValue<T extends Record<string, string | number>>(
+  enumObj: T,
+  value?: string | null,
+  defaultValue: T[keyof T] | "" = "",
+): T[keyof T] | "" {
+  if (!value) return defaultValue;
+  const validValues = Object.values(enumObj);
+  return validValues.includes(value as T[keyof T]) ? (value as T[keyof T]) : defaultValue;
+}
+
+/**
+ * Genera el arreglo de números de página con elipsis ("…") para controles de paginación.
+ */
+export function buildPageNumbers(current: number, total: number): (number | "…")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages: (number | "…")[] = [1];
+  if (current > 3) pages.push("…");
+  for (let p = Math.max(2, current - 1); p <= Math.min(total - 1, current + 1); p++) {
+    pages.push(p);
+  }
+  if (current < total - 2) pages.push("…");
+  pages.push(total);
+  return pages;
+}
+
 export { formatCurrency };
