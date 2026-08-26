@@ -38,6 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RichTextEditor } from "./RichTextEditor";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { TranslateButton } from "./TranslateButton";
 
 interface NewsFormProps {
   initialData?: NewsFormData & { id?: string };
@@ -205,9 +206,11 @@ export function NewsForm({ initialData }: NewsFormProps) {
               <Globe className="w-5 h-5 text-primary" />
               <CardTitle className="text-lg">Contenido Multilingüe</CardTitle>
             </div>
-            <CardDescription>
-              Escribe el contenido principal en Español. El Inglés es opcional.
-            </CardDescription>
+            <div className="flex items-center justify-between gap-4">
+              <CardDescription>
+                Escribe el contenido principal en Español. El Inglés es opcional.
+              </CardDescription>
+            </div>
           </CardHeader>
           <CardContent className="p-6">
             <Tabs defaultValue="es" className="w-full">
@@ -292,6 +295,10 @@ export function NewsForm({ initialData }: NewsFormProps) {
               </TabsContent>
 
               <TabsContent value="en" className="space-y-6 mt-6 animate-in fade-in duration-300">
+                <div className="flex items-center justify-end mb-4">
+                  <TranslateButton />
+                </div>
+                
                 <FormField
                   control={form.control}
                   name="tituloEn"
