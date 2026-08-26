@@ -46,6 +46,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/news",
     icon: Newspaper,
     module: CompanyModule.NEWS,
+    implemented: true,
     items: [{ title: "Gestión de Noticias", url: "/news" }],
   },
   [CompanyModule.EVENTS]: {
@@ -53,6 +54,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/eventos",
     icon: CalendarDays,
     module: CompanyModule.EVENTS,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Eventos", url: "/eventos" }],
   },
   [CompanyModule.MEMBERS]: {
@@ -60,6 +62,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/socios",
     icon: UserCheck,
     module: CompanyModule.MEMBERS,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Socios", url: "/socios" }],
   },
   [CompanyModule.ADS]: {
@@ -67,6 +70,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/publicidad",
     icon: Megaphone,
     module: CompanyModule.ADS,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Avisos", url: "/publicidad" }],
   },
   [CompanyModule.EXCHANGE_RATES]: {
@@ -74,6 +78,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/tipos-de-cambio",
     icon: TrendingUp,
     module: CompanyModule.EXCHANGE_RATES,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Cotizaciones", url: "/tipos-de-cambio" }],
   },
   [CompanyModule.SCHEDULES]: {
@@ -81,6 +86,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/horarios",
     icon: Clock,
     module: CompanyModule.SCHEDULES,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Horarios", url: "/horarios" }],
   },
   [CompanyModule.SCHEDULE_BREAKS]: {
@@ -88,6 +94,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/descansos",
     icon: Coffee,
     module: CompanyModule.SCHEDULE_BREAKS,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Descansos", url: "/descansos" }],
   },
   [CompanyModule.SERVICES]: {
@@ -95,6 +102,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/servicios",
     icon: Settings2,
     module: CompanyModule.SERVICES,
+    implemented: false, // 🔧 en desarrollo
     items: [{ title: "Gestión de Servicios", url: "/servicios" }],
   },
   [CompanyModule.STAFF]: {
@@ -102,6 +110,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/personal",
     icon: Users,
     module: CompanyModule.STAFF,
+    implemented: true,
     items: [{ title: "Gestión de Personal", url: "/personal" }],
   },
   [CompanyModule.CLIENTS]: {
@@ -109,6 +118,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     url: "/clientes",
     icon: Building2,
     module: CompanyModule.CLIENTS,
+    implemented: true,
     items: [{ title: "Gestión de Clientes", url: "/clientes" }],
   },
 };
@@ -124,7 +134,11 @@ export function buildNavItems(
   isSuperAdmin: boolean = false,
 ): MenuItemType[] {
   if (isSuperAdmin) {
-    return [...BASE_NAV_ITEMS, ...Object.values(MODULE_NAV_REGISTRY)];
+    // SuperAdmin ve todo lo que esté implementado
+    return [
+      ...BASE_NAV_ITEMS,
+      ...Object.values(MODULE_NAV_REGISTRY).filter((item) => item.implemented !== false),
+    ];
   }
 
   if (!activeModules || activeModules.length === 0) {
@@ -133,7 +147,7 @@ export function buildNavItems(
 
   const moduleNavItems = activeModules
     .map((moduleCode) => MODULE_NAV_REGISTRY[moduleCode.toUpperCase()])
-    .filter((item): item is MenuItemType => Boolean(item));
+    .filter((item): item is MenuItemType => Boolean(item) && item.implemented !== false);
 
   return [...BASE_NAV_ITEMS, ...moduleNavItems];
 }
