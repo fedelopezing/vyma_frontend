@@ -33,7 +33,10 @@ export function useTranslateNews() {
       if (result.success) {
         setValue("tituloEn", result.data.tituloEn, { shouldValidate: true, shouldDirty: true });
         setValue("resumenEn", result.data.resumenEn, { shouldValidate: true, shouldDirty: true });
-        setValue("contenidoEn", result.data.contenidoEn, { shouldValidate: true, shouldDirty: true });
+        setValue("contenidoEn", result.data.contenidoEn, {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
         toast.success("¡Traducción completada con IA! Revisa el contenido antes de guardar.");
       } else {
         toast.error(result.error);

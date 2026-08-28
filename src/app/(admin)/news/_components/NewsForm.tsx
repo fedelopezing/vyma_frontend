@@ -298,7 +298,7 @@ export function NewsForm({ initialData }: NewsFormProps) {
                 <div className="flex items-center justify-end mb-4">
                   <TranslateButton />
                 </div>
-                
+
                 <FormField
                   control={form.control}
                   name="tituloEn"

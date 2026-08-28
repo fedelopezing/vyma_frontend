@@ -11,5 +11,4 @@ export interface TranslateNewsResult {
 }
 
 export type TranslateActionResult =
-  | { success: true; data: TranslateNewsResult }
-  | { success: false; error: string };
+  { success: true; data: TranslateNewsResult } | { success: false; error: string };

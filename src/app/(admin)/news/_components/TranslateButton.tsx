@@ -15,13 +15,8 @@ import {
 import { useTranslateNews } from "../_hooks/use-translate-news";
 
 export function TranslateButton() {
-  const {
-    isPending,
-    showConfirm,
-    setShowConfirm,
-    handleTranslateClick,
-    handleConfirmOverwrite,
-  } = useTranslateNews();
+  const { isPending, showConfirm, setShowConfirm, handleTranslateClick, handleConfirmOverwrite } =
+    useTranslateNews();
 
   return (
     <>
@@ -46,8 +41,8 @@ export function TranslateButton() {
           <AlertDialogHeader>
             <AlertDialogTitle>¿Sobrescribir traducción?</AlertDialogTitle>
             <AlertDialogDescription>
-              Ya hay contenido en Inglés. Si continúas, la IA reemplazará los campos con
-              una nueva traducción. Esta acción no se puede deshacer sin recargar.
+              Ya hay contenido en Inglés. Si continúas, la IA reemplazará los campos con una nueva
+              traducción. Esta acción no se puede deshacer sin recargar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

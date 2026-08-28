@@ -19,9 +19,7 @@ Content (ES, HTML): ${payload.contenidoEs}
 --- END INPUT ---
 `;
 
-export async function translateNews(
-  payload: TranslateNewsPayload
-): Promise<TranslateActionResult> {
+export async function translateNews(payload: TranslateNewsPayload): Promise<TranslateActionResult> {
   const apiKey = process.env.OPEN_ROUTER_API_KEY;
   const model = process.env.OPEN_ROUTER_MODEL ?? "google/gemma-3-27b-it:free";
 
