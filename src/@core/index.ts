@@ -23,3 +23,4 @@ export { getProfessionals } from "./actions/admin/config/professionals.actions";
 
 // config
 // export {authConfig} from './config/auth.config';
+export * from "./config/modules-registry";

@@ -2,35 +2,25 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { LayoutDashboard, Users, Building2 } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from "@/components/ui/sidebar";
 import { NavMain } from "@/components/sidebar/nav-main";
-
-const data = {
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "/dashboard",
-      icon: LayoutDashboard,
-      isActive: true,
-    },
-    {
-      title: "Clientes",
-      url: "/clientes",
-      icon: Building2,
-      items: [{ title: "Gestión de Clientes", url: "/clientes" }],
-    },
-    {
-      title: "Personal",
-      url: "/personal",
-      icon: Users,
-      items: [{ title: "Gestión de Personal", url: "/personal" }],
-    },
-  ],
-};
+import { buildNavItems } from "@/@core/config/modules-registry";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: session } = useSession();
+
+  const navItems = React.useMemo(() => {
+    const activeCompany = session?.companies?.find((c) => c.uuid === session?.companyUuid);
+    const activeModules =
+      activeCompany?.activeModules || session?.user?.company?.activeModules || [];
+    const isSuperAdmin =
+      session?.user?.role?.toLowerCase() === "superadmin" || !!session?.user?.isSuperAdmin;
+
+    return buildNavItems(activeModules, isSuperAdmin);
+  }, [session]);
+
   return (
     <Sidebar
       collapsible="none"
@@ -56,7 +46,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={navItems} />
       </SidebarContent>
 
       <SidebarRail />
