@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff, Key, Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { ButtonLoader } from "@/components/ui/button-loader";
 import {
@@ -14,7 +14,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { useLoginForm } from "../_hooks/useLoginForm";
 import { useMouseParallax } from "../_hooks/useMouseParallax";
-import { GoogleIcon } from "./GoogleIcon";
 import { LoginHero } from "./LoginHero";
 import Link from "next/link";
 import styles from "./LoginForm.module.css";
@@ -124,31 +123,6 @@ export function LoginForm() {
                 Recuperar clave
               </Link>
             </p>
-
-            <div className="w-full flex items-center gap-4 py-2 mt-6">
-              <div className="h-[1px] flex-1 bg-border/40"></div>
-              <span className="text-xs text-muted-foreground/70 font-medium">
-                o accede con identidad
-              </span>
-              <div className="h-[1px] flex-1 bg-border/40"></div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 w-full mt-4">
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/40 border border-border/40 rounded-xl hover:bg-secondary/80 active:scale-[0.98] transition-all duration-200 cursor-pointer"
-              >
-                <GoogleIcon />
-                <span className="text-xs font-semibold text-foreground">Google</span>
-              </button>
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-secondary/40 border border-border/40 rounded-xl hover:bg-secondary/80 active:scale-[0.98] transition-all duration-200 cursor-pointer"
-              >
-                <Key className="h-4 w-4 text-primary" />
-                <span className="text-xs font-semibold text-foreground">SSO Enterprise</span>
-              </button>
-            </div>
           </div>
         </div>
       </main>

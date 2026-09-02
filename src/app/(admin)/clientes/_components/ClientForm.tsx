@@ -1,10 +1,5 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -27,201 +22,36 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ClientType, TaxCondition, BusinessForm } from "@/@core";
-import { ClientSchema, type ClientFormData } from "../_types";
-import { createClient } from "../_actions/create-client";
-import { updateClient } from "../_actions/update-client";
-import { Loader2, AlertCircle, User, Building2, Save } from "lucide-react";
+import type { ClientFormData } from "../_types";
+import { useClientForm } from "../_hooks/use-client-form";
+import { TaxpayerStatusBadge } from "./TaxpayerStatusBadge";
+import { ClientFormErrorSummary } from "./ClientFormErrorSummary";
+import { Loader2, User, Building2, Save } from "lucide-react";
 
 interface ClientFormProps {
   initialData?: ClientFormData & { id: string };
 }
 
-const FISCAL_FIELDS = [
-  "clientType",
-  "ruc",
-  "businessName",
-  "fantasyName",
-  "taxCondition",
-  "businessForm",
-  "firstName",
-  "lastName",
-  "birthDate",
-];
-const CONTACT_FIELDS = ["emailPrimary", "emailSecondary", "phone"];
-const DOMICILE_FIELDS = [
-  "fiscalDepartment",
-  "fiscalDistrict",
-  "fiscalLocality",
-  "fiscalNeighborhood",
-  "fiscalAddress",
-];
-
 export function ClientForm({ initialData }: ClientFormProps) {
-  const router = useRouter();
-  const [activeTab, setActiveTab] = useState("fiscal");
-
-  const form = useForm<ClientFormData>({
-    resolver: zodResolver(ClientSchema),
-    defaultValues: initialData || {
-      clientType: ClientType.PERSONA_FISICA,
-      ruc: "",
-      businessName: "",
-      fantasyName: "",
-      taxCondition: TaxCondition.IVA_10,
-      businessForm: undefined,
-      firstName: "",
-      lastName: "",
-      birthDate: "",
-      emailPrimary: "",
-      emailSecondary: "",
-      phone: "",
-      fiscalDepartment: "",
-      fiscalDistrict: "",
-      fiscalLocality: "",
-      fiscalNeighborhood: "",
-      fiscalAddress: "",
-    },
-  });
-
-  const clientType = form.watch("clientType");
-  const errors = form.formState.errors;
-
-  const fiscalErrorsCount = FISCAL_FIELDS.filter((k) => errors[k as keyof ClientFormData]).length;
-  const contactErrorsCount = CONTACT_FIELDS.filter((k) => errors[k as keyof ClientFormData]).length;
-  const domicileErrorsCount = DOMICILE_FIELDS.filter(
-    (k) => errors[k as keyof ClientFormData],
-  ).length;
-  const totalErrorsCount = fiscalErrorsCount + contactErrorsCount + domicileErrorsCount;
-
-  const handleNextToContact = async () => {
-    const valid = await form.trigger([
-      "clientType",
-      "ruc",
-      "businessName",
-      "taxCondition",
-      "businessForm",
-    ]);
-    if (valid) {
-      setActiveTab("contacto");
-    } else {
-      toast.error("Por favor completa los campos obligatorios de Datos Fiscales.");
-    }
-  };
-
-  const handleNextToDomicile = async () => {
-    const valid = await form.trigger(["emailPrimary", "emailSecondary", "phone"]);
-    if (valid) {
-      setActiveTab("domicilio");
-    } else {
-      toast.error("Por favor corrige los errores en Información de Contacto.");
-    }
-  };
-
-  const onInvalid = useCallback(
-    (fieldErrors: FieldErrors<ClientFormData>) => {
-      toast.error("Por favor completa los campos obligatorios requeridos.");
-      if (clientType === ClientType.PERSONA_JURIDICA) {
-        const errorKeys = Object.keys(fieldErrors);
-        if (errorKeys.some((k) => FISCAL_FIELDS.includes(k))) {
-          setActiveTab("fiscal");
-        } else if (errorKeys.some((k) => CONTACT_FIELDS.includes(k))) {
-          setActiveTab("contacto");
-        } else if (errorKeys.some((k) => DOMICILE_FIELDS.includes(k))) {
-          setActiveTab("domicilio");
-        }
-      }
-    },
-    [clientType],
-  );
-
-  const onSubmit = useCallback(
-    async (data: ClientFormData) => {
-      try {
-        const payload = { ...data };
-        if (payload.clientType === ClientType.PERSONA_FISICA) {
-          const fullName = `${payload.firstName || ""} ${payload.lastName || ""}`.trim();
-          payload.businessName = fullName || `Cliente ${payload.ruc}`;
-          payload.businessForm = undefined;
-        } else {
-          payload.firstName = undefined;
-          payload.lastName = undefined;
-          payload.birthDate = undefined;
-        }
-
-        if (!payload.birthDate?.trim()) payload.birthDate = undefined;
-        if (!payload.emailPrimary?.trim()) payload.emailPrimary = undefined;
-        if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
-        if (!payload.phone?.trim()) payload.phone = undefined;
-        if (!payload.fantasyName?.trim()) payload.fantasyName = undefined;
-        if (!payload.fiscalDepartment?.trim()) payload.fiscalDepartment = undefined;
-        if (!payload.fiscalDistrict?.trim()) payload.fiscalDistrict = undefined;
-        if (!payload.fiscalLocality?.trim()) payload.fiscalLocality = undefined;
-        if (!payload.fiscalNeighborhood?.trim()) payload.fiscalNeighborhood = undefined;
-        if (!payload.fiscalAddress?.trim()) payload.fiscalAddress = undefined;
-
-        let result;
-        if (initialData?.id) {
-          result = await updateClient(initialData.id, payload);
-        } else {
-          result = await createClient(payload);
-        }
-
-        if (result.success) {
-          toast.success(
-            initialData ? "Cliente actualizado correctamente" : "Cliente creado correctamente",
-          );
-          router.push("/clientes");
-        } else {
-          toast.error(result.error || "Ocurrió un error al guardar el cliente");
-        }
-      } catch {
-        toast.error("Ocurrió un error inesperado");
-      }
-    },
-    [initialData, router],
-  );
-
-  // Manejo de atajo de teclado: F12 o Ctrl+Enter / Cmd+Enter para guardar rápido
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.key === "Enter")) {
-        e.preventDefault();
-        form.handleSubmit(onSubmit, onInvalid)();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [form, onSubmit, onInvalid]);
-
-  const selectClientType = (type: ClientType) => {
-    form.setValue("clientType", type);
-    if (type === ClientType.PERSONA_FISICA) {
-      form.setValue("businessForm", undefined);
-      form.clearErrors();
-    } else {
-      form.clearErrors();
-      setActiveTab("fiscal");
-    }
-  };
-
-  const ErrorSummary = () => {
-    if (totalErrorsCount === 0) return null;
-    return (
-      <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-destructive text-sm flex items-start gap-3 mt-6">
-        <AlertCircle className="h-5 w-5 mt-0.5 shrink-0" />
-        <div className="space-y-1">
-          <p className="font-semibold">
-            No se puede {initialData ? "actualizar" : "crear"} el cliente. Hay {totalErrorsCount}{" "}
-            {totalErrorsCount === 1
-              ? "campo obligatorio pendiente"
-              : "campos obligatorios pendientes"}
-            .
-          </p>
-        </div>
-      </div>
-    );
-  };
+  const {
+    form,
+    router,
+    clientType,
+    activeTab,
+    setActiveTab,
+    isLookingUp,
+    taxpayerData,
+    isLookupError,
+    fiscalErrorsCount,
+    contactErrorsCount,
+    domicileErrorsCount,
+    totalErrorsCount,
+    selectClientType,
+    handleNextToContact,
+    handleNextToDomicile,
+    onSubmit,
+    onInvalid,
+  } = useClientForm({ initialData });
 
   return (
     <Form {...form}>
@@ -337,15 +167,23 @@ export function ClientForm({ initialData }: ClientFormProps) {
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Sección Principal: Identificación (Obligatorios) */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
                   <FormField
                     control={form.control}
                     name="ruc"
                     render={({ field }) => (
                       <FormItem className="md:col-span-1">
-                        <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
-                          RUC / Cédula de Identidad <span className="text-destructive">*</span>
-                        </FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
+                            RUC / Cédula de Identidad <span className="text-destructive">*</span>
+                          </FormLabel>
+                          {isLookingUp && (
+                            <span className="flex items-center gap-1 text-[11px] text-muted-foreground animate-pulse font-normal">
+                              <Loader2 className="h-3 w-3 animate-spin text-primary" />
+                              <span>Consultando...</span>
+                            </span>
+                          )}
+                        </div>
                         <FormControl>
                           <Input
                             placeholder="Ej: 4567890 o 4567890-1"
@@ -355,6 +193,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                             autoFocus
                           />
                         </FormControl>
+                        <TaxpayerStatusBadge
+                          isLookingUp={isLookingUp}
+                          taxpayerData={taxpayerData}
+                          isLookupError={isLookupError}
+                        />
                         <FormMessage />
                       </FormItem>
                     )}
@@ -365,9 +208,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     name="firstName"
                     render={({ field }) => (
                       <FormItem className="md:col-span-1">
-                        <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
-                          Nombres <span className="text-destructive">*</span>
-                        </FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
+                            Nombres <span className="text-destructive">*</span>
+                          </FormLabel>
+                        </div>
                         <FormControl>
                           <Input
                             placeholder="Ej: Juan Carlos"
@@ -385,9 +230,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                     name="lastName"
                     render={({ field }) => (
                       <FormItem className="md:col-span-1">
-                        <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
-                          Apellidos <span className="text-destructive">*</span>
-                        </FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel className="flex items-center gap-1 font-semibold text-foreground">
+                            Apellidos <span className="text-destructive">*</span>
+                          </FormLabel>
+                        </div>
                         <FormControl>
                           <Input
                             placeholder="Ej: Pérez González"
@@ -515,7 +362,10 @@ export function ClientForm({ initialData }: ClientFormProps) {
               </CardContent>
             </Card>
 
-            <ErrorSummary />
+            <ClientFormErrorSummary
+              totalErrorsCount={totalErrorsCount}
+              isEditing={Boolean(initialData)}
+            />
 
             {/* Barra de Acciones con Atajo de Teclado F12 */}
             <div className="flex items-center justify-between pt-2">
@@ -595,13 +445,51 @@ export function ClientForm({ initialData }: ClientFormProps) {
                 <CardHeader>
                   <CardTitle className="text-lg">Identidad Fiscal de la Empresa</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                  {/* 1. RUC Primero con búsqueda y status badge */}
+                  <FormField
+                    control={form.control}
+                    name="ruc"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel className="font-semibold text-foreground">RUC *</FormLabel>
+                          {isLookingUp && (
+                            <span className="flex items-center gap-1 text-[11px] text-muted-foreground animate-pulse font-normal">
+                              <Loader2 className="h-3 w-3 animate-spin text-primary" />
+                              <span>Consultando...</span>
+                            </span>
+                          )}
+                        </div>
+                        <FormControl>
+                          <Input
+                            placeholder="Ej: 80012345-6"
+                            {...field}
+                            value={field.value || ""}
+                            className="font-mono"
+                          />
+                        </FormControl>
+                        <TaxpayerStatusBadge
+                          isLookingUp={isLookingUp}
+                          taxpayerData={taxpayerData}
+                          isLookupError={isLookupError}
+                        />
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* 2. Razón Social (autocompletada por la consulta del RUC) */}
                   <FormField
                     control={form.control}
                     name="businessName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Razón Social *</FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel className="font-semibold text-foreground">
+                            Razón Social *
+                          </FormLabel>
+                        </div>
                         <FormControl>
                           <Input placeholder="ACME S.A." {...field} value={field.value || ""} />
                         </FormControl>
@@ -609,12 +497,33 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       </FormItem>
                     )}
                   />
+
+                  {/* 3. Nombre de Fantasía */}
+                  <FormField
+                    control={form.control}
+                    name="fantasyName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel>Nombre de Fantasía</FormLabel>
+                        </div>
+                        <FormControl>
+                          <Input placeholder="Opcional..." {...field} value={field.value || ""} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* 4. Forma Societaria */}
                   <FormField
                     control={form.control}
                     name="businessForm"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Forma Societaria</FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel>Forma Societaria</FormLabel>
+                        </div>
                         <Select onValueChange={field.onChange} value={field.value || undefined}>
                           <FormControl>
                             <SelectTrigger>
@@ -634,38 +543,16 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="ruc"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>RUC *</FormLabel>
-                        <FormControl>
-                          <Input placeholder="80012345-6" {...field} value={field.value || ""} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="fantasyName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Nombre de Fantasía</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Opcional..." {...field} value={field.value || ""} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+
+                  {/* 5. Condición IVA */}
                   <FormField
                     control={form.control}
                     name="taxCondition"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Condición IVA *</FormLabel>
+                        <div className="flex items-center justify-between h-5">
+                          <FormLabel>Condición IVA *</FormLabel>
+                        </div>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
@@ -839,18 +726,10 @@ export function ClientForm({ initialData }: ClientFormProps) {
                 </CardContent>
               </Card>
 
-              {totalErrorsCount > 0 && (
-                <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-destructive text-sm flex items-start gap-3">
-                  <AlertCircle className="h-5 w-5 mt-0.5 shrink-0" />
-                  <div className="space-y-1">
-                    <p className="font-semibold">
-                      No se puede {initialData ? "actualizar" : "crear"} el cliente. Hay{" "}
-                      {totalErrorsCount}{" "}
-                      {totalErrorsCount === 1 ? "campo con error" : "campos con errores"}.
-                    </p>
-                  </div>
-                </div>
-              )}
+              <ClientFormErrorSummary
+                totalErrorsCount={totalErrorsCount}
+                isEditing={Boolean(initialData)}
+              />
 
               <div className="flex items-center justify-between pt-2">
                 <Button type="button" variant="outline" onClick={() => setActiveTab("contacto")}>
