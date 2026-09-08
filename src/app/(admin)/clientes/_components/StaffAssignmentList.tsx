@@ -95,7 +95,7 @@ export function StaffAssignmentList({
 
   // Filtrar staff que ya está asignado para no mostrarlo en el Select
   const assignedStaffIds = assignments?.map((a) => a.staffMemberId) || [];
-  const availableStaff = staffData?.data.filter((s) => !assignedStaffIds.includes(s.id)) || [];
+  const availableStaff = staffData?.data?.filter((s) => !assignedStaffIds.includes(s.id)) || [];
 
   return (
     <div className="space-y-6">

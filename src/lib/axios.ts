@@ -148,7 +148,7 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
       // Si el refresh falla (ej. refresh token expirado/revocado), limpiamos la caché y deslogueamos
       clearAuthCache();
       processQueue(refreshError, null);
-      if (typeof window !== "undefined") {
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
         window.location.href = "/login";
       }
       return Promise.reject(refreshError);

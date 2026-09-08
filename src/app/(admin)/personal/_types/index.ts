@@ -12,7 +12,15 @@ export const StaffMemberSchema = z.object({
     .max(20, "CI no puede exceder 20 caracteres")
     .regex(/^[\d.]+$/, "La CI solo debe contener números y puntos"),
   phone: z.string().max(30).nullable().optional(),
-  email: z.string().email("Email inválido").max(150).nullable().optional(),
+  email: z
+    .string()
+    .trim()
+    .max(150)
+    .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Email inválido",
+    })
+    .nullable()
+    .optional(),
   address: z.string().max(255).nullable().optional(),
   gender: z.nativeEnum(StaffGender).default(StaffGender.OTHER),
   birthDate: z.string().nullable().optional(),

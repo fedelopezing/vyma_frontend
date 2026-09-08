@@ -16,6 +16,7 @@ export * from "@/@core/types/staff.types";
 export * from "@/@core/types/clients.types";
 export * from "@/@core/types/api-response.types";
 export * from "@/@core/types/taxpayer.types";
+export * from "@/@core/types/places.types";
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";

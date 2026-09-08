@@ -57,6 +57,7 @@ export function LoginForm() {
                           <Input
                             placeholder="tu.nombre@empresa.com"
                             className="w-full pl-11 pr-4 h-12 bg-secondary/40 border border-border/40 rounded-xl text-foreground placeholder:text-muted-foreground/50 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus:bg-secondary/60"
+                            suppressHydrationWarning
                             {...field}
                           />
                         </div>
@@ -83,6 +84,7 @@ export function LoginForm() {
                             type={showPassword ? "text" : "password"}
                             placeholder="••••••••"
                             className="w-full pl-11 pr-12 h-12 bg-secondary/40 border border-border/40 rounded-xl text-foreground placeholder:text-muted-foreground/50 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus:bg-secondary/60"
+                            suppressHydrationWarning
                             {...field}
                             autoComplete="off"
                           />

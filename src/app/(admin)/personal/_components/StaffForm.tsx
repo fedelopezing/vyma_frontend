@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { DateInput } from "@/components/ui/date-input";
+import { PlacesAutocomplete } from "@/components/ui/places-autocomplete";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -41,18 +42,42 @@ export function StaffForm({ defaultValues, staffId }: Props) {
   const form = useForm<StaffMemberFormData>({
     resolver: zodResolver(StaffMemberSchema),
     defaultValues: {
+      firstName: "",
+      lastName: "",
+      nationalId: "",
+      gender: StaffGender.OTHER,
+      phone: "",
+      email: "",
+      address: "",
+      birthDate: "",
       position: "Personal de Limpieza",
       contractType: ContractType.FULL_TIME,
+      hireDate: "",
+      assignedLocation: "",
+      baseSalary: 0,
       paymentType: PaymentType.MONTHLY,
       hasIpsCoverage: true,
-      gender: StaffGender.OTHER,
-      baseSalary: 0,
+      hourlyRate: undefined,
+      bankName: "",
+      bankAccountNumber: "",
       ...defaultValues,
     },
   });
 
   const onSubmit = async (data: StaffMemberFormData) => {
-    const result = staffId ? await updateStaff(staffId, data) : await createStaff(data);
+    const payload: StaffMemberFormData = {
+      ...data,
+      phone: data.phone?.trim() || undefined,
+      email: data.email?.trim() || undefined,
+      address: data.address?.trim() || undefined,
+      birthDate: data.birthDate?.trim() || undefined,
+      terminationDate: data.terminationDate?.trim() || undefined,
+      assignedLocation: data.assignedLocation?.trim() || undefined,
+      bankName: data.bankName?.trim() || undefined,
+      bankAccountNumber: data.bankAccountNumber?.trim() || undefined,
+    };
+
+    const result = staffId ? await updateStaff(staffId, payload) : await createStaff(payload);
 
     if (result.success) {
       toast.success(`Colaborador ${staffId ? "actualizado" : "creado"} correctamente`);
@@ -81,7 +106,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Nombres *</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input {...field} value={field.value ?? ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -94,7 +119,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Apellidos *</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input {...field} value={field.value ?? ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,6 +134,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                     <FormControl>
                       <Input
                         {...field}
+                        value={field.value ?? ""}
                         placeholder="Ej: 4.987.654"
                         onChange={(e) => {
                           const val = e.target.value.replace(/[^\d.]/g, "");
@@ -183,7 +209,11 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem className="col-span-1 md:col-span-2">
                     <FormLabel>Dirección</FormLabel>
                     <FormControl>
-                      <Input {...field} value={field.value || ""} />
+                      <PlacesAutocomplete
+                        placeholder="Buscar calle, avenida, ciudad..."
+                        {...field}
+                        value={field.value || ""}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -214,7 +244,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   <FormItem>
                     <FormLabel>Cargo *</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input {...field} value={field.value ?? ""} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

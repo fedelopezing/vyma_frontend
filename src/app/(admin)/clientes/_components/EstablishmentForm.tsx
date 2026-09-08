@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { PlacesAutocomplete } from "@/components/ui/places-autocomplete";
 import { EstablishmentSchema, type EstablishmentFormData } from "../_types";
 import { createEstablishment } from "../_actions/create-establishment";
 import { updateEstablishment } from "../_actions/update-establishment";
@@ -150,12 +151,26 @@ export function EstablishmentForm({ clientId, initialData }: EstablishmentFormPr
               <FormItem className="md:col-span-2">
                 <FormLabel>Dirección Física</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="Ruta Transchaco km 14..."
+                  <PlacesAutocomplete
+                    placeholder="Buscar calle o punto de referencia en OpenStreetMap..."
                     {...field}
                     value={field.value || ""}
+                    onSelect={(place) => {
+                      form.setValue("latitude", place.lat, {
+                        shouldValidate: true,
+                        shouldDirty: true,
+                      });
+                      form.setValue("longitude", place.lon, {
+                        shouldValidate: true,
+                        shouldDirty: true,
+                      });
+                      toast.info("Coordenadas geográficas actualizadas desde el mapa");
+                    }}
                   />
                 </FormControl>
+                <FormDescription>
+                  Al seleccionar una dirección del mapa, las coordenadas de geocerca se autocompletarán.
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { DateInput } from "@/components/ui/date-input";
+import { PlacesAutocomplete } from "@/components/ui/places-autocomplete";
 import {
   Select,
   SelectContent,
@@ -348,7 +349,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
                           <span className="text-xs text-muted-foreground/70">(Opcional)</span>
                         </FormLabel>
                         <FormControl>
-                          <Input
+                          <PlacesAutocomplete
                             placeholder="Av. Mariscal López 1234..."
                             {...field}
                             value={field.value || ""}
@@ -713,7 +714,7 @@ export function ClientForm({ initialData }: ClientFormProps) {
                       <FormItem className="md:col-span-2">
                         <FormLabel>Dirección Exacta</FormLabel>
                         <FormControl>
-                          <Input
+                          <PlacesAutocomplete
                             placeholder="Av. Mariscal López 1234..."
                             {...field}
                             value={field.value || ""}
