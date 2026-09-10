@@ -1,6 +1,22 @@
 import { z } from "zod";
 import { StaffStatus, ContractType, PaymentType, StaffGender } from "@/@core";
 
+export const AddressSchema = z.object({
+  displayName: z.string().max(255).nullable().optional(),
+  addressLine1: z.string().max(255).nullable().optional(),
+  addressLine2: z.string().max(255).nullable().optional(),
+  street: z.string().max(150).nullable().optional(),
+  housenumber: z.string().max(20).nullable().optional(),
+  district: z.string().max(100).nullable().optional(),
+  city: z.string().max(100).nullable().optional(),
+  state: z.string().max(100).nullable().optional(),
+  postcode: z.string().max(20).nullable().optional(),
+  country: z.string().max(100).nullable().optional(),
+  latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
+  longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
+  resultType: z.string().max(50).nullable().optional(),
+});
+
 export const StaffMemberSchema = z.object({
   userId: z.number().nullable().optional(),
   // Datos personales
@@ -21,7 +37,7 @@ export const StaffMemberSchema = z.object({
     })
     .nullable()
     .optional(),
-  address: z.string().max(255).nullable().optional(),
+  address: AddressSchema.nullable().optional(),
   gender: z.nativeEnum(StaffGender).default(StaffGender.OTHER),
   birthDate: z.string().nullable().optional(),
   // Datos laborales

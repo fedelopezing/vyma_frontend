@@ -10,10 +10,7 @@ interface UsePlacesSearchOptions {
   limit?: number;
 }
 
-export function usePlacesSearch(
-  query: string,
-  options: UsePlacesSearchOptions = {},
-) {
+export function usePlacesSearch(query: string, options: UsePlacesSearchOptions = {}) {
   const { debounceMs = 400, minChars = 3, limit = 5 } = options;
   const [results, setResults] = useState<PlaceResponseDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -51,12 +48,7 @@ export function usePlacesSearch(
         setResults(response.data || []);
       } catch (err: unknown) {
         // Ignorar si fue cancelado
-        if (
-          err &&
-          typeof err === "object" &&
-          "name" in err &&
-          err.name === "CanceledError"
-        ) {
+        if (err && typeof err === "object" && "name" in err && err.name === "CanceledError") {
           return;
         }
         console.error("Error al buscar lugares:", err);

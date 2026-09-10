@@ -9,6 +9,26 @@ import {
   ContractStatus,
 } from "@/@core";
 
+// ─── Address Schema ───────────────────────────────────────────────────────────
+
+export const AddressSchema = z.object({
+  displayName: z.string().max(255).nullable().optional(),
+  addressLine1: z.string().max(255).nullable().optional(),
+  addressLine2: z.string().max(255).nullable().optional(),
+  street: z.string().max(150).nullable().optional(),
+  housenumber: z.string().max(20).nullable().optional(),
+  district: z.string().max(100).nullable().optional(),
+  city: z.string().max(100).nullable().optional(),
+  state: z.string().max(100).nullable().optional(),
+  postcode: z.string().max(20).nullable().optional(),
+  country: z.string().max(100).nullable().optional(),
+  latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
+  longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
+  resultType: z.string().max(50).nullable().optional(),
+});
+
+export type AddressFormData = z.infer<typeof AddressSchema>;
+
 // ─── Client Schema ────────────────────────────────────────────────────────────
 
 export const ClientSchema = z
@@ -50,11 +70,7 @@ export const ClientSchema = z
       .optional(),
     phone: z.string().max(30).nullable().optional(),
     // Domicilio Fiscal
-    fiscalDepartment: z.string().max(100).nullable().optional(),
-    fiscalDistrict: z.string().max(100).nullable().optional(),
-    fiscalLocality: z.string().max(100).nullable().optional(),
-    fiscalNeighborhood: z.string().max(100).nullable().optional(),
-    fiscalAddress: z.string().max(255).nullable().optional(),
+    fiscalAddress: AddressSchema.nullable().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.clientType === ClientType.PERSONA_JURIDICA) {
@@ -139,9 +155,8 @@ export const EstablishmentSchema = z.object({
     })
     .nullable()
     .optional(),
-  address: z.string().max(255).nullable().optional(),
   locationReference: z.string().max(255).nullable().optional(),
-  // Geocerca (opcional Fase 1)
+  address: AddressSchema.nullable().optional(),
   latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
   longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
   geofenceRadiusMeters: z.coerce.number().int().min(10).max(5000).nullable().optional(),

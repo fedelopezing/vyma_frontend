@@ -15,13 +15,7 @@ export const FISCAL_FIELDS = [
 
 export const CONTACT_FIELDS = ["emailPrimary", "emailSecondary", "phone"];
 
-export const DOMICILE_FIELDS = [
-  "fiscalDepartment",
-  "fiscalDistrict",
-  "fiscalLocality",
-  "fiscalNeighborhood",
-  "fiscalAddress",
-];
+export const DOMICILE_FIELDS = ["fiscalAddress"];
 
 /**
  * Parsea el nombre/razón social devuelto por la DNIT para segregar nombres y apellidos.
@@ -81,11 +75,25 @@ export function formatClientPayload(data: ClientFormData): ClientFormData {
   if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
   if (!payload.phone?.trim()) payload.phone = undefined;
   if (!payload.fantasyName?.trim()) payload.fantasyName = undefined;
-  if (!payload.fiscalDepartment?.trim()) payload.fiscalDepartment = undefined;
-  if (!payload.fiscalDistrict?.trim()) payload.fiscalDistrict = undefined;
-  if (!payload.fiscalLocality?.trim()) payload.fiscalLocality = undefined;
-  if (!payload.fiscalNeighborhood?.trim()) payload.fiscalNeighborhood = undefined;
-  if (!payload.fiscalAddress?.trim()) payload.fiscalAddress = undefined;
+
+  if (payload.fiscalAddress) {
+    const hasAnyValue = Object.values(payload.fiscalAddress).some(
+      (val) => val !== null && val !== undefined && val !== "",
+    );
+    if (!hasAnyValue) {
+      payload.fiscalAddress = undefined;
+    } else if (!payload.fiscalAddress.displayName?.trim()) {
+      const parts = [
+        payload.fiscalAddress.addressLine1,
+        payload.fiscalAddress.district,
+        payload.fiscalAddress.city,
+        payload.fiscalAddress.state,
+      ].filter((p) => typeof p === "string" && p.trim().length > 0);
+      if (parts.length > 0) {
+        payload.fiscalAddress.displayName = parts.join(", ");
+      }
+    }
+  }
 
   return payload;
 }

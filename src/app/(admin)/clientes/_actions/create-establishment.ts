@@ -22,9 +22,32 @@ export async function createEstablishment(
     };
   }
 
+  const lat = validated.data.address?.latitude ?? validated.data.latitude;
+  const lon = validated.data.address?.longitude ?? validated.data.longitude;
+
+  const payload = {
+    ...validated.data,
+    address: validated.data.address
+      ? {
+          ...validated.data.address,
+          latitude: lat,
+          longitude: lon,
+        }
+      : lat !== undefined && lon !== undefined
+        ? {
+            displayName: validated.data.name,
+            latitude: lat,
+            longitude: lon,
+          }
+        : undefined,
+    ...(lat !== undefined ? { latitude: lat } : {}),
+    ...(lon !== undefined ? { longitude: lon } : {}),
+  };
+
   try {
-    await api.post(`/clients/${clientId}/establishments`, validated.data, { headers });
+    await api.post(`/clients/${clientId}/establishments`, payload, { headers });
     revalidatePath(`/clientes/${clientId}`);
+    revalidatePath("/clientes/establecimientos");
     return { success: true, data: undefined };
   } catch (error) {
     return handleActionError(error, "Error al crear el establecimiento");

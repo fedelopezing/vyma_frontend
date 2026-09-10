@@ -207,7 +207,13 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
               <FormItem>
                 <FormLabel>Fecha de Inicio *</FormLabel>
                 <FormControl>
-                  <DateInput {...field} value={field.value || ""} />
+                  <DateInput
+                    {...field}
+                    value={field.value || ""}
+                    placeholder="Seleccionar fecha de inicio"
+                    fromYear={2015}
+                    toYear={new Date().getFullYear() + 5}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -221,7 +227,13 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
               <FormItem>
                 <FormLabel>Fecha de Fin</FormLabel>
                 <FormControl>
-                  <DateInput {...field} value={field.value || ""} />
+                  <DateInput
+                    {...field}
+                    value={field.value || ""}
+                    placeholder="Seleccionar fecha de fin"
+                    fromYear={2015}
+                    toYear={new Date().getFullYear() + 10}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>

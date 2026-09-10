@@ -153,3 +153,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
 }
+
+/* OpenStreetMap Custom Pin Marker */
+.leaflet-div-icon.vyma-osm-pin-wrapper,
+.vyma-osm-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}

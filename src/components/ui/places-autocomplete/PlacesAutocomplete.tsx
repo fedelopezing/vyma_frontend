@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 import { usePlacesSearch } from "./usePlacesSearch";
 import type { PlaceResponseDto } from "@/@core";
 
-export interface PlacesAutocompleteProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "onSelect"> {
+export interface PlacesAutocompleteProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "onChange" | "onSelect"
+> {
   value?: string;
   onChange?: (value: string) => void;
   onSelect?: (place: PlaceResponseDto) => void;
@@ -50,7 +52,10 @@ export const PlacesAutocomplete = React.forwardRef<HTMLInputElement, PlacesAutoc
 
     // Abrir dropdown cuando hay resultados o está cargando y el input tiene foco
     useEffect(() => {
-      if ((results.length > 0 || isLoading || error) && document.activeElement === internalInputRef.current) {
+      if (
+        (results.length > 0 || isLoading || error) &&
+        document.activeElement === internalInputRef.current
+      ) {
         setIsOpen(true);
       }
     }, [results, isLoading, error]);
