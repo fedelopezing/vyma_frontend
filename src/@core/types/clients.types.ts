@@ -1,4 +1,5 @@
 import type { PaginatedResponse } from "./api-response.types";
+import type { AddressDto } from "./places.types";
 
 // ─── Enums ───────────────────────────────────────────────────────────────────
 
@@ -91,17 +92,19 @@ export interface Establishment {
   estateFincaNumber: string | null;
   phone: string | null;
   email: string | null;
-  address: string | null;
+  address: AddressDto | null;
   locationReference: string | null;
-  // Geocerca (opcional Fase 1)
-  latitude: number | null;
-  longitude: number | null;
+  // Geocerca
+  latitude?: number | null;
+  longitude?: number | null;
   geofenceRadiusMeters: number | null;
   // Metadatos operativos (Fase 2)
   accessSchedules: AccessSchedule[] | null;
   requiredPpe: string[] | null;
   createdAt: string;
   updatedAt: string;
+  // Relación con cliente (cuando se consulta globalmente)
+  client?: Client;
 }
 
 export interface ClientContract {
@@ -155,11 +158,7 @@ export interface Client {
   emailSecondary: string | null;
   phone: string | null;
   // Domicilio Fiscal
-  fiscalDepartment: string | null;
-  fiscalDistrict: string | null;
-  fiscalLocality: string | null;
-  fiscalNeighborhood: string | null;
-  fiscalAddress: string | null;
+  fiscalAddress: AddressDto | null;
   // Relaciones (opcionales, dependen del endpoint)
   representatives?: ClientRepresentative[];
   establishments?: Establishment[];

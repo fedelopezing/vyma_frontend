@@ -119,7 +119,10 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     icon: Building2,
     module: CompanyModule.CLIENTS,
     implemented: true,
-    items: [{ title: "Gestión de Clientes", url: "/clientes" }],
+    items: [
+      { title: "Gestión de Clientes", url: "/clientes" },
+      { title: "Establecimientos", url: "/clientes/establecimientos" },
+    ],
   },
 };
 

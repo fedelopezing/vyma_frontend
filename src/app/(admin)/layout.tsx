@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { SessionGuardian } from "@/components/auth/session-guardian";
 import { auth } from "@/lib/auth";
 import { SessionProvider } from "next-auth/react";
 import { CompanySwitcher } from "@/components/admin/company-switcher";
@@ -38,6 +39,7 @@ const AdminLayout = async ({ children }: { children: React.ReactNode }) => {
 
   return (
     <SessionProvider session={session}>
+      <SessionGuardian />
       <SidebarProvider className="h-svh overflow-hidden">
         <AppSidebar />
         <SidebarInset className="relative bg-background overflow-hidden flex flex-col h-svh">
