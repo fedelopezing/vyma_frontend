@@ -46,6 +46,7 @@ export const StaffMemberSchema = z.object({
   hireDate: z.string().min(1, "La fecha de ingreso es obligatoria"),
   terminationDate: z.string().nullable().optional(),
   assignedLocation: z.string().max(255).nullable().optional(),
+  assignedEstablishmentId: z.string().nullable().optional(),
   // Parámetros salariales
   baseSalary: z.coerce
     .number({ invalid_type_error: "Debe ser un número" })

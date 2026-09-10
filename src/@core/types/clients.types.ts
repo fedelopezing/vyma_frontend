@@ -104,7 +104,22 @@ export interface Establishment {
   createdAt: string;
   updatedAt: string;
   // Relación con cliente (cuando se consulta globalmente)
-  client?: Client;
+  client?: Client | ClientSummaryDto;
+}
+
+export interface ClientSummaryDto {
+  id: string;
+  businessName: string;
+  ruc: string;
+  fantasyName?: string | null;
+  clientType?: ClientType;
+  firstName?: string | null;
+  lastName?: string | null;
+}
+
+export interface AssignStaffDto {
+  staffMemberId: number;
+  startDate: string;
 }
 
 export interface ClientContract {

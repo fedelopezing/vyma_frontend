@@ -22,27 +22,58 @@ export async function createEstablishment(
     };
   }
 
-  const lat = validated.data.address?.latitude ?? validated.data.latitude;
-  const lon = validated.data.address?.longitude ?? validated.data.longitude;
+  // Extraer lat/lon de address o de las propiedades de conveniencia
+  const rawLat = validated.data.address?.latitude ?? validated.data.latitude;
+  const rawLon = validated.data.address?.longitude ?? validated.data.longitude;
+  const lat = rawLat != null && !isNaN(Number(rawLat)) ? Number(rawLat) : null;
+  const lon = rawLon != null && !isNaN(Number(rawLon)) ? Number(rawLon) : null;
 
-  const payload = {
-    ...validated.data,
-    address: validated.data.address
+  // Construir objeto address conforme a AddressDto del backend
+  const address = validated.data.address
+    ? {
+        displayName: validated.data.address.displayName || null,
+        addressLine1: validated.data.address.addressLine1 || null,
+        addressLine2: validated.data.address.addressLine2 || null,
+        street: validated.data.address.street || null,
+        housenumber: validated.data.address.housenumber || null,
+        district: validated.data.address.district || null,
+        city: validated.data.address.city || null,
+        state: validated.data.address.state || null,
+        postcode: validated.data.address.postcode || null,
+        country: validated.data.address.country || null,
+        latitude: lat,
+        longitude: lon,
+        resultType: validated.data.address.resultType || null,
+      }
+    : lat != null && lon != null
       ? {
-          ...validated.data.address,
+          displayName: validated.data.name,
           latitude: lat,
           longitude: lon,
         }
-      : lat !== undefined && lon !== undefined
-        ? {
-            displayName: validated.data.name,
-            latitude: lat,
-            longitude: lon,
-          }
-        : undefined,
-    ...(lat !== undefined ? { latitude: lat } : {}),
-    ...(lon !== undefined ? { longitude: lon } : {}),
+      : undefined;
+
+  // Sanitizar payload según CreateEstablishmentDto:
+  // - NO incluir latitude/longitude en la raíz (NestJS ValidationPipe forbidNonWhitelisted: true lo rechaza)
+  // - Convertir strings vacíos a null
+  const payload: Record<string, unknown> = {
+    name: validated.data.name,
+    isHeadquarters: Boolean(validated.data.isHeadquarters),
+    cadastralAccount: validated.data.cadastralAccount?.trim() || null,
+    padronNumber: validated.data.padronNumber?.trim() || null,
+    estateFincaNumber: validated.data.estateFincaNumber?.trim() || null,
+    phone: validated.data.phone?.trim() || null,
+    email: validated.data.email?.trim() || null,
+    locationReference: validated.data.locationReference?.trim() || null,
+    geofenceRadiusMeters:
+      validated.data.geofenceRadiusMeters != null && !isNaN(Number(validated.data.geofenceRadiusMeters))
+        ? Number(validated.data.geofenceRadiusMeters)
+        : null,
   };
+
+  if (address) {
+    payload.address = address;
+  }
 
   try {
     await api.post(`/clients/${clientId}/establishments`, payload, { headers });
