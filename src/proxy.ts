@@ -1,8 +1,11 @@
-// middleware.ts
+// proxy.ts
 import NextAuth from "next-auth";
 import { authConfig } from "@/@core/config/auth.config";
 
-export default NextAuth(authConfig).auth;
+const { auth } = NextAuth(authConfig);
+
+export const proxy = auth;
+export default auth;
 
 export const config = {
   matcher: [
