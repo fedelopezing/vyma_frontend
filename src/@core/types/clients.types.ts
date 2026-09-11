@@ -134,6 +134,9 @@ export interface ClientContract {
   startDate: string;
   endDate: string | null;
   notes: string | null;
+  fileUrl?: string | null;
+  fileName?: string | null;
+  fileSizeBytes?: number | null;
   createdAt: string;
   updatedAt: string;
 }

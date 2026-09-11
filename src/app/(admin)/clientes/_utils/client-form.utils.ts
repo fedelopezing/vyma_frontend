@@ -1,4 +1,5 @@
 import { ClientType } from "@/@core";
+import { capitalize } from "@/lib";
 import type { ClientFormData } from "../_types";
 
 export const FISCAL_FIELDS = [
@@ -29,8 +30,8 @@ export function parseTaxpayerName(rawName: string): { lastName: string; firstNam
   if (trimmed.includes(",")) {
     const parts = trimmed.split(",").map((s) => s.trim());
     return {
-      lastName: parts[0] || "",
-      firstName: parts.slice(1).join(" ").trim() || "",
+      lastName: capitalize(parts[0] || ""),
+      firstName: capitalize(parts.slice(1).join(" ").trim() || ""),
     };
   }
 
@@ -38,18 +39,18 @@ export function parseTaxpayerName(rawName: string): { lastName: string; firstNam
   const tokens = trimmed.split(/\s+/);
   if (tokens.length >= 3) {
     return {
-      lastName: tokens.slice(0, 2).join(" "),
-      firstName: tokens.slice(2).join(" "),
+      lastName: capitalize(tokens.slice(0, 2).join(" ")),
+      firstName: capitalize(tokens.slice(2).join(" ")),
     };
   } else if (tokens.length === 2) {
     return {
-      lastName: tokens[0],
-      firstName: tokens[1],
+      lastName: capitalize(tokens[0]),
+      firstName: capitalize(tokens[1]),
     };
   }
 
   return {
-    lastName: trimmed,
+    lastName: capitalize(trimmed),
     firstName: "",
   };
 }

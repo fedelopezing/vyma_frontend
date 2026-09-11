@@ -9,6 +9,8 @@ export async function deleteStaff(id: number) {
   try {
     await api.delete(`/staff/${id}`, { headers });
     revalidatePath("/personal");
+    revalidatePath(`/personal/${id}`);
+    revalidatePath("/clientes", "layout");
     return { success: true };
   } catch (error) {
     return handleActionError(error, "Error al eliminar el colaborador");

@@ -21,6 +21,7 @@ export async function updateStaffStatus(id: number, data: UpdateStaffStatusFormD
     );
     revalidatePath(`/personal/${id}`);
     revalidatePath("/personal");
+    revalidatePath("/clientes", "layout");
     return { success: true, data: res.data };
   } catch (error) {
     return handleActionError(error, "Error al actualizar el estado del colaborador");

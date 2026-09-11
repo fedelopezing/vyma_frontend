@@ -25,6 +25,8 @@ export async function createRepresentative(
   try {
     await api.post(`/clients/${clientId}/representatives`, validated.data, { headers });
     revalidatePath(`/clientes/${clientId}`);
+    revalidatePath(`/clientes/${clientId}/edit`);
+    revalidatePath("/clientes");
     return { success: true, data: undefined };
   } catch (error) {
     return handleActionError(error, "Error al agregar el representante");

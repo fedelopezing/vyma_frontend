@@ -13,7 +13,7 @@ export function useEstablishmentStaff(clientId: string, establishmentId: string)
       );
       return data;
     },
-    staleTime: 30_000,
+    staleTime: 0,
     enabled: !!clientId && !!establishmentId,
   });
 }

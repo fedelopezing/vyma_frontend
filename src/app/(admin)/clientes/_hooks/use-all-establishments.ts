@@ -11,6 +11,6 @@ export function useAllEstablishments() {
       const { data } = await api.get<Establishment[]>("/clients/establishments");
       return data || [];
     },
-    staleTime: 60_000,
+    staleTime: 0,
   });
 }

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { ClientType, TaxCondition } from "@/@core";
+import { capitalize } from "@/lib";
 import { ClientSchema, type ClientFormData } from "../_types";
 import { createClient } from "../_actions/create-client";
 import { updateClient } from "../_actions/update-client";
@@ -95,7 +96,8 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
       }
 
       if (taxpayerData.businessName) {
-        form.setValue("businessName", taxpayerData.businessName, { shouldValidate: true });
+        const formattedName = capitalize(taxpayerData.businessName);
+        form.setValue("businessName", formattedName, { shouldValidate: true });
         const { lastName, firstName } = parseTaxpayerName(taxpayerData.businessName);
         if (lastName) form.setValue("lastName", lastName, { shouldValidate: true });
         if (firstName) form.setValue("firstName", firstName, { shouldValidate: true });

@@ -1,4 +1,12 @@
-export { formatCurrency, formatDate, getInitials, capitalize } from "@/lib/utils";
+export {
+  formatCurrency,
+  formatDate,
+  getInitials,
+  capitalize,
+  formatNumberWithDots,
+  parseFormattedNumber,
+  objectToFormData,
+} from "@/lib/utils";
 export { api, clearAuthCache, setAuthCache } from "@/lib/axios";
 export { getAuthHeaders } from "@/lib/auth-headers";
 export { signIn, signOut } from "@/lib/auth";

@@ -145,13 +145,26 @@ export const EstablishmentSchema = z.object({
   padronNumber: z.string().max(30).nullable().optional(),
   estateFincaNumber: z.string().max(30).nullable().optional(),
   // Contacto
-  phone: z.string().max(30).nullable().optional(),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .refine(
+      (val) => {
+        if (!val) return true;
+        const clean = val.replace(/\D/g, "");
+        return clean.length >= 6 && clean.length <= 15 && /^[\d\s\-+().]+$/.test(val);
+      },
+      { message: "Número de teléfono inválido (ej: 0981 123 456 o +595 21 123456)" },
+    )
+    .nullable()
+    .optional(),
   email: z
     .string()
     .trim()
     .max(150)
-    .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
-      message: "Email inválido",
+    .refine((val) => !val || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val), {
+      message: "Correo electrónico inválido (ej: sede@empresa.com)",
     })
     .nullable()
     .optional(),
@@ -176,6 +189,8 @@ export const ClientContractSchema = z.object({
   startDate: z.string().min(1, "La fecha de inicio es obligatoria"),
   endDate: z.string().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
+  file: z.any().optional(),
+  removeFile: z.boolean().optional(),
 });
 
 // ─── Staff Assignment Schema ──────────────────────────────────────────────────

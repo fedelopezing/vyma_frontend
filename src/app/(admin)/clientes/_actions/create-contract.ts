@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { api, getAuthHeaders, handleActionError } from "@/lib";
+import { api, getAuthHeaders, handleActionError, objectToFormData } from "@/lib";
 import type { ActionResult } from "@/@core";
 import { ClientContractSchema } from "../_types";
 import type { ClientContractFormData } from "../_types";
@@ -24,10 +24,17 @@ export async function createContract(
   }
 
   try {
+    const formData = objectToFormData(validated.data, { exclude: ["removeFile"] });
+
     await api.post(
       `/clients/${clientId}/establishments/${establishmentId}/contracts`,
-      validated.data,
-      { headers },
+      formData,
+      {
+        headers: {
+          ...headers,
+          "Content-Type": "multipart/form-data",
+        },
+      },
     );
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
     return { success: true, data: undefined };
