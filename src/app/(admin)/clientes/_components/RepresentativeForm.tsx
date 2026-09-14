@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +35,7 @@ interface RepresentativeFormProps {
 
 export function RepresentativeForm({ clientId, initialData }: RepresentativeFormProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const form = useForm<RepresentativeFormData>({
     resolver: zodResolver(RepresentativeSchema),
@@ -66,7 +68,11 @@ export function RepresentativeForm({ clientId, initialData }: RepresentativeForm
         toast.success(
           initialData ? "Representante actualizado" : "Representante agregado exitosamente",
         );
+        await queryClient.invalidateQueries({
+          queryKey: ["clients", clientId, "representatives"],
+        });
         router.push(`/clientes/${clientId}`);
+        router.refresh();
       } else {
         toast.error(result.error || "Ocurrió un error al guardar el representante");
       }

@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { StaffStatus } from "@/@core";
 import { Eye, Pencil, Plus, Search, UserX } from "lucide-react";
-import { getInitials } from "@/lib";
+import { getInitials, capitalize } from "@/lib";
 import { formatNationalId } from "../_lib/formatters";
 import { TablePagination } from "@/components/ui/table-pagination";
 
@@ -165,7 +165,7 @@ export function StaffTable() {
                       </Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-sm leading-tight text-foreground">
-                          {staff.firstName} {staff.lastName}
+                          {capitalize(`${staff.firstName} ${staff.lastName}`)}
                         </span>
                         <span className="text-xs text-muted-foreground">{staff.email || "-"}</span>
                       </div>

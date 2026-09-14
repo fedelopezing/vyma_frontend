@@ -2,6 +2,7 @@
 
 import { useTransition, ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -27,15 +28,26 @@ interface Props {
 export function DeleteStaffDialog({ staffId, staffName, trigger }: Props) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = () => {
     startTransition(async () => {
       const result = await deleteStaff(staffId);
       if (result.success) {
         toast.success(`${staffName} fue eliminado correctamente`);
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ["staff"] }),
+          queryClient.invalidateQueries({ queryKey: ["clients"] }),
+          queryClient.invalidateQueries({ queryKey: ["all-establishments"] }),
+        ]);
+        router.refresh();
         router.push("/personal");
       } else {
-        toast.error(result.error ?? "Error al eliminar el colaborador");
+        const errorMsg =
+          "error" in result && typeof result.error === "string"
+            ? result.error
+            : "Error al eliminar el colaborador";
+        toast.error(errorMsg);
       }
     });
   };

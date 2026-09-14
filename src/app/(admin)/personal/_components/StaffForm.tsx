@@ -33,6 +33,7 @@ import { StaffGender, ContractType, PaymentType, type PlaceResponseDto } from "@
 import { formatNumberWithDots, parseFormattedNumber } from "../_lib/formatters";
 import { User, Briefcase, BadgeDollarSign, Save, Loader2, AlertCircle, Building2 } from "lucide-react";
 import { useAllEstablishments } from "../../clientes/_hooks/use-all-establishments";
+import { BankSelect } from "./BankSelect";
 
 interface Props {
   defaultValues?: Partial<StaffMemberFormData>;
@@ -615,7 +616,11 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                         Banco <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
                       </FormLabel>
                       <FormControl>
-                        <Input {...field} value={field.value || ""} placeholder="Ej: Banco Itaú / Continental" />
+                        <BankSelect
+                          value={field.value}
+                          onChange={field.onChange}
+                          disabled={form.formState.isSubmitting}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

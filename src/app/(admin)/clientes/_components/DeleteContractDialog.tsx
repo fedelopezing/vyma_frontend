@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function DeleteContractDialog({ clientId, establishmentId, contractId }: Props) {
+  const queryClient = useQueryClient();
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
 
@@ -34,6 +36,9 @@ export function DeleteContractDialog({ clientId, establishmentId, contractId }: 
         toast.error(result.error || "Ocurrió un error al eliminar");
       } else {
         toast.success("Contrato eliminado correctamente");
+        await queryClient.invalidateQueries({
+          queryKey: ["clients", clientId, "establishments", establishmentId, "contracts"],
+        });
         setOpen(false);
       }
     });

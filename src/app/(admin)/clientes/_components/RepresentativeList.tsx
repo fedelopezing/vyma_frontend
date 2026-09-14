@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Plus, UserCircle, Pencil } from "lucide-react";
 import { formatNationalId } from "../../personal/_lib/formatters";
+import { capitalize } from "@/lib";
 import Link from "next/link";
 import { DeleteRepresentativeDialog } from "./DeleteRepresentativeDialog";
 
@@ -98,7 +99,7 @@ export function RepresentativeList({ clientId }: { clientId: string }) {
                         {rep.lastName[0]}
                       </div>
                       <span className="font-semibold text-sm text-foreground">
-                        {rep.firstName} {rep.lastName}
+                        {capitalize(`${rep.firstName} ${rep.lastName}`)}
                       </span>
                     </div>
                   </TableCell>
@@ -130,7 +131,7 @@ export function RepresentativeList({ clientId }: { clientId: string }) {
                       <DeleteRepresentativeDialog
                         clientId={clientId}
                         repId={rep.id}
-                        repName={`${rep.firstName} ${rep.lastName}`}
+                        repName={capitalize(`${rep.firstName} ${rep.lastName}`)}
                       />
                     </div>
                   </TableCell>

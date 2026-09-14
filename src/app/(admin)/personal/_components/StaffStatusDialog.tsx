@@ -1,7 +1,8 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
@@ -40,9 +41,18 @@ interface Props {
   trigger?: React.ReactNode;
 }
 
+const statusLabels: Record<StaffStatus, string> = {
+  [StaffStatus.ACTIVE]: "Activo",
+  [StaffStatus.INACTIVE]: "Inactivo",
+  [StaffStatus.ON_LEAVE]: "De Licencia",
+  [StaffStatus.TERMINATED]: "Desvinculado",
+};
+
 export function StaffStatusDialog({ staffId, currentStatus, staffName, trigger }: Props) {
+  const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const form = useForm<UpdateStaffStatusFormData>({
     resolver: zodResolver(UpdateStaffStatusSchema),
@@ -51,20 +61,36 @@ export function StaffStatusDialog({ staffId, currentStatus, staffName, trigger }
     },
   });
 
+  useEffect(() => {
+    form.reset({ status: currentStatus });
+  }, [currentStatus, form, open]);
+
   const onSubmit = (data: UpdateStaffStatusFormData) => {
     startTransition(async () => {
       const result = await updateStaffStatus(staffId, data);
       if (result.success) {
-        toast.success(`Estado de ${staffName} actualizado a ${data.status}`);
-        router.refresh(); // Or redirect if needed
+        toast.success(`Estado de ${staffName} actualizado a ${statusLabels[data.status] ?? data.status}`);
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ["staff"] }),
+          queryClient.invalidateQueries({ queryKey: ["clients"] }),
+          queryClient.invalidateQueries({ queryKey: ["all-establishments"] }),
+        ]);
+        setOpen(false);
+        router.refresh();
       } else {
-        toast.error(result.error ?? "Error al actualizar el estado");
+        const errorMsg =
+          "error" in result && typeof result.error === "string"
+            ? result.error
+            : "errors" in result && result.errors?.status?.[0]
+              ? result.errors.status[0]
+              : "Error al actualizar el estado";
+        toast.error(errorMsg);
       }
     });
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {trigger ? (
           trigger

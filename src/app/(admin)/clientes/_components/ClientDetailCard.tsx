@@ -16,7 +16,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { Client, ClientType } from "@/@core";
-import { formatDate, getInitials } from "@/lib";
+import { formatDate, getInitials, capitalize } from "@/lib";
 import { ClientTypeBadge } from "./ClientTypeBadge";
 import { DeleteClientDialog } from "./DeleteClientDialog";
 import { RepresentativeList } from "./RepresentativeList";
@@ -28,9 +28,10 @@ interface ClientDetailCardProps {
 
 export function ClientDetailCard({ client }: ClientDetailCardProps) {
   const isPF = client.clientType === ClientType.PERSONA_FISICA;
-  const name = isPF
-    ? `${client.firstName} ${client.lastName}`
+  const rawName = isPF
+    ? `${client.firstName || ""} ${client.lastName || ""}`.trim()
     : client.fantasyName || client.businessName;
+  const name = capitalize(rawName);
 
   return (
     <div className="space-y-6">
@@ -51,22 +52,22 @@ export function ClientDetailCard({ client }: ClientDetailCardProps) {
                   <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground break-words min-w-0">
                     {name}
                   </h1>
+                  {client.businessForm && (
+                    <Badge variant="outline" className="text-xs font-semibold bg-primary/5 text-primary border-primary/20">
+                      {client.businessForm}
+                    </Badge>
+                  )}
                   <ClientTypeBadge type={client.clientType} />
                   {client.taxCondition && (
                     <Badge variant="outline" className="text-xs font-semibold bg-muted/40 border-border/80">
                       {client.taxCondition}
                     </Badge>
                   )}
-                  {client.businessForm && (
-                    <Badge variant="outline" className="text-xs font-semibold bg-primary/5 text-primary border-primary/20">
-                      {client.businessForm}
-                    </Badge>
-                  )}
                 </div>
 
                 {!isPF && client.businessName && client.businessName !== name && (
                   <p className="text-sm text-muted-foreground font-medium">
-                    Razón Social: <span className="text-foreground">{client.businessName}</span>
+                    Razón Social: <span className="text-foreground">{capitalize(client.businessName)}</span>
                   </p>
                 )}
 

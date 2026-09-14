@@ -2,6 +2,7 @@
 
 import { useTransition, ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -27,12 +28,15 @@ interface Props {
 export function DeleteClientDialog({ clientId, clientName, trigger }: Props) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = () => {
     startTransition(async () => {
       const result = await deleteClient(clientId);
       if (result.success) {
         toast.success(`${clientName} fue eliminado correctamente`);
+        await queryClient.invalidateQueries({ queryKey: ["clients"] });
+        router.refresh();
         router.push("/clientes");
       } else {
         toast.error(result.error ?? "Error al eliminar el cliente");

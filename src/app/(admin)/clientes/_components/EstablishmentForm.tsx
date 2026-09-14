@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,9 +62,11 @@ export function EstablishmentForm({
   clientFiscalAddress,
 }: EstablishmentFormProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const form = useForm<EstablishmentFormData>({
     resolver: zodResolver(EstablishmentSchema),
+    mode: "onBlur",
     defaultValues: initialData || {
       name: "",
       isHeadquarters: false,
@@ -93,11 +96,18 @@ export function EstablishmentForm({
             ? "Establecimiento actualizado correctamente"
             : "Establecimiento registrado con éxito"
         );
+        await queryClient.invalidateQueries({
+          queryKey: ["clients", clientId, "establishments"],
+        });
+        await queryClient.invalidateQueries({
+          queryKey: ["all-establishments"],
+        });
         router.push(
           initialData?.id
             ? `/clientes/${clientId}/establecimientos/${initialData.id}`
             : `/clientes/${clientId}`
         );
+        router.refresh();
       } else {
         toast.error(result.error || "Ocurrió un error al guardar el establecimiento");
       }
@@ -124,7 +134,7 @@ export function EstablishmentForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
         {/* Banner de Dirección Fiscal del Cliente (si está disponible) */}
         {clientFiscalAddress && !initialData && (
           <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
