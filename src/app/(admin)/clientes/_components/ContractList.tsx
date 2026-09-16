@@ -103,9 +103,16 @@ export function ContractList({
                       <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                         <FileText className="h-4 w-4" />
                       </div>
-                      <span className="font-semibold text-sm text-foreground">
-                        {contract.contractType.replace(/_/g, " ")}
-                      </span>
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-sm text-foreground">
+                          {contract.contractType.replace(/_/g, " ")}
+                        </span>
+                        {contract.service?.name && (
+                          <span className="text-xs text-primary font-medium">
+                            {contract.service.name}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell className="py-3">

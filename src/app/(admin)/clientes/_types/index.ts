@@ -189,6 +189,7 @@ export const ClientContractSchema = z.object({
   startDate: z.string().min(1, "La fecha de inicio es obligatoria"),
   endDate: z.string().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
+  serviceId: z.coerce.number().int().positive().nullable().optional(),
   file: z.any().optional(),
   removeFile: z.boolean().optional(),
 });

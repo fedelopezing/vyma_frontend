@@ -137,6 +137,13 @@ export interface ClientContract {
   fileUrl?: string | null;
   fileName?: string | null;
   fileSizeBytes?: number | null;
+  serviceId?: number | null;
+  service?: {
+    id: number;
+    name: string;
+    price: number;
+    durationMinutes?: number;
+  } | null;
   createdAt: string;
   updatedAt: string;
 }

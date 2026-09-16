@@ -40,6 +40,7 @@ export default async function EditarContratoPage({ params }: PageProps) {
     startDate: contract.startDate.split("T")[0],
     endDate: contract.endDate ? contract.endDate.split("T")[0] : undefined,
     notes: contract.notes || undefined,
+    serviceId: contract.serviceId ? Number(contract.serviceId) : undefined,
     fileUrl: contract.fileUrl || undefined,
     fileName: contract.fileName || undefined,
     id: contract.id,
