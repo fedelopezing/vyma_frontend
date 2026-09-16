@@ -5,6 +5,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 1. Navegación y Acceso
+
 - [ ] En el menú lateral (Sidebar), aparece la sección colapsable **"Configuraciones"** con el ícono de ajustes (`Settings2`), visible para roles autorizados (`TENANT_ADMIN`, `MANAGER` o SuperAdmin).
 - [ ] Al desplegar "Configuraciones", se muestran los sub-ítems:
   - [ ] **"Servicios"** (`/configuraciones/servicios`)
@@ -16,6 +17,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 2. Catálogo Principal de Servicios (`/configuraciones/servicios`)
+
 - [ ] **Renderizado de Tabla:** La tabla carga correctamente mostrando las columnas:
   - [ ] **Servicio:** Nombre destacado con enlace directo a la vista de detalle y descripción truncada con tooltip.
   - [ ] **Duración:** Duración estándar estimada en minutos (`XX min`).
@@ -26,7 +28,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
   - [ ] El input de búsqueda filtra la lista de servicios por nombre.
   - [ ] La búsqueda no reinicia la navegación ni causa parpadeos de interfaz.
 - [ ] **Filtro por Estado:**
-  - [ ] El selector de estado permite conmutar entre: *Todos los estados*, *Solo Activos* y *Solo Inactivos*.
+  - [ ] El selector de estado permite conmutar entre: _Todos los estados_, _Solo Activos_ y _Solo Inactivos_.
   - [ ] Al combinar búsqueda y filtro de estado, la lista responde de forma consistente.
 - [ ] **Estados de Carga y Vacío:**
   - [ ] En la carga inicial o transición lenta se muestran los skeletons (`TableSkeleton`).
@@ -36,6 +38,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 3. Creación de Servicio (`/configuraciones/servicios/nuevo`)
+
 - [ ] El botón **"Nuevo Servicio"** en la barra de herramientas redirige a `/configuraciones/servicios/nuevo`.
 - [ ] El Breadcrumb refleja la ruta: `Configuraciones > Servicios > Nuevo Servicio`.
 - [ ] **Validación de Formulario (React Hook Form + Zod):**
@@ -52,6 +55,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 4. Detalle del Servicio (`/configuraciones/servicios/[id]`)
+
 - [ ] Al hacer clic sobre el nombre del servicio o en el botón "Ver detalle" (ojo), redirige a `/configuraciones/servicios/[id]`.
 - [ ] El Breadcrumb refleja la ruta: `Configuraciones > Servicios > [Nombre del Servicio]`.
 - [ ] La metadata dinámica del navegador (`<title>`) se resuelve como `[Nombre] | Catálogo de Servicios | Vyma Admin`.
@@ -72,6 +76,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 5. Edición de Servicio (`/configuraciones/servicios/[id]/editar`)
+
 - [ ] Al hacer clic en el botón de edición de una fila o desde la vista de detalle, redirige a `/configuraciones/servicios/[id]/editar`.
 - [ ] El Breadcrumb refleja la ruta dinámica: `Configuraciones > Servicios > [Nombre del Servicio] > Editar`.
 - [ ] La metadata dinámica del navegador (`<title>`) se resuelve correctamente como `Editar [Nombre] | Servicios | Vyma Admin`.
@@ -88,6 +93,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 6. Eliminación y Manejo de Restricciones (Soft/Hard Delete)
+
 - [ ] Al hacer clic en el botón de eliminar, se abre un diálogo de confirmación modal (`DeleteServiceDialog` / Shadcn `AlertDialog`).
 - [ ] El diálogo informa claramente las consecuencias de la eliminación y solicita confirmación explícita.
 - [ ] **Eliminación Exitosa:**
@@ -100,6 +106,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 7. Control de Duplicados (Restricción UNIQUE)
+
 - [ ] Si se intenta crear o renombrar un servicio con un nombre idéntico a otro ya existente dentro de la misma empresa (`UNIQUE(companyId, name)`):
   - [ ] El backend responde con `409 Conflict`.
   - [ ] El frontend captura el código y despliega un Toast informativo: `"Ya existe un servicio con este nombre en la empresa."`.
@@ -108,6 +115,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 8. Diseño, Estética y Experiencia de Usuario (Aesthetics)
+
 - [ ] La interfaz utiliza la paleta de tokens semánticos de Shadcn UI y Tailwind CSS (`bg-card`, `text-foreground`, `border-border/50`).
 - [ ] Los micro-estados e interacciones (hover, focus, disabled) tienen transiciones suaves (`transition-colors`, `transition-all`).
 - [ ] No existen textos quemados ni caracteres especiales sin escapar en JSX.
@@ -116,6 +124,7 @@ Este documento detalla la lista de pruebas funcionales, validaciones de negocio 
 ---
 
 ## 9. Verificación Técnica Automatizada
+
 - [ ] `npm run build` ejecuta y finaliza con código de salida 0 (cero errores de TypeScript ni discrepancias de tipado en React 19).
 - [ ] Las rutas `/configuraciones/servicios`, `/configuraciones/servicios/nuevo`, `/configuraciones/servicios/[id]` y `/configuraciones/servicios/[id]/editar` se generan y optimizan sin fallos.
 - [ ] El grafo de conocimiento de la aplicación se encuentra sincronizado con `graphify update .`.

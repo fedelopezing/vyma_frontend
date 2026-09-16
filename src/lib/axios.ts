@@ -168,11 +168,7 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
   }
 
   // Si fue un 401 que ya se reintentó y volvió a fallar
-  if (
-    typeof window !== "undefined" &&
-    error.response?.status === 401 &&
-    originalRequest?._retry
-  ) {
+  if (typeof window !== "undefined" && error.response?.status === 401 && originalRequest?._retry) {
     clearAuthCache();
     if (window.location.pathname !== "/login") {
       toast.error("Tu sesión ha expirado por inactividad. Por favor, vuelve a iniciar sesión.", {

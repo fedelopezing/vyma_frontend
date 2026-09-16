@@ -7,11 +7,7 @@ import { CalendarIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export interface DatePickerProps {
   value?: string | Date | null;
@@ -111,9 +107,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             <div className="flex items-center gap-2 truncate">
               <CalendarIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="truncate">
-                {parsedDate
-                  ? format(parsedDate, "d 'de' MMMM, yyyy", { locale: es })
-                  : placeholder}
+                {parsedDate ? format(parsedDate, "d 'de' MMMM, yyyy", { locale: es }) : placeholder}
               </span>
             </div>
 

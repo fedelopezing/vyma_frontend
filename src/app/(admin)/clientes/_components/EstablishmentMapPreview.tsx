@@ -61,7 +61,7 @@ export function EstablishmentMapPreview({
         className={cn(
           "w-full rounded-xl border border-dashed border-border/70 bg-card flex flex-col items-center justify-center text-center p-6 text-muted-foreground",
           heightClass,
-          className
+          className,
         )}
       >
         <div className="h-12 w-12 rounded-2xl bg-muted/60 flex items-center justify-center mb-3 text-muted-foreground/60">
@@ -69,7 +69,8 @@ export function EstablishmentMapPreview({
         </div>
         <p className="text-sm font-semibold text-foreground">Sin coordenadas geográficas</p>
         <p className="text-xs text-muted-foreground max-w-xs mt-1">
-          Esta sede aún no tiene fijada una posición exacta en el mapa. Edita el establecimiento para ubicarlo.
+          Esta sede aún no tiene fijada una posición exacta en el mapa. Edita el establecimiento
+          para ubicarlo.
         </p>
       </div>
     );

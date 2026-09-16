@@ -82,16 +82,29 @@ export function RepresentativeList({ clientId }: { clientId: string }) {
           <Table>
             <TableHeader className="bg-muted/30">
               <TableRow className="hover:bg-transparent border-border/60">
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Representante</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Documento</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Rol / Cargo</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Profesión</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">Acciones</TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Representante
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Documento
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Rol / Cargo
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Profesión
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">
+                  Acciones
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {representatives.map((rep) => (
-                <TableRow key={rep.id} className="hover:bg-muted/20 transition-colors border-border/40">
+                <TableRow
+                  key={rep.id}
+                  className="hover:bg-muted/20 transition-colors border-border/40"
+                >
                   <TableCell className="py-3">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 shrink-0">
@@ -109,7 +122,10 @@ export function RepresentativeList({ clientId }: { clientId: string }) {
                     </span>
                   </TableCell>
                   <TableCell className="py-3">
-                    <Badge variant="outline" className="text-xs font-semibold bg-muted/40 uppercase">
+                    <Badge
+                      variant="outline"
+                      className="text-xs font-semibold bg-muted/40 uppercase"
+                    >
                       {rep.role}
                     </Badge>
                   </TableCell>

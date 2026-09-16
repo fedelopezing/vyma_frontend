@@ -1,14 +1,8 @@
 import { z } from "zod";
 
 export const CreateServiceSchema = z.object({
-  name: z
-    .string()
-    .min(1, "El nombre del servicio es obligatorio")
-    .trim(),
-  description: z
-    .string()
-    .min(1, "La descripción es obligatoria")
-    .trim(),
+  name: z.string().min(1, "El nombre del servicio es obligatorio").trim(),
+  description: z.string().min(1, "La descripción es obligatoria").trim(),
   durationMinutes: z.coerce
     .number({ invalid_type_error: "La duración debe ser un número" })
     .int("Debe ser un número entero")

@@ -10,7 +10,7 @@
 
 ## 1. Contexto y Motivación
 
-El formulario de creación/edición de noticias ([`NewsForm.tsx`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/news/_components/NewsForm.tsx)) tiene una UI multilingüe con dos tabs (ES/EN). El contenido en Inglés es completamente manual y opcional, lo que genera fricción operativa cuando el equipo editorial necesita publicar en ambos idiomas.
+El formulario de creación/edición de noticias ([`NewsForm.tsx`](<file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/news/_components/NewsForm.tsx>)) tiene una UI multilingüe con dos tabs (ES/EN). El contenido en Inglés es completamente manual y opcional, lo que genera fricción operativa cuando el equipo editorial necesita publicar en ambos idiomas.
 
 **Objetivo:** Agregar un botón "Traducir con IA ✨" en el tab de Inglés que, tomando el contenido del tab Español ya cargado, genere automáticamente la traducción de los 3 campos (`tituloEn`, `resumenEn`, `contenidoEn`) usando la API de Open Router con el modelo configurado.
 
@@ -98,8 +98,7 @@ export interface TranslateNewsResult {
 }
 
 export type TranslateActionResult =
-  | { success: true; data: TranslateNewsResult }
-  | { success: false; error: string };
+  { success: true; data: TranslateNewsResult } | { success: false; error: string };
 ```
 
 ---
@@ -128,9 +127,7 @@ Content (ES, HTML): ${payload.contenidoEs}
 --- END INPUT ---
 `;
 
-export async function translateNews(
-  payload: TranslateNewsPayload
-): Promise<TranslateActionResult> {
+export async function translateNews(payload: TranslateNewsPayload): Promise<TranslateActionResult> {
   const apiKey = process.env.OPEN_ROUTER_API_KEY;
   const model = process.env.OPEN_ROUTER_MODEL ?? "google/gemma-3-27b-it:free";
 
@@ -283,13 +280,8 @@ import {
 import { useTranslateNews } from "../_hooks/use-translate-news";
 
 export function TranslateButton() {
-  const {
-    isPending,
-    showConfirm,
-    setShowConfirm,
-    handleTranslateClick,
-    handleConfirmOverwrite,
-  } = useTranslateNews();
+  const { isPending, showConfirm, setShowConfirm, handleTranslateClick, handleConfirmOverwrite } =
+    useTranslateNews();
 
   return (
     <>
@@ -314,15 +306,13 @@ export function TranslateButton() {
           <AlertDialogHeader>
             <AlertDialogTitle>¿Sobrescribir traducción?</AlertDialogTitle>
             <AlertDialogDescription>
-              Ya hay contenido en Inglés. Si continúas, la IA reemplazará los campos con
-              una nueva traducción. Esta acción no se puede deshacer sin recargar.
+              Ya hay contenido en Inglés. Si continúas, la IA reemplazará los campos con una nueva
+              traducción. Esta acción no se puede deshacer sin recargar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirmOverwrite}>
-              Sí, traducir
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleConfirmOverwrite}>Sí, traducir</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -358,43 +348,50 @@ El `TranslateButton` se inserta en el **header del tab EN**, a la derecha del `T
 
 ## 9. Variables de Entorno
 
-| Variable | Tipo | Requerida | Descripción |
-|:---|:---|:---|:---|
-| `OPEN_ROUTER_API_KEY` | `string` | ✅ Sí | API Key de Open Router (solo servidor) |
-| `OPEN_ROUTER_MODEL` | `string` | ❌ No | Modelo a usar. Default: `google/gemma-3-27b-it:free` |
+| Variable              | Tipo     | Requerida      | Descripción                                              |
+| :-------------------- | :------- | :------------- | :------------------------------------------------------- |
+| `OPEN_ROUTER_API_KEY` | `string` | ✅ Sí          | API Key de Open Router (solo servidor)                   |
+| `OPEN_ROUTER_MODEL`   | `string` | ❌ No          | Modelo a usar. Default: `google/gemma-3-27b-it:free`     |
 | `NEXT_PUBLIC_APP_URL` | `string` | ❌ Recomendada | URL de la app para el header HTTP-Referer de Open Router |
 
 **Modelos recomendados de Open Router:**
 
-| Modelo | Calidad | Costo | ID |
-|:---|:---|:---|:---|
-| Gemma 3 27B (Free) | Alta | Gratis | `google/gemma-3-27b-it:free` |
-| GPT-4o Mini | Muy Alta | ~$0.15/1M tokens | `openai/gpt-4o-mini` |
-| Gemini Flash 1.5 | Muy Alta | ~$0.075/1M tokens | `google/gemini-flash-1.5` |
+| Modelo             | Calidad  | Costo             | ID                           |
+| :----------------- | :------- | :---------------- | :--------------------------- |
+| Gemma 3 27B (Free) | Alta     | Gratis            | `google/gemma-3-27b-it:free` |
+| GPT-4o Mini        | Muy Alta | ~$0.15/1M tokens  | `openai/gpt-4o-mini`         |
+| Gemini Flash 1.5   | Muy Alta | ~$0.075/1M tokens | `google/gemini-flash-1.5`    |
 
 ---
 
 ## 10. Plan de Implementación
 
 ### Tarea 1: Configuración
+
 - [ ] Agregar `OPEN_ROUTER_API_KEY` y `OPEN_ROUTER_MODEL` a `.env.local` y `.env.example`
 
 ### Tarea 2: Tipos
+
 - [ ] Crear `src/@core/types/ai.types.ts` con `TranslateNewsPayload`, `TranslateNewsResult`, `TranslateActionResult`
 
 ### Tarea 3: Server Action
+
 - [ ] Crear `src/app/(admin)/news/_actions/translate-news.ts`
 
 ### Tarea 4: Hook
+
 - [ ] Crear `src/app/(admin)/news/_hooks/use-translate-news.ts`
 
 ### Tarea 5: Componente
+
 - [ ] Crear `src/app/(admin)/news/_components/TranslateButton.tsx`
 
 ### Tarea 6: Integración
+
 - [ ] Integrar `<TranslateButton />` en `NewsForm.tsx` dentro del tab EN
 
 ### Tarea 7: Validación
+
 - [ ] Probar flujo completo: botón habilitado/deshabilitado, confirmación de sobrescritura, toast de éxito/error
 
 ---
@@ -411,11 +408,11 @@ Este RFC sienta la base de una capa de IA transversal al panel admin:
 
 ## 12. Estimación
 
-| Tarea | Tiempo Estimado |
-|:---|:---|
-| Configuración de env vars | 5 min |
-| Types + Server Action | 30 min |
-| Hook + Componente | 30 min |
-| Integración en NewsForm | 15 min |
-| QA + toast edge cases | 20 min |
-| **Total** | **~1.5 horas** |
+| Tarea                     | Tiempo Estimado |
+| :------------------------ | :-------------- |
+| Configuración de env vars | 5 min           |
+| Types + Server Action     | 30 min          |
+| Hook + Componente         | 30 min          |
+| Integración en NewsForm   | 15 min          |
+| QA + toast edge cases     | 20 min          |
+| **Total**                 | **~1.5 horas**  |

@@ -3,9 +3,9 @@ name: Code Quality Check
 # Se ejecuta al hacer push a develop o abrir un PR dirigido a main
 on:
   push:
-    branches: ['develop']
+    branches: ["develop"]
   pull_request:
-    branches: ['main']
+    branches: ["main"]
 
 jobs:
   quality-scan:
@@ -18,8 +18,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.15.1'
-          cache: 'npm'
+          node-version: "22.15.1"
+          cache: "npm"
 
       - name: Instalar dependencias
         run: npm ci

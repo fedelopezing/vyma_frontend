@@ -6,15 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import {
-  Pencil,
-  MapPin,
-  FileText,
-  Mail,
-  Phone,
-  Trash2,
-  Calendar,
-} from "lucide-react";
+import { Pencil, MapPin, FileText, Mail, Phone, Trash2, Calendar } from "lucide-react";
 import { Client, ClientType } from "@/@core";
 import { formatDate, getInitials, capitalize } from "@/lib";
 import { ClientTypeBadge } from "./ClientTypeBadge";
@@ -53,13 +45,19 @@ export function ClientDetailCard({ client }: ClientDetailCardProps) {
                     {name}
                   </h1>
                   {client.businessForm && (
-                    <Badge variant="outline" className="text-xs font-semibold bg-primary/5 text-primary border-primary/20">
+                    <Badge
+                      variant="outline"
+                      className="text-xs font-semibold bg-primary/5 text-primary border-primary/20"
+                    >
                       {client.businessForm}
                     </Badge>
                   )}
                   <ClientTypeBadge type={client.clientType} />
                   {client.taxCondition && (
-                    <Badge variant="outline" className="text-xs font-semibold bg-muted/40 border-border/80">
+                    <Badge
+                      variant="outline"
+                      className="text-xs font-semibold bg-muted/40 border-border/80"
+                    >
                       {client.taxCondition}
                     </Badge>
                   )}
@@ -67,7 +65,8 @@ export function ClientDetailCard({ client }: ClientDetailCardProps) {
 
                 {!isPF && client.businessName && client.businessName !== name && (
                   <p className="text-sm text-muted-foreground font-medium">
-                    Razón Social: <span className="text-foreground">{capitalize(client.businessName)}</span>
+                    Razón Social:{" "}
+                    <span className="text-foreground">{capitalize(client.businessName)}</span>
                   </p>
                 )}
 
@@ -93,7 +92,9 @@ export function ClientDetailCard({ client }: ClientDetailCardProps) {
                     <div className="flex gap-1.5 items-center">
                       <Calendar className="h-3.5 w-3.5 text-muted-foreground/70" />
                       <span>Nacimiento:</span>
-                      <span className="font-medium text-foreground">{formatDate(client.birthDate)}</span>
+                      <span className="font-medium text-foreground">
+                        {formatDate(client.birthDate)}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -140,19 +141,27 @@ export function ClientDetailCard({ client }: ClientDetailCardProps) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Departamento / Estado</p>
-                <p className="font-semibold text-foreground text-xs sm:text-sm">{client.fiscalAddress?.state || "-"}</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {client.fiscalAddress?.state || "-"}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Distrito / Ciudad</p>
-                <p className="font-semibold text-foreground text-xs sm:text-sm">{client.fiscalAddress?.city || "-"}</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {client.fiscalAddress?.city || "-"}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Barrio</p>
-                <p className="font-semibold text-foreground text-xs sm:text-sm">{client.fiscalAddress?.district || "-"}</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {client.fiscalAddress?.district || "-"}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Calle y Número</p>
-                <p className="font-semibold text-foreground text-xs sm:text-sm">{client.fiscalAddress?.addressLine1 || "-"}</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {client.fiscalAddress?.addressLine1 || "-"}
+                </p>
               </div>
             </div>
 

@@ -11,17 +11,21 @@
 ## 1. Resumen Ejecutivo
 
 ### 1.1 Contexto y Motivación
+
 Actualmente, el backend cuenta con una integración básica con OpenStreetMap (Nominatim) a través de `OsmNominatimProvider`. Si bien cumplió su propósito inicial como MVP sin costo, presenta limitaciones severas para formularios operativos de alta precisión:
+
 1. **Desglose Estructural Pobre:** Nominatim no siempre entrega un desglose limpio y consistente de ciudad (`city`), departamento (`state`), barrio (`district`) y calle (`street`), mezclando partes en el `display_name`.
 2. **Políticas Estrictas de Rate-Limit:** Límite de 1 petición por segundo en su API pública, generando caídas `503 Service Unavailable` ante tipeo interactivo en el frontend.
 3. **Falta de Filtrado por Tipo:** No permite restringir búsquedas exclusivamente a nivel ciudad (`city`) o nivel calle (`street`).
 
 ### 1.2 Objetivos del Cambio
+
 Migrar el proveedor de geocodificación a **Geoapify Geocoding & Autocomplete API**:
-* **Autocompletado de Alta Fidelidad:** Desglose exacto de ciudad, departamento/estado, barrio/distrito, calle, número y código postal.
-* **Filtro por Tipo:** Capacidad de solicitar solo ciudades (para selectores de localidad) o direcciones completas (para sedes de clientes o domicilios de personal).
-* **Restricción a Paraguay:** Delimitación fija por país (`countrycode:py`) optimizando la relevancia de los resultados locales.
-* **Respeto a la Arquitectura:** Reemplazo limpio de la implementación de `IPlacesProvider`, manteniendo la inyección por interfaz/token (`PLACES_PROVIDER`) sin romper contratos existentes del controlador.
+
+- **Autocompletado de Alta Fidelidad:** Desglose exacto de ciudad, departamento/estado, barrio/distrito, calle, número y código postal.
+- **Filtro por Tipo:** Capacidad de solicitar solo ciudades (para selectores de localidad) o direcciones completas (para sedes de clientes o domicilios de personal).
+- **Restricción a Paraguay:** Delimitación fija por país (`countrycode:py`) optimizando la relevancia de los resultados locales.
+- **Respeto a la Arquitectura:** Reemplazo limpio de la implementación de `IPlacesProvider`, manteniendo la inyección por interfaz/token (`PLACES_PROVIDER`) sin romper contratos existentes del controlador.
 
 ---
 
@@ -58,18 +62,21 @@ src/places/
 ## 3. Configuración y Variables de Entorno
 
 ### 3.1 Nueva Variable de Entorno
+
 Se incorpora la clave obligatoria provista por Geoapify:
 
-| Variable | Tipo | Obligatorio | Descripción | Ejemplo |
-|:---|:---:|:---:|:---|:---|
-| `GEOAPIFY_API_KEY` | `string` | **Sí** | API Key del proyecto en Geoapify | `a1b2c3d4e5f6...` |
+| Variable           |   Tipo   | Obligatorio | Descripción                      | Ejemplo           |
+| :----------------- | :------: | :---------: | :------------------------------- | :---------------- |
+| `GEOAPIFY_API_KEY` | `string` |   **Sí**    | API Key del proyecto en Geoapify | `a1b2c3d4e5f6...` |
 
 ### 3.2 Validación con Joi (`src/config/env.validation.ts`)
+
 ```typescript
 GEOAPIFY_API_KEY: Joi.string().required().description('Geoapify API Key para servicio de geocodificación'),
 ```
 
 ### 3.3 Archivo `.env.example`
+
 ```bash
 # Geoapify Geocoding API
 GEOAPIFY_API_KEY=your_geoapify_api_key_here
@@ -81,9 +88,9 @@ GEOAPIFY_API_KEY=your_geoapify_api_key_here
 
 ### 4.1 Endpoint REST
 
-| Método | Ruta | Auth | Roles | Decorador Swagger | DTO Request | DTO Response |
-|:---|:---|:---:|:---:|:---|:---|:---|
-| `GET` | `/api/v1/places/search` | JWT | `USER, MANAGER, ADMIN` | `ApiGetPlacesSearch()` | `SearchPlaceDto` (Query) | `PlaceResponseDto[]` |
+| Método | Ruta                    | Auth |         Roles          | Decorador Swagger      | DTO Request              | DTO Response         |
+| :----- | :---------------------- | :--: | :--------------------: | :--------------------- | :----------------------- | :------------------- |
+| `GET`  | `/api/v1/places/search` | JWT  | `USER, MANAGER, ADMIN` | `ApiGetPlacesSearch()` | `SearchPlaceDto` (Query) | `PlaceResponseDto[]` |
 
 ---
 
@@ -91,11 +98,11 @@ GEOAPIFY_API_KEY=your_geoapify_api_key_here
 
 ```typescript
 export enum PlaceTypeFilter {
-  ANY = 'any',
-  CITY = 'city',
-  STREET = 'street',
-  AMENITY = 'amenity',
-  POSTCODE = 'postcode',
+  ANY = "any",
+  CITY = "city",
+  STREET = "street",
+  AMENITY = "amenity",
+  POSTCODE = "postcode",
 }
 ```
 
@@ -104,30 +111,22 @@ export enum PlaceTypeFilter {
 ### 4.3 DTO de Búsqueda (`SearchPlaceDto`)
 
 ```typescript
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import {
-  IsEnum,
-  IsInt,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  Max,
-  Min,
-} from 'class-validator';
-import { PlaceTypeFilter } from '../constants/places-enums';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from "class-validator";
+import { PlaceTypeFilter } from "../constants/places-enums";
 
 export class SearchPlaceDto {
   @ApiProperty({
-    description: 'Texto o término a buscar para autocompletar',
-    example: 'Villa Morra, Asunción',
+    description: "Texto o término a buscar para autocompletar",
+    example: "Villa Morra, Asunción",
   })
   @IsString()
   @IsNotEmpty()
   q: string;
 
   @ApiPropertyOptional({
-    description: 'Cantidad máxima de sugerencias a retornar',
+    description: "Cantidad máxima de sugerencias a retornar",
     default: 5,
     minimum: 1,
     maximum: 20,
@@ -140,7 +139,7 @@ export class SearchPlaceDto {
   limit?: number = 5;
 
   @ApiPropertyOptional({
-    description: 'Filtro opcional por tipo de lugar',
+    description: "Filtro opcional por tipo de lugar",
     enum: PlaceTypeFilter,
     default: PlaceTypeFilter.ANY,
   })
@@ -155,84 +154,84 @@ export class SearchPlaceDto {
 ### 4.4 DTO de Respuesta Enriquecido (`PlaceResponseDto`)
 
 ```typescript
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
 export class PlaceResponseDto {
   @ApiProperty({
-    description: 'Latitud geográfica WGS84',
+    description: "Latitud geográfica WGS84",
     example: -25.297424,
   })
   lat: number;
 
   @ApiProperty({
-    description: 'Longitud geográfica WGS84',
+    description: "Longitud geográfica WGS84",
     example: -57.579482,
   })
   lon: number;
 
   @ApiProperty({
-    description: 'Nombre completo o dirección formateada lista para visualización',
-    example: 'Avenida Mariscal Francisco Solano López, Recoleta, Asunción, Paraguay',
+    description: "Nombre completo o dirección formateada lista para visualización",
+    example: "Avenida Mariscal Francisco Solano López, Recoleta, Asunción, Paraguay",
   })
   displayName: string;
 
   @ApiPropertyOptional({
-    description: 'Primera línea de dirección (calle y numeración)',
-    example: 'Avenida Mariscal Francisco Solano López 1234',
+    description: "Primera línea de dirección (calle y numeración)",
+    example: "Avenida Mariscal Francisco Solano López 1234",
   })
   addressLine1?: string;
 
   @ApiPropertyOptional({
-    description: 'Segunda línea de dirección (barrio, ciudad, departamento)',
-    example: 'Recoleta, Asunción, Central',
+    description: "Segunda línea de dirección (barrio, ciudad, departamento)",
+    example: "Recoleta, Asunción, Central",
   })
   addressLine2?: string;
 
   @ApiPropertyOptional({
-    description: 'Nombre de la calle o arteria principal',
-    example: 'Avenida Mariscal Francisco Solano López',
+    description: "Nombre de la calle o arteria principal",
+    example: "Avenida Mariscal Francisco Solano López",
   })
   street?: string;
 
   @ApiPropertyOptional({
-    description: 'Número de puerta o casa',
-    example: '1234',
+    description: "Número de puerta o casa",
+    example: "1234",
   })
   housenumber?: string;
 
   @ApiPropertyOptional({
-    description: 'Barrio, distrito o suburbio',
-    example: 'Recoleta',
+    description: "Barrio, distrito o suburbio",
+    example: "Recoleta",
   })
   district?: string;
 
   @ApiPropertyOptional({
-    description: 'Ciudad o municipio',
-    example: 'Asunción',
+    description: "Ciudad o municipio",
+    example: "Asunción",
   })
   city?: string;
 
   @ApiPropertyOptional({
-    description: 'Departamento o estado federado',
-    example: 'Asunción / Central',
+    description: "Departamento o estado federado",
+    example: "Asunción / Central",
   })
   state?: string;
 
   @ApiPropertyOptional({
-    description: 'Código postal de la zona',
-    example: '111507',
+    description: "Código postal de la zona",
+    example: "111507",
   })
   postcode?: string;
 
   @ApiPropertyOptional({
-    description: 'País de origen',
-    example: 'Paraguay',
+    description: "País de origen",
+    example: "Paraguay",
   })
   country?: string;
 
   @ApiPropertyOptional({
-    description: 'Categoría o tipo de elemento detectado por Geoapify',
-    example: 'street',
+    description: "Categoría o tipo de elemento detectado por Geoapify",
+    example: "street",
   })
   resultType?: string;
 }
@@ -243,9 +242,10 @@ export class PlaceResponseDto {
 ## 5. Integración con Geoapify API
 
 ### 5.1 Endpoint Externo y Parámetros
-* **URL Base:** `https://api.geoapify.com/v1/geocode/autocomplete`
-* **Método:** `GET`
-* **Parámetros Query:**
+
+- **URL Base:** `https://api.geoapify.com/v1/geocode/autocomplete`
+- **Método:** `GET`
+- **Parámetros Query:**
   - `text`: Texto ingresado por el usuario (`dto.q`).
   - `apiKey`: Obtenido de `this.configService.get<string>('GEOAPIFY_API_KEY')`.
   - `filter`: `countrycode:py` (Restricción estricta a Paraguay).
@@ -254,7 +254,9 @@ export class PlaceResponseDto {
   - `type`: Si `dto.type` !== `any`, se añade `type=${dto.type}`.
 
 ### 5.2 Mapeo de Respuesta GeoJSON FeatureCollection
+
 Geoapify retorna la especificación estándar GeoJSON:
+
 ```json
 {
   "type": "FeatureCollection",
@@ -286,18 +288,19 @@ Geoapify retorna la especificación estándar GeoJSON:
 ```
 
 ### 5.3 Implementación de `GeoapifyProvider`
+
 ```typescript
 @Injectable()
 export class GeoapifyProvider implements IPlacesProvider {
   private readonly logger = new Logger(GeoapifyProvider.name);
-  private readonly baseUrl = 'https://api.geoapify.com/v1/geocode/autocomplete';
+  private readonly baseUrl = "https://api.geoapify.com/v1/geocode/autocomplete";
   private readonly apiKey: string;
 
   constructor(
     private readonly httpService: HttpService,
     private readonly configService: ConfigService,
   ) {
-    this.apiKey = this.configService.get<string>('GEOAPIFY_API_KEY') || '';
+    this.apiKey = this.configService.get<string>("GEOAPIFY_API_KEY") || "";
   }
 
   async search(
@@ -309,8 +312,8 @@ export class GeoapifyProvider implements IPlacesProvider {
       const params: Record<string, string | number> = {
         text: query,
         apiKey: this.apiKey,
-        filter: 'countrycode:py',
-        lang: 'es',
+        filter: "countrycode:py",
+        lang: "es",
         limit,
       };
 
@@ -347,7 +350,7 @@ export class GeoapifyProvider implements IPlacesProvider {
     } catch (error) {
       this.logger.error(`Error al consultar Geoapify API: ${error.message}`, error.stack);
       throw new ServiceUnavailableException(
-        'El servicio de geolocalización no está disponible temporalmente.',
+        "El servicio de geolocalización no está disponible temporalmente.",
       );
     }
   }
@@ -367,10 +370,12 @@ export class GeoapifyProvider implements IPlacesProvider {
 ## 7. Plan de Implementación Atómico
 
 ### Tarea 1: Configuración y Validación de Entorno
+
 - [ ] Actualizar `src/config/env.validation.ts` con `GEOAPIFY_API_KEY`.
 - [ ] Agregar placeholder en `.env.example`.
 
 ### Tarea 2: Enums, Interfaces y DTOs
+
 - [ ] Crear `src/places/constants/places-enums.ts` (`PlaceTypeFilter`).
 - [ ] Actualizar `src/places/interfaces/i-places-provider.interface.ts` (añadir argumento opcional `type?: PlaceTypeFilter`).
 - [ ] Actualizar `src/places/dto/search-place.dto.ts` (añadir `@IsOptional() @IsEnum(PlaceTypeFilter) type?: PlaceTypeFilter`).
@@ -378,16 +383,19 @@ export class GeoapifyProvider implements IPlacesProvider {
 - [ ] Exportar nuevos artefactos en `src/places/dto/index.ts`.
 
 ### Tarea 3: Proveedor Geoapify
+
 - [ ] Crear `src/places/providers/geoapify.provider.ts` inyectando `HttpService` y `ConfigService`.
 - [ ] Eliminar o sustituir `src/places/providers/osm-nominatim.provider.ts`.
 - [ ] Actualizar `src/places/places.module.ts` vinculando `PLACES_PROVIDER` con `GeoapifyProvider`.
 
 ### Tarea 4: Servicio y Controlador
+
 - [ ] Actualizar `src/places/places.service.ts` para propagar el parámetro `type` al proveedor.
 - [ ] Actualizar `src/places/decorators/places-swagger.decorators.ts` para documentar los nuevos campos y query params.
 - [ ] Actualizar `src/places/places.controller.ts`.
 
 ### Tarea 5: Tests Unitarios y Cobertura
+
 - [ ] Crear `src/places/providers/geoapify.provider.spec.ts` probando:
   - Búsqueda exitosa con mapeo de campos.
   - Búsqueda filtrada por `type = 'city'`.
@@ -398,6 +406,7 @@ export class GeoapifyProvider implements IPlacesProvider {
 - [ ] Ejecutar `npm run test -- --testPathPattern=src/places/` asegurando cobertura 100%.
 
 ### Tarea 6: Validación de Pipeline (`code-quality.yml`)
+
 - [ ] `npx prettier --check "src/**/*.ts" "test/**/*.ts"`
 - [ ] `npm run lint`
 - [ ] `npm run test:cov`

@@ -75,8 +75,8 @@ export function DeleteEstablishmentDialog({ clientId, estId, estName }: Props) {
           </div>
 
           <AlertDialogDescription className="text-xs text-muted-foreground leading-relaxed">
-            Esta acción es irreversible. Se eliminará el registro de la sede física y se desvincularán
-            los contratos y personal asociados a esta ubicación.
+            Esta acción es irreversible. Se eliminará el registro de la sede física y se
+            desvincularán los contratos y personal asociados a esta ubicación.
           </AlertDialogDescription>
         </AlertDialogHeader>
 

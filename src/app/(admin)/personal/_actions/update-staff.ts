@@ -37,9 +37,12 @@ export async function updateStaff(id: number, data: StaffMemberFormData) {
     // Si se seleccionó una sucursal para asociar/actualizar asignación
     if (assignedEstId) {
       try {
-        const { data: ests } = await api.get<Array<{ id: string; clientId: string }>>("/clients/establishments", {
-          headers,
-        });
+        const { data: ests } = await api.get<Array<{ id: string; clientId: string }>>(
+          "/clients/establishments",
+          {
+            headers,
+          },
+        );
         const targetEst = ests?.find((e) => e.id === assignedEstId);
         if (targetEst?.clientId) {
           const startDate = cleanData.hireDate

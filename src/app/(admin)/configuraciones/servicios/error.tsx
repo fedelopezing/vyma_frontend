@@ -21,7 +21,9 @@ export default function ServiciosError({
         <AlertCircle className="h-8 w-8 text-destructive" />
       </div>
       <div className="space-y-2">
-        <h2 className="text-xl font-bold tracking-tight">Ocurrió un error en el módulo de Servicios</h2>
+        <h2 className="text-xl font-bold tracking-tight">
+          Ocurrió un error en el módulo de Servicios
+        </h2>
         <p className="text-sm text-muted-foreground max-w-md mx-auto">
           No pudimos procesar o cargar los datos de servicios. Por favor, intenta de nuevo o
           contacta al administrador del sistema.

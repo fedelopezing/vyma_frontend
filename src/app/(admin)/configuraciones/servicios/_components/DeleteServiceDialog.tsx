@@ -70,9 +70,9 @@ export function DeleteServiceDialog({ serviceId, serviceName, trigger }: Props) 
         <AlertDialogHeader>
           <AlertDialogTitle>¿Eliminar el servicio &quot;{serviceName}&quot;?</AlertDialogTitle>
           <AlertDialogDescription>
-            Esta acción eliminará el servicio del catálogo. Si el servicio está vinculado a contratos
-            vigentes o agendamientos, la operación será bloqueada para preservar la integridad de los
-            datos. En ese caso, se recomienda desactivar el servicio en su lugar.
+            Esta acción eliminará el servicio del catálogo. Si el servicio está vinculado a
+            contratos vigentes o agendamientos, la operación será bloqueada para preservar la
+            integridad de los datos. En ese caso, se recomienda desactivar el servicio en su lugar.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

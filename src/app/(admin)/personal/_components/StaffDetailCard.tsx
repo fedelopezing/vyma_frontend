@@ -45,9 +45,7 @@ export function StaffDetailCard({ staffMember }: Props) {
   const fullName = capitalize(`${staffMember.firstName} ${staffMember.lastName}`);
 
   const addressObj =
-    typeof staffMember.address === "object" && staffMember.address
-      ? staffMember.address
-      : null;
+    typeof staffMember.address === "object" && staffMember.address ? staffMember.address : null;
 
   // Dirección segura para renderizar texto completo
   const addressText = addressObj
@@ -350,10 +348,7 @@ export function StaffDetailCard({ staffMember }: Props) {
       {/* ── CARD 4: Documentos del Legajo Digital ── */}
       <Card className="border-border/60 shadow-xs">
         <CardContent className="p-6">
-          <StaffDocumentList
-            staffId={staffMember.id}
-            documents={staffMember.documentUrls}
-          />
+          <StaffDocumentList staffId={staffMember.id} documents={staffMember.documentUrls} />
         </CardContent>
       </Card>
     </div>

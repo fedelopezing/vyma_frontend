@@ -22,7 +22,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 import { ClientType, TaxCondition, BusinessForm } from "@/@core";
@@ -241,10 +246,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                             selectClientType(ClientType.PERSONA_FISICA);
                           }
                         }}
-                        className={`flex items-start space-x-3 rounded-xl p-4 border transition-all duration-200 cursor-pointer select-none ${field.value === ClientType.PERSONA_FISICA
+                        className={`flex items-start space-x-3 rounded-xl p-4 border transition-all duration-200 cursor-pointer select-none ${
+                          field.value === ClientType.PERSONA_FISICA
                             ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary/30"
                             : "border-border/60 bg-muted/20 hover:border-border hover:bg-muted/40"
-                          }`}
+                        }`}
                       >
                         <RadioGroupItem
                           value={ClientType.PERSONA_FISICA}
@@ -274,10 +280,11 @@ export function ClientForm({ initialData }: ClientFormProps) {
                             selectClientType(ClientType.PERSONA_JURIDICA);
                           }
                         }}
-                        className={`flex items-start space-x-3 rounded-xl p-4 border transition-all duration-200 cursor-pointer select-none ${field.value === ClientType.PERSONA_JURIDICA
+                        className={`flex items-start space-x-3 rounded-xl p-4 border transition-all duration-200 cursor-pointer select-none ${
+                          field.value === ClientType.PERSONA_JURIDICA
                             ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary/30"
                             : "border-border/60 bg-muted/20 hover:border-border hover:bg-muted/40"
-                          }`}
+                        }`}
                       >
                         <RadioGroupItem
                           value={ClientType.PERSONA_JURIDICA}
@@ -734,8 +741,8 @@ export function ClientForm({ initialData }: ClientFormProps) {
                           )}
                         </div>
                         <p className="text-[11px] text-muted-foreground">
-                          Crea la sede matriz con esta misma dirección y coordenadas para evitar
-                          el registro manual posterior.
+                          Crea la sede matriz con esta misma dirección y coordenadas para evitar el
+                          registro manual posterior.
                         </p>
                       </div>
                     </div>
@@ -753,16 +760,22 @@ export function ClientForm({ initialData }: ClientFormProps) {
               totalErrorsCount={totalErrorsCount}
               isEditing={Boolean(initialData)}
             />
-
           </div>
         ) : (
           /* ========================================================================= */
           /* FLUJO DE PERSONA JURÍDICA / EMPRESA (ACORDEÓN) */
           /* ========================================================================= */
           <>
-            <Accordion type="multiple" defaultValue={["fiscal", "contacto", "domicilio"]} className="w-full space-y-6">
+            <Accordion
+              type="multiple"
+              defaultValue={["fiscal", "contacto", "domicilio"]}
+              className="w-full space-y-6"
+            >
               {/* ACCORDION ITEM 1: Datos Fiscales */}
-              <AccordionItem value="fiscal" className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1">
+              <AccordionItem
+                value="fiscal"
+                className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1"
+              >
                 <AccordionTrigger className="px-5 py-4 hover:no-underline hover:bg-muted/30 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-9 w-9 rounded-lg flex items-center justify-center bg-primary/10 text-primary border border-primary/20 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -913,7 +926,10 @@ export function ClientForm({ initialData }: ClientFormProps) {
               </AccordionItem>
 
               {/* ACCORDION ITEM 2: Contacto */}
-              <AccordionItem value="contacto" className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1">
+              <AccordionItem
+                value="contacto"
+                className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1"
+              >
                 <AccordionTrigger className="px-5 py-4 hover:no-underline hover:bg-muted/30 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-9 w-9 rounded-lg flex items-center justify-center bg-primary/10 text-primary border border-primary/20 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -994,7 +1010,10 @@ export function ClientForm({ initialData }: ClientFormProps) {
               </AccordionItem>
 
               {/* ACCORDION ITEM 3: Domicilio Fiscal */}
-              <AccordionItem value="domicilio" className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1">
+              <AccordionItem
+                value="domicilio"
+                className="bg-card border border-border/60 shadow-sm rounded-xl overflow-hidden px-1"
+              >
                 <AccordionTrigger className="px-5 py-4 hover:no-underline hover:bg-muted/30 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-9 w-9 rounded-lg flex items-center justify-center bg-primary/10 text-primary border border-primary/20 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -1205,7 +1224,6 @@ export function ClientForm({ initialData }: ClientFormProps) {
               totalErrorsCount={totalErrorsCount}
               isEditing={Boolean(initialData)}
             />
-
           </>
         )}
 
@@ -1224,7 +1242,15 @@ export function ClientForm({ initialData }: ClientFormProps) {
 
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted-foreground hidden sm:inline-block">
-              Tip: Presiona <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">F12</kbd> o <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">Ctrl + Enter</kbd> para guardar
+              Tip: Presiona{" "}
+              <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">
+                F12
+              </kbd>{" "}
+              o{" "}
+              <kbd className="px-1.5 py-0.5 text-[11px] font-mono bg-muted border border-border rounded shadow-xs text-foreground font-semibold">
+                Ctrl + Enter
+              </kbd>{" "}
+              para guardar
             </span>
             <Button
               type="submit"

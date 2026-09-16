@@ -107,11 +107,13 @@ El alcance de este módulo está estructurado en torno a los tres componentes de
 - **Entonces** la app Next.js debe enviar el payload sanitizado al backend de NestJS, el cual valida los datos mediante DTOs, los almacena en PostgreSQL con estado `PUBLICADO` y devuelve una respuesta HTTP 201 exitosa.
 
 ### Historia 2: Visualización y Filtros en la Página de Listado
+
 - **Dado que** un usuario visitante ingresa a `/[lang]/news` en el portal de Astro,
 - **Cuando** escribe un término en el buscador o selecciona la categoría "Comunicado",
 - **Entonces** el sistema realiza una llamada filtrada a la API de NestJS, reinicia la lista y renderiza únicamente las noticias publicadas correspondientes a la búsqueda, ordenadas por fecha en forma descendente.
 
 ### Historia 3: Paginación Interactiva mediante Cargar Más
+
 - **Dado que** hay más de 6 noticias publicadas registradas en el sistema,
 - **Cuando** el usuario se desplaza al final del listado en `/[lang]/news` y hace clic en `Cargar Más`,
 - **Entonces** el sistema consulta la página siguiente (`page=2`) del backend, concatena los nuevos resultados al grid existente manteniendo el estado anterior, y oculta el botón si ya no hay más páginas disponibles.

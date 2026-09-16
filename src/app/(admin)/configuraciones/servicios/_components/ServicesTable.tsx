@@ -40,8 +40,7 @@ export function ServicesTable({ initialServices }: ServicesTableProps) {
   const queryParams = useMemo(() => {
     return {
       name: searchTerm.trim() ? searchTerm.trim() : undefined,
-      isActive:
-        statusFilter === "ACTIVE" ? true : statusFilter === "INACTIVE" ? false : undefined,
+      isActive: statusFilter === "ACTIVE" ? true : statusFilter === "INACTIVE" ? false : undefined,
     };
   }, [searchTerm, statusFilter]);
 
@@ -146,7 +145,9 @@ export function ServicesTable({ initialServices }: ServicesTableProps) {
                     <div className="h-12 w-12 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground">
                       <Sparkles className="h-6 w-6" />
                     </div>
-                    <p className="text-base font-medium text-foreground">No se encontraron servicios</p>
+                    <p className="text-base font-medium text-foreground">
+                      No se encontraron servicios
+                    </p>
                     <p className="text-sm text-muted-foreground text-center">
                       {searchTerm || statusFilter !== "ALL"
                         ? "Prueba cambiando los filtros de búsqueda para encontrar los servicios deseados."
@@ -177,7 +178,10 @@ export function ServicesTable({ initialServices }: ServicesTableProps) {
               </TableRow>
             ) : (
               displayServices.map((service) => (
-                <TableRow key={service.id} className="border-border/40 hover:bg-muted/20 transition-colors">
+                <TableRow
+                  key={service.id}
+                  className="border-border/40 hover:bg-muted/20 transition-colors"
+                >
                   {/* Nombre y Descripción */}
                   <TableCell>
                     <div className="flex items-center gap-3">

@@ -14,6 +14,7 @@
 ### 1.1 Contexto y Brecha Detectada
 
 El backend ya tiene implementadas las RFCs 019 y 020:
+
 - **RFC-019:** `PlacesModule` con `GeoapifyProvider` retornando un `PlaceResponseDto` enriquecido (13 campos).
 - **RFC-020:** `AddressEmbedded` con `AddressDto` anidado en todas las entidades (`Client`, `Establishment`, `StaffMember`, etc.).
 
@@ -31,38 +32,38 @@ Sin embargo, el **frontend mantiene contratos desactualizados** con cinco proble
 
 ### 2.1 PlaceResponseDto — Frontend vs. Backend
 
-| Campo | Backend | Frontend `@core` | Accion |
-|:---|:---:|:---:|:---:|
-| `lat` | OK | OK | Mantener |
-| `lon` | OK | OK | Mantener |
-| `displayName` | OK | OK | Mantener |
-| `addressLine1` | OK | FALTA | Agregar |
-| `addressLine2` | OK | FALTA | Agregar |
-| `street` | OK | FALTA | Agregar |
-| `housenumber` | OK | FALTA | Agregar |
-| `district` | OK | FALTA | Agregar |
-| `city` | OK | OK | Mantener |
-| `state` | OK | OK | Mantener |
-| `postcode` | OK | FALTA | Agregar |
-| `country` | OK | OK | Mantener |
-| `resultType` | OK | `type?` | Renombrar |
+| Campo          | Backend | Frontend `@core` |  Accion   |
+| :------------- | :-----: | :--------------: | :-------: |
+| `lat`          |   OK    |        OK        | Mantener  |
+| `lon`          |   OK    |        OK        | Mantener  |
+| `displayName`  |   OK    |        OK        | Mantener  |
+| `addressLine1` |   OK    |      FALTA       |  Agregar  |
+| `addressLine2` |   OK    |      FALTA       |  Agregar  |
+| `street`       |   OK    |      FALTA       |  Agregar  |
+| `housenumber`  |   OK    |      FALTA       |  Agregar  |
+| `district`     |   OK    |      FALTA       |  Agregar  |
+| `city`         |   OK    |        OK        | Mantener  |
+| `state`        |   OK    |        OK        | Mantener  |
+| `postcode`     |   OK    |      FALTA       |  Agregar  |
+| `country`      |   OK    |        OK        | Mantener  |
+| `resultType`   |   OK    |     `type?`      | Renombrar |
 
 ### 2.2 Establishment — Frontend vs. Backend
 
-| Campo legacy | Campo nuevo (AddressEmbedded) | Accion |
-|:---|:---|:---:|
-| `address: string or null` | `address.displayName`, `address.addressLine1` | Refactorizar |
-| `latitude: number or null` | `address.latitude` | Mover a AddressDto |
-| `longitude: number or null` | `address.longitude` | Mover a AddressDto |
+| Campo legacy                | Campo nuevo (AddressEmbedded)                 |       Accion       |
+| :-------------------------- | :-------------------------------------------- | :----------------: |
+| `address: string or null`   | `address.displayName`, `address.addressLine1` |    Refactorizar    |
+| `latitude: number or null`  | `address.latitude`                            | Mover a AddressDto |
+| `longitude: number or null` | `address.longitude`                           | Mover a AddressDto |
 
 ### 2.3 Client — Frontend vs. Backend
 
-| Campo legacy | Campo nuevo (prefix `fiscal_address`) | Accion |
-|:---|:---|:---:|
-| `fiscalDepartment` | `fiscalAddress.state` | Reemplazar |
-| `fiscalDistrict` | `fiscalAddress.district` | Reemplazar |
-| `fiscalLocality` | `fiscalAddress.city` | Reemplazar |
-| `fiscalNeighborhood` | `fiscalAddress.district` | Reemplazar |
+| Campo legacy            | Campo nuevo (prefix `fiscal_address`)        |   Accion   |
+| :---------------------- | :------------------------------------------- | :--------: |
+| `fiscalDepartment`      | `fiscalAddress.state`                        | Reemplazar |
+| `fiscalDistrict`        | `fiscalAddress.district`                     | Reemplazar |
+| `fiscalLocality`        | `fiscalAddress.city`                         | Reemplazar |
+| `fiscalNeighborhood`    | `fiscalAddress.district`                     | Reemplazar |
 | `fiscalAddress: string` | `fiscalAddress.displayName` / `addressLine1` | Reemplazar |
 
 ---
@@ -385,33 +386,40 @@ src/
 ## 8. Plan de Implementacion Atomico
 
 ### Tarea 1: Tipos @core (Contratos)
+
 - [ ] `src/@core/types/places.types.ts`: Agregar `AddressDto` + actualizar `PlaceResponseDto` (7 campos + `type` → `resultType`).
 - [ ] `src/@core/types/clients.types.ts`: Refactorizar `Client` y `Establishment`.
 
 ### Tarea 2: Zod Schemas
+
 - [ ] Agregar `AddressSchema` + `AddressFormData` en `_types/index.ts`.
 - [ ] Refactorizar `EstablishmentSchema`.
 - [ ] Refactorizar `ClientSchema`.
 
 ### Tarea 3: use-client-form.ts — Default Values
+
 - [ ] Cambiar `defaultValues` de los 5 campos `fiscalXxx: ""` a `fiscalAddress: {}`.
 - [ ] Actualizar llamada programatica a `createEstablishment` con `address: AddressDto`.
 
 ### Tarea 4: ClientForm.tsx — Pestana Domicilio
+
 - [ ] Reemplazar 5 `FormField` legacy por `PlacesAutocomplete` con `onSelect` enriquecido.
 - [ ] Agregar campos de solo lectura para mostrar `city`, `state`, `district`, `addressLine1`.
 
 ### Tarea 5: EstablishmentForm.tsx
+
 - [ ] Reemplazar `FormField name="address"` (string) por `PlacesAutocomplete` → `address: AddressDto`.
 - [ ] Actualizar `OsmMap` para leer `form.watch("address.latitude")` / `form.watch("address.longitude")`.
 - [ ] Actualizar `onLocationChange` para escribir en `address.latitude`/`address.longitude`.
 
 ### Tarea 6: Server Actions + StaffForm
+
 - [ ] Verificar serializacion de objetos anidados en `create/update-establishment`.
 - [ ] Verificar serializacion de objetos anidados en `create/update-client`.
 - [ ] Revisar `StaffForm.tsx` para sincronizar `address` de `StaffMember`.
 
 ### Tarea 7: Verificacion de Calidad
+
 - [ ] `npx prettier --check "src/**/*.ts" "src/**/*.tsx"`
 - [ ] `npm run lint`
 - [ ] `npm run build`
@@ -437,4 +445,4 @@ src/
 
 ---
 
-*Proximo paso: ejecutar `/develop-module` sobre este RFC para implementar las 7 tareas.*
+_Proximo paso: ejecutar `/develop-module` sobre este RFC para implementar las 7 tareas._

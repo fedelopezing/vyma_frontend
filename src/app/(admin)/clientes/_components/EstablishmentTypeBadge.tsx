@@ -22,7 +22,7 @@ export function EstablishmentTypeBadge({
         className={cn(
           "inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-semibold tracking-wide",
           "bg-primary/10 text-primary border-primary/30 shadow-xs",
-          className
+          className,
         )}
       >
         {showIcon && <Building2 className="h-3 w-3 text-primary shrink-0" />}
@@ -37,7 +37,7 @@ export function EstablishmentTypeBadge({
       className={cn(
         "inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium",
         "bg-secondary/80 text-muted-foreground border border-border/40",
-        className
+        className,
       )}
     >
       {showIcon && <Store className="h-3 w-3 text-muted-foreground/80 shrink-0" />}

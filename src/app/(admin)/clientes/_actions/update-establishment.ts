@@ -67,7 +67,8 @@ export async function updateEstablishment(
     email: validated.data.email?.trim() || null,
     locationReference: validated.data.locationReference?.trim() || null,
     geofenceRadiusMeters:
-      validated.data.geofenceRadiusMeters != null && !isNaN(Number(validated.data.geofenceRadiusMeters))
+      validated.data.geofenceRadiusMeters != null &&
+      !isNaN(Number(validated.data.geofenceRadiusMeters))
         ? Number(validated.data.geofenceRadiusMeters)
         : null,
   };

@@ -122,9 +122,7 @@ export function StaffAssignmentList({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-bold tracking-tight text-foreground">
-              Personal Asignado
-            </h3>
+            <h3 className="text-lg font-bold tracking-tight text-foreground">Personal Asignado</h3>
             {assignments && assignments.length > 0 && (
               <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                 {assignments.length}
@@ -158,7 +156,8 @@ export function StaffAssignmentList({
             <SelectContent>
               {availableStaff.map((staff) => (
                 <SelectItem key={staff.id} value={staff.id.toString()}>
-                  {capitalize(`${staff.firstName} ${staff.lastName}`)} ({staff.position}) - CI: {formatNationalId(staff.nationalId)}
+                  {capitalize(`${staff.firstName} ${staff.lastName}`)} ({staff.position}) - CI:{" "}
+                  {formatNationalId(staff.nationalId)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -180,9 +179,7 @@ export function StaffAssignmentList({
           <div className="h-10 w-10 rounded-xl bg-muted/70 flex items-center justify-center text-muted-foreground/60 mb-2">
             <Users className="h-5 w-5" />
           </div>
-          <h4 className="text-sm font-semibold text-foreground mb-1">
-            Sin personal asignado
-          </h4>
+          <h4 className="text-sm font-semibold text-foreground mb-1">Sin personal asignado</h4>
           <p className="text-xs text-muted-foreground max-w-sm">
             Selecciona un colaborador en el buscador superior para asignarlo a esta sede.
           </p>
@@ -192,16 +189,29 @@ export function StaffAssignmentList({
           <Table>
             <TableHeader className="bg-muted/30">
               <TableRow className="hover:bg-transparent border-border/60">
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Colaborador</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Cédula (CI)</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Cargo / Puesto</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Fecha Asignación</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">Acción</TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Colaborador
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Cédula (CI)
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Cargo / Puesto
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Fecha Asignación
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">
+                  Acción
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {assignments.map((assignment) => (
-                <TableRow key={assignment.id} className="hover:bg-muted/20 transition-colors border-border/40">
+                <TableRow
+                  key={assignment.id}
+                  className="hover:bg-muted/20 transition-colors border-border/40"
+                >
                   <TableCell className="py-3">
                     <div className="flex items-center gap-2.5">
                       <Avatar className="h-8 w-8 border border-primary/20 shrink-0">
@@ -215,12 +225,16 @@ export function StaffAssignmentList({
                         </AvatarFallback>
                       </Avatar>
                       <span className="font-semibold text-sm text-foreground">
-                        {capitalize(`${assignment.staffMember?.firstName || ""} ${assignment.staffMember?.lastName || ""}`)}
+                        {capitalize(
+                          `${assignment.staffMember?.firstName || ""} ${assignment.staffMember?.lastName || ""}`,
+                        )}
                       </span>
                     </div>
                   </TableCell>
                   <TableCell className="py-3 text-xs font-mono font-medium text-foreground">
-                    {assignment.staffMember ? formatNationalId(assignment.staffMember.nationalId) : "-"}
+                    {assignment.staffMember
+                      ? formatNationalId(assignment.staffMember.nationalId)
+                      : "-"}
                   </TableCell>
                   <TableCell className="py-3 text-xs text-muted-foreground">
                     {assignment.staffMember?.position || "-"}

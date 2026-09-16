@@ -150,11 +150,12 @@ export function ClientTable() {
                           <span className="font-semibold text-sm leading-tight text-foreground">
                             {name}
                           </span>
-                          {client.clientType === ClientType.PERSONA_JURIDICA && client.businessName && (
-                            <span className="text-xs text-muted-foreground">
-                              {capitalize(client.businessName)}
-                            </span>
-                          )}
+                          {client.clientType === ClientType.PERSONA_JURIDICA &&
+                            client.businessName && (
+                              <span className="text-xs text-muted-foreground">
+                                {capitalize(client.businessName)}
+                              </span>
+                            )}
                         </div>
                       </div>
                     </TableCell>

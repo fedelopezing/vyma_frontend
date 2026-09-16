@@ -17,8 +17,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
@@ -40,7 +40,7 @@ jobs:
         run: npm run build:pack
         env:
           NODE_ENV: production
-          NODE_OPTIONS: '--max_old_space_size=4096'
+          NODE_OPTIONS: "--max_old_space_size=4096"
 
       - name: Preparar archivos para despliegue
         run: |
@@ -60,7 +60,7 @@ jobs:
         with:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: '-rlgoDz --delete --exclude="logs" --exclude=".env"'
-          SOURCE: 'deploy/'
+          SOURCE: "deploy/"
           REMOTE_HOST: ${{ secrets.SSH_HOST }}
           REMOTE_USER: ${{ secrets.SSH_USER }}
           REMOTE_PORT: ${{ secrets.SSH_PORT }}

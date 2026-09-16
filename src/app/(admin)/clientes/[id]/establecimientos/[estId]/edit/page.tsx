@@ -21,10 +21,7 @@ interface PageProps {
 export default async function EditarSedePage({ params }: PageProps) {
   const { id, estId } = await params;
 
-  const [client, est] = await Promise.all([
-    getClientById(id),
-    getEstablishmentById(id, estId),
-  ]);
+  const [client, est] = await Promise.all([getClientById(id), getEstablishmentById(id, estId)]);
 
   if (!est) {
     notFound();
@@ -39,14 +36,8 @@ export default async function EditarSedePage({ params }: PageProps) {
   // Normalizar coordenadas numéricas (soportando number o string desde BD)
   const rawLat = est.address?.latitude ?? est.latitude;
   const rawLon = est.address?.longitude ?? est.longitude;
-  const parsedLat =
-    rawLat != null && !isNaN(Number(rawLat))
-      ? Number(rawLat)
-      : undefined;
-  const parsedLon =
-    rawLon != null && !isNaN(Number(rawLon))
-      ? Number(rawLon)
-      : undefined;
+  const parsedLat = rawLat != null && !isNaN(Number(rawLat)) ? Number(rawLat) : undefined;
+  const parsedLon = rawLon != null && !isNaN(Number(rawLon)) ? Number(rawLon) : undefined;
 
   const normalizedAddress = est.address
     ? {

@@ -6,12 +6,13 @@
 
 El módulo de autenticación del frontend se amplía para dar soporte a la arquitectura multi-tenant de Vyma. Un mismo usuario puede estar asociado a múltiples empresas con diferentes roles. El flujo de login debe manejar la lógica de bifurcación descrita por el backend:
 
-| Caso | Respuesta del Backend | Comportamiento del Frontend |
-|---|---|---|
-| **Caso A: Una sola Empresa** o **SuperAdmin** | `{ requiresCompanySelection: false, accessToken, refreshToken, user }` | Inicia sesión de inmediato y redirige al dashboard. |
-| **Caso B: Múltiples Empresas** | `{ requiresCompanySelection: true, selectionToken, companies }` | Establece sesión temporal en NextAuth, el middleware bloquea el acceso a `/admin/*` y redirige a la pantalla `/select-company`. |
+| Caso                                          | Respuesta del Backend                                                  | Comportamiento del Frontend                                                                                                     |
+| --------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Caso A: Una sola Empresa** o **SuperAdmin** | `{ requiresCompanySelection: false, accessToken, refreshToken, user }` | Inicia sesión de inmediato y redirige al dashboard.                                                                             |
+| **Caso B: Múltiples Empresas**                | `{ requiresCompanySelection: true, selectionToken, companies }`        | Establece sesión temporal en NextAuth, el middleware bloquea el acceso a `/admin/*` y redirige a la pantalla `/select-company`. |
 
 **Estrategia de Sesión con NextAuth:**
+
 1. **Fase Temporal (Caso B):** El JWT y la sesión de NextAuth persisten la bandera `requiresCompanySelection: true`, el `selectionToken` (JWT con expiración de 5 minutos en backend) y el arreglo de `companies` disponibles.
 2. **Selección y Consolidación:** En `/select-company`, el usuario elige una organización. El cliente realiza una petición a `/auth/select-company` enviando el `companyUuid` y adjuntando el `selectionToken` en la cabecera `Authorization`. Al recibir los tokens definitivos (`accessToken`, `refreshToken`) y el objeto `user`, el frontend ejecuta `update()` de NextAuth para actualizar el JWT y marcar `requiresCompanySelection: false`.
 3. **Persistencia y Refresh:** Ambos tokens se guardan de forma encriptada en la cookie `HttpOnly` del JWT de NextAuth. El refresh token se utiliza de forma transparente mediante el interceptor Axios en la ruta `/api/auth/refresh`.
@@ -33,7 +34,7 @@ sequenceDiagram
     LF->>SA: authenticate(credentials)
     SA->>NA: signIn("credentials", credentials)
     NA->>BE: POST /auth/login
-    
+
     alt Caso A: 1 Empresa o SuperAdmin
         BE-->>NA: { accessToken, refreshToken, user }
         NA-->>NA: jwt() → Almacena tokens y user en cookie JWT
@@ -108,11 +109,11 @@ src/
 
 ### State Management
 
-| Recurso | Proveedor | Alcance |
-|---|---|---|
-| Banderas de Tenant y Listado | NextAuth Session | Global. Determina si el middleware fuerza redirección a `/select-company` o permite acceder a `/admin/*`. |
-| Selección activa de Empresa | NextAuth JWT (`companyId` / `companyUuid`) | Global. Utilizado en cabeceras Axios para asegurar que las peticiones se realicen en el tenant correcto. |
-| Formulario de Selección | `useSelectCompany` | Local. Maneja la empresa activa seleccionada en UI y el estado de carga (isPending). |
+| Recurso                      | Proveedor                                  | Alcance                                                                                                   |
+| ---------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Banderas de Tenant y Listado | NextAuth Session                           | Global. Determina si el middleware fuerza redirección a `/select-company` o permite acceder a `/admin/*`. |
+| Selección activa de Empresa  | NextAuth JWT (`companyId` / `companyUuid`) | Global. Utilizado en cabeceras Axios para asegurar que las peticiones se realicen en el tenant correcto.  |
+| Formulario de Selección      | `useSelectCompany`                         | Local. Maneja la empresa activa seleccionada en UI y el estado de carga (isPending).                      |
 
 ---
 
@@ -120,12 +121,12 @@ src/
 
 ### Endpoints
 
-| Método | Endpoint | Cabecera / Auth | Body | Respuesta (200 OK) |
-|---|---|---|---|---|
-| `POST` | `/auth/login` | Pública | `{ email, password }` | `LoginResponse` (Caso A o B) |
-| `POST` | `/auth/select-company` | `Authorization: Bearer <selectionToken>` | `{ companyUuid }` | `{ accessToken, refreshToken, user }` |
-| `POST` | `/auth/refresh` | Pública | `{ refreshToken }` | `{ accessToken, refreshToken }` |
-| `POST` | `/auth/logout` | `Authorization: Bearer <accessToken>` | *Ninguno* | `{ success: true }` |
+| Método | Endpoint               | Cabecera / Auth                          | Body                  | Respuesta (200 OK)                    |
+| ------ | ---------------------- | ---------------------------------------- | --------------------- | ------------------------------------- |
+| `POST` | `/auth/login`          | Pública                                  | `{ email, password }` | `LoginResponse` (Caso A o B)          |
+| `POST` | `/auth/select-company` | `Authorization: Bearer <selectionToken>` | `{ companyUuid }`     | `{ accessToken, refreshToken, user }` |
+| `POST` | `/auth/refresh`        | Pública                                  | `{ refreshToken }`    | `{ accessToken, refreshToken }`       |
+| `POST` | `/auth/logout`         | `Authorization: Bearer <accessToken>`    | _Ninguno_             | `{ success: true }`                   |
 
 ### Interfaces / Types
 
@@ -235,6 +236,7 @@ declare module "@auth/core/jwt" {
 ### Estilo Premium de Selección de Organización
 
 Para garantizar una transición visual invisible y profesional, la pantalla `/select-company` se implementará basándose exactamente en el diseño de la pantalla de Stitch **Selección de Organización - Vyma CRM** (ID: `cd7fa333a96e4a8c90e9076c8f4130dc`):
+
 1. **Layout e Iluminación (Herencia de Login):** Un contenedor flotante centrado sobre un fondo oscuro profundo (`#131313`) con un sutil gradiente o resplandor de fondo (`#00b4ad` con desenfoque de 120px) para mantener al usuario en una zona visual de continuidad segura.
 2. **Jerarquía Visual y Tarjetas de Empresas:**
    - Cada empresa se renderiza en una tarjeta/fila interactiva con esquinas `rounded-xl` y fondo de contraste tonal (`surface-container-low`).
@@ -244,6 +246,7 @@ Para garantizar una transición visual invisible y profesional, la pantalla `/se
 4. **Acción de Salida:** Un botón de "Cerrar sesión" de bajo impacto visual (estilo secundario/ghost) en la parte inferior, permitiendo cancelar el proceso de forma segura.
 
 ### Rendimiento y Seguridad
+
 - **Bypass de Middleware:** El middleware interceptará `/admin/*` y forzará la redirección a `/select-company` si la sesión tiene activo el flag `requiresCompanySelection`.
 - **Prevención de Expiración:** El `selectionToken` dura únicamente 5 minutos. En caso de expirar o fallar la selección, la API arroja un error controlado que fuerza al usuario a cerrar la sesión temporal y volver al `/login`.
 
@@ -252,6 +255,7 @@ Para garantizar una transición visual invisible y profesional, la pantalla `/se
 ## 5. Sequential Implementation Plan
 
 ### Capa 1 — Contratos y Types
+
 - [ ] Modificar `src/@core/types/auth.types.ts`:
   - Definir `CompanyOption`, `LoginResponse`, `AuthSuccess`, y `SelectCompanySchema`.
   - Asegurar la consistencia tipográfica en camelCase (`accessToken`, `refreshToken`) para coincidir con la arquitectura del backend.

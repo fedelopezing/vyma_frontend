@@ -63,9 +63,7 @@ export function EstablishmentList({ clientId }: { clientId: string }) {
           <div className="h-10 w-10 rounded-xl bg-muted/70 flex items-center justify-center text-muted-foreground/60 mb-2">
             <Building className="h-5 w-5" />
           </div>
-          <h4 className="text-sm font-semibold text-foreground mb-1">
-            Sin sedes registradas
-          </h4>
+          <h4 className="text-sm font-semibold text-foreground mb-1">Sin sedes registradas</h4>
           <p className="text-xs text-muted-foreground max-w-sm mb-3">
             Este cliente aún no tiene ninguna sede ni sucursal operativa asociada.
           </p>
@@ -81,11 +79,21 @@ export function EstablishmentList({ clientId }: { clientId: string }) {
           <Table>
             <TableHeader className="bg-muted/30">
               <TableRow className="hover:bg-transparent border-border/60">
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Sede / Establecimiento</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Dirección</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Contacto</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Geocerca</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">Acciones</TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Sede / Establecimiento
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Dirección
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Contacto
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Geocerca
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">
+                  Acciones
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -99,7 +107,10 @@ export function EstablishmentList({ clientId }: { clientId: string }) {
                   "Sin especificar";
 
                 return (
-                  <TableRow key={est.id} className="hover:bg-muted/20 transition-colors border-border/40">
+                  <TableRow
+                    key={est.id}
+                    className="hover:bg-muted/20 transition-colors border-border/40"
+                  >
                     <TableCell className="py-3">
                       <div className="flex items-center gap-3">
                         <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -153,7 +164,10 @@ export function EstablishmentList({ clientId }: { clientId: string }) {
                     </TableCell>
                     <TableCell className="py-3">
                       {est.geofenceRadiusMeters && est.geofenceRadiusMeters > 0 ? (
-                        <Badge variant="outline" className="text-[11px] font-medium gap-1 bg-primary/5 text-primary border-primary/20">
+                        <Badge
+                          variant="outline"
+                          className="text-[11px] font-medium gap-1 bg-primary/5 text-primary border-primary/20"
+                        >
                           <Radar className="h-2.5 w-2.5" />
                           {est.geofenceRadiusMeters}m
                         </Badge>

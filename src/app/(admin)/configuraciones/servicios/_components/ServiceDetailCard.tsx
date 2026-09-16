@@ -125,9 +125,7 @@ export function ServiceDetailCard({ service }: ServiceDetailCardProps) {
               <Clock className="h-3.5 w-3.5 text-primary" />
               Duración
             </CardDescription>
-            <CardTitle className="text-xl font-bold font-mono">
-              {durationText}
-            </CardTitle>
+            <CardTitle className="text-xl font-bold font-mono">{durationText}</CardTitle>
           </CardHeader>
         </Card>
 
@@ -175,4 +173,3 @@ export function ServiceDetailCard({ service }: ServiceDetailCardProps) {
     </div>
   );
 }
-

@@ -31,7 +31,15 @@ import { createStaff } from "../_actions/create-staff";
 import { updateStaff } from "../_actions/update-staff";
 import { StaffGender, ContractType, PaymentType, type PlaceResponseDto } from "@/@core";
 import { formatNumberWithDots, parseFormattedNumber } from "../_lib/formatters";
-import { User, Briefcase, BadgeDollarSign, Save, Loader2, AlertCircle, Building2 } from "lucide-react";
+import {
+  User,
+  Briefcase,
+  BadgeDollarSign,
+  Save,
+  Loader2,
+  AlertCircle,
+  Building2,
+} from "lucide-react";
 import { useAllEstablishments } from "../../clientes/_hooks/use-all-establishments";
 import { BankSelect } from "./BankSelect";
 
@@ -136,7 +144,8 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                 Datos Personales
               </CardTitle>
               <CardDescription className="text-xs">
-                Completa los datos de identificación obligatorios (Nombres, Apellidos y Cédula). El resto de la información de contacto y domicilio es opcional.
+                Completa los datos de identificación obligatorios (Nombres, Apellidos y Cédula). El
+                resto de la información de contacto y domicilio es opcional.
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
@@ -165,7 +174,11 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                         Apellidos <span className="text-destructive font-bold">*</span>
                       </FormLabel>
                       <FormControl>
-                        <Input {...field} value={field.value ?? ""} placeholder="Ej: Pérez González" />
+                        <Input
+                          {...field}
+                          value={field.value ?? ""}
+                          placeholder="Ej: Pérez González"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -199,7 +212,9 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   name="gender"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-medium text-muted-foreground">Género</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">
+                        Género
+                      </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
@@ -222,7 +237,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Teléfono / WhatsApp <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Teléfono / WhatsApp{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <Input
@@ -245,10 +263,18 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Correo Electrónico <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Correo Electrónico{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
-                        <Input type="email" {...field} value={field.value || ""} placeholder="colaborador@correo.com" />
+                        <Input
+                          type="email"
+                          {...field}
+                          value={field.value || ""}
+                          placeholder="colaborador@correo.com"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -260,17 +286,25 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem className="col-span-1 md:col-span-2">
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Dirección Particular <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Dirección Particular{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <PlacesAutocomplete
                           placeholder="Buscar calle, avenida, ciudad..."
-                          value={field.value?.displayName || (typeof field.value === "string" ? field.value : "")}
+                          value={
+                            field.value?.displayName ||
+                            (typeof field.value === "string" ? field.value : "")
+                          }
                           onChange={(val) => {
                             field.onChange(
                               val
                                 ? {
-                                    ...(typeof field.value === "object" && field.value ? field.value : {}),
+                                    ...(typeof field.value === "object" && field.value
+                                      ? field.value
+                                      : {}),
                                     displayName: val,
                                     addressLine1: val,
                                   }
@@ -306,7 +340,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Fecha de Nacimiento <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Fecha de Nacimiento{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <DatePicker
@@ -333,7 +370,8 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                 Datos Laborales
               </CardTitle>
               <CardDescription className="text-xs">
-                Puesto de trabajo, tipo de vinculación laboral y fecha de ingreso en la organización.
+                Puesto de trabajo, tipo de vinculación laboral y fecha de ingreso en la
+                organización.
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
@@ -347,7 +385,11 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                         Cargo / Puesto <span className="text-destructive font-bold">*</span>
                       </FormLabel>
                       <FormControl>
-                        <Input {...field} value={field.value ?? ""} placeholder="Ej: Personal de Limpieza" />
+                        <Input
+                          {...field}
+                          value={field.value ?? ""}
+                          placeholder="Ej: Personal de Limpieza"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -358,7 +400,9 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   name="contractType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-medium text-muted-foreground">Tipo de Contrato</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">
+                        Tipo de Contrato
+                      </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
@@ -406,7 +450,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                     <FormItem>
                       <div className="flex items-center justify-between">
                         <FormLabel className="text-sm font-medium text-muted-foreground">
-                          Sucursal Asignada <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                          Sucursal Asignada{" "}
+                          <span className="text-xs text-muted-foreground/70 font-normal">
+                            (Opcional)
+                          </span>
                         </FormLabel>
                         {field.value && (
                           <button
@@ -459,7 +506,11 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                             const clientName =
                               est.client?.fantasyName || est.client?.businessName || "Cliente";
                             return (
-                              <SelectItem key={est.id} value={est.id} className="cursor-pointer py-2">
+                              <SelectItem
+                                key={est.id}
+                                value={est.id}
+                                className="cursor-pointer py-2"
+                              >
                                 <div className="flex flex-col items-start gap-0.5">
                                   <div className="flex items-center gap-1.5 font-medium text-foreground">
                                     <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
@@ -471,7 +522,8 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                                     )}
                                   </div>
                                   <span className="text-xs text-muted-foreground">
-                                    Cliente: <strong className="text-foreground/80">{clientName}</strong>
+                                    Cliente:{" "}
+                                    <strong className="text-foreground/80">{clientName}</strong>
                                     {est.address?.city ? ` (${est.address.city})` : ""}
                                   </span>
                                 </div>
@@ -491,7 +543,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-sm font-medium text-muted-foreground">
-                          Fecha de Salida <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                          Fecha de Salida{" "}
+                          <span className="text-xs text-muted-foreground/70 font-normal">
+                            (Opcional)
+                          </span>
                         </FormLabel>
                         <FormControl>
                           <DatePicker
@@ -552,7 +607,9 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   name="paymentType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-medium text-muted-foreground">Tipo de Pago</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">
+                        Tipo de Pago
+                      </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
@@ -575,8 +632,12 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem className="flex flex-row items-center justify-between rounded-xl border border-border/60 bg-muted/10 p-4">
                       <div className="space-y-0.5">
-                        <FormLabel className="text-sm font-semibold text-foreground">Cobertura IPS</FormLabel>
-                        <p className="text-xs text-muted-foreground">Inscripción y aporte al seguro social obligatorio</p>
+                        <FormLabel className="text-sm font-semibold text-foreground">
+                          Cobertura IPS
+                        </FormLabel>
+                        <p className="text-xs text-muted-foreground">
+                          Inscripción y aporte al seguro social obligatorio
+                        </p>
                       </div>
                       <FormControl>
                         <Switch checked={field.value} onCheckedChange={field.onChange} />
@@ -590,7 +651,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Tarifa por Hora <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Tarifa por Hora{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <Input
@@ -613,7 +677,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Banco <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Banco{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <BankSelect
@@ -632,7 +699,10 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium text-muted-foreground">
-                        Número de Cuenta <span className="text-xs text-muted-foreground/70 font-normal">(Opcional)</span>
+                        Número de Cuenta{" "}
+                        <span className="text-xs text-muted-foreground/70 font-normal">
+                          (Opcional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <Input {...field} value={field.value || ""} placeholder="Ej: 1234567890" />
@@ -652,7 +722,8 @@ export function StaffForm({ defaultValues, staffId }: Props) {
             <AlertCircle className="h-5 w-5 mt-0.5 shrink-0" />
             <div className="space-y-1">
               <p className="font-semibold">
-                No se puede {staffId ? "actualizar" : "crear"} el colaborador. Hay {totalErrorsCount}{" "}
+                No se puede {staffId ? "actualizar" : "crear"} el colaborador. Hay{" "}
+                {totalErrorsCount}{" "}
                 {totalErrorsCount === 1
                   ? "campo obligatorio pendiente o con formato inválido"
                   : "campos obligatorios pendientes o con formato inválido"}

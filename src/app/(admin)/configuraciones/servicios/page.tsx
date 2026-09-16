@@ -23,12 +23,10 @@ export default async function ServicesPage() {
       />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Catálogo de Servicios
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Catálogo de Servicios</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Gestiona los tipos de servicio, duraciones estándar y precios base sugeridos para contratos
-          y agendamientos.
+          Gestiona los tipos de servicio, duraciones estándar y precios base sugeridos para
+          contratos y agendamientos.
         </p>
       </div>
 

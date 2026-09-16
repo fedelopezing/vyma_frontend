@@ -38,11 +38,7 @@ export function BankSelect({
     if (!value || !banks) return null;
     const clean = value.trim().toLowerCase();
     return (
-      banks.find(
-        (b) =>
-          b.name.toLowerCase() === clean ||
-          b.code.toLowerCase() === clean,
-      ) || null
+      banks.find((b) => b.name.toLowerCase() === clean || b.code.toLowerCase() === clean) || null
     );
   }, [value, banks]);
 

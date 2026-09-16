@@ -94,7 +94,7 @@ export function EstablishmentForm({
         toast.success(
           initialData
             ? "Establecimiento actualizado correctamente"
-            : "Establecimiento registrado con éxito"
+            : "Establecimiento registrado con éxito",
         );
         await queryClient.invalidateQueries({
           queryKey: ["clients", clientId, "establishments"],
@@ -105,7 +105,7 @@ export function EstablishmentForm({
         router.push(
           initialData?.id
             ? `/clientes/${clientId}/establecimientos/${initialData.id}`
-            : `/clientes/${clientId}`
+            : `/clientes/${clientId}`,
         );
         router.refresh();
       } else {
@@ -126,13 +126,9 @@ export function EstablishmentForm({
   const rawWatchedLon = watchedAddress?.longitude ?? watchedLon;
 
   const activeLat =
-    rawWatchedLat != null && !isNaN(Number(rawWatchedLat))
-      ? Number(rawWatchedLat)
-      : undefined;
+    rawWatchedLat != null && !isNaN(Number(rawWatchedLat)) ? Number(rawWatchedLat) : undefined;
   const activeLon =
-    rawWatchedLon != null && !isNaN(Number(rawWatchedLon))
-      ? Number(rawWatchedLon)
-      : undefined;
+    rawWatchedLon != null && !isNaN(Number(rawWatchedLon)) ? Number(rawWatchedLon) : undefined;
 
   return (
     <Form {...form}>
@@ -149,7 +145,10 @@ export function EstablishmentForm({
                   <p className="text-xs font-bold text-primary uppercase tracking-wider">
                     Dirección Registrada del Cliente
                   </p>
-                  <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/20">
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] bg-primary/10 text-primary border-primary/20"
+                  >
                     Sugerencia
                   </Badge>
                 </div>
@@ -159,7 +158,8 @@ export function EstablishmentForm({
                     "Dirección fiscal disponible"}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Puedes autocompletar esta sede como Casa Matriz utilizando la ubicación fiscal del cliente.
+                  Puedes autocompletar esta sede como Casa Matriz utilizando la ubicación fiscal del
+                  cliente.
                 </p>
               </div>
             </div>
@@ -168,8 +168,12 @@ export function EstablishmentForm({
               size="sm"
               className="shrink-0 font-semibold text-xs gap-1.5 shadow-xs"
               onClick={() => {
-                const lat = clientFiscalAddress.latitude ? Number(clientFiscalAddress.latitude) : undefined;
-                const lon = clientFiscalAddress.longitude ? Number(clientFiscalAddress.longitude) : undefined;
+                const lat = clientFiscalAddress.latitude
+                  ? Number(clientFiscalAddress.latitude)
+                  : undefined;
+                const lon = clientFiscalAddress.longitude
+                  ? Number(clientFiscalAddress.longitude)
+                  : undefined;
                 const normalizedFiscal = {
                   ...clientFiscalAddress,
                   latitude: lat,
@@ -180,11 +184,17 @@ export function EstablishmentForm({
                   shouldDirty: true,
                 });
                 if (lat !== undefined) {
-                  form.setValue("address.latitude", lat, { shouldValidate: true, shouldDirty: true });
+                  form.setValue("address.latitude", lat, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  });
                   form.setValue("latitude", lat, { shouldValidate: true, shouldDirty: true });
                 }
                 if (lon !== undefined) {
-                  form.setValue("address.longitude", lon, { shouldValidate: true, shouldDirty: true });
+                  form.setValue("address.longitude", lon, {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  });
                   form.setValue("longitude", lon, { shouldValidate: true, shouldDirty: true });
                 }
                 form.setValue("isHeadquarters", true, {
@@ -255,7 +265,7 @@ export function EstablishmentForm({
                       "flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer select-none",
                       field.value
                         ? "border-primary/40 bg-primary/5 ring-1 ring-primary/20 shadow-xs"
-                        : "border-border/60 bg-muted/20 hover:bg-muted/40"
+                        : "border-border/60 bg-muted/20 hover:bg-muted/40",
                     )}
                   >
                     <div className="space-y-1 pr-4">
@@ -273,7 +283,8 @@ export function EstablishmentForm({
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Marca este establecimiento si opera como la sede directiva o domicilio principal del cliente.
+                        Marca este establecimiento si opera como la sede directiva o domicilio
+                        principal del cliente.
                       </p>
                     </div>
                     <FormControl>
@@ -358,7 +369,8 @@ export function EstablishmentForm({
               Ubicación Geográfica y Geocerca
             </CardTitle>
             <CardDescription className="text-xs">
-              Búsqueda en OpenStreetMap, fijación de coordenadas y radio de marcación para supervisión de guardias.
+              Búsqueda en OpenStreetMap, fijación de coordenadas y radio de marcación para
+              supervisión de guardias.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
@@ -377,7 +389,7 @@ export function EstablishmentForm({
                       value={field.value?.displayName || ""}
                       onChange={(val) => {
                         field.onChange(
-                          val ? { ...field.value, displayName: val, addressLine1: val } : undefined
+                          val ? { ...field.value, displayName: val, addressLine1: val } : undefined,
                         );
                       }}
                       onSelect={(place: PlaceResponseDto) => {
@@ -423,7 +435,8 @@ export function EstablishmentForm({
                     />
                   </FormControl>
                   <FormDescription className="text-xs">
-                    Al seleccionar una dirección, las coordenadas geográficas se sincronizarán en el mapa interactivo.
+                    Al seleccionar una dirección, las coordenadas geográficas se sincronizarán en el
+                    mapa interactivo.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -604,7 +617,7 @@ export function EstablishmentForm({
                               "text-[10px] px-2 py-0.5 rounded-md border transition-all cursor-pointer font-medium",
                               field.value === preset
                                 ? "bg-primary text-primary-foreground border-primary shadow-2xs"
-                                : "bg-muted/40 hover:bg-muted text-muted-foreground border-border/60"
+                                : "bg-muted/40 hover:bg-muted text-muted-foreground border-border/60",
                             )}
                           >
                             {preset}m
@@ -714,9 +727,7 @@ export function EstablishmentForm({
               disabled={form.formState.isSubmitting}
               className="font-semibold text-xs h-9 px-5 shadow-xs gap-1.5"
             >
-              {form.formState.isSubmitting && (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              )}
+              {form.formState.isSubmitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {initialData ? "Guardar Cambios" : "Crear Establecimiento"}
             </Button>
           </div>

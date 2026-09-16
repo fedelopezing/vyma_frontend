@@ -8,10 +8,10 @@ Este documento define la arquitectura y el estándar de codificación para reali
 
 La forma de enviar el token depende de **dónde** se ejecuta el código:
 
-| Entorno de Ejecución | Método de Envío del Token | Ejemplo de Uso |
-| :--- | :--- | :--- |
-| **Cliente** (Navegador / `"use client"`) | **Automático:** El interceptor de Axios (`src/lib/axios.ts`) busca la sesión activa en `/api/auth/session` e inyecta el `Authorization` header en cada petición. | Consultas de tablas, filtros dinámicos (`useQuery`). |
-| **Servidor** (Server Actions / `"use server"`) | **Manual:** Se debe obtener la sesión del servidor usando `auth()` e inyectar el header `Authorization` explícitamente en la configuración de Axios. | Formularios de creación, edición y borrado de entidades. |
+| Entorno de Ejecución                           | Método de Envío del Token                                                                                                                                        | Ejemplo de Uso                                           |
+| :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------- |
+| **Cliente** (Navegador / `"use client"`)       | **Automático:** El interceptor de Axios (`src/lib/axios.ts`) busca la sesión activa en `/api/auth/session` e inyecta el `Authorization` header en cada petición. | Consultas de tablas, filtros dinámicos (`useQuery`).     |
+| **Servidor** (Server Actions / `"use server"`) | **Manual:** Se debe obtener la sesión del servidor usando `auth()` e inyectar el header `Authorization` explícitamente en la configuración de Axios.             | Formularios de creación, edición y borrado de entidades. |
 
 ---
 
@@ -20,6 +20,7 @@ La forma de enviar el token depende de **dónde** se ejecuta el código:
 Tomaremos como ejemplo la entidad `Service` (Servicios de un centro).
 
 ### 1. Modelos y Esquemas de Validación (`service.types.ts`)
+
 ```typescript
 import { z } from "zod";
 
@@ -45,6 +46,7 @@ export type Service = ServiceFormData & {
 Para la lectura de datos dinámica (con filtros y paginación), delegamos en TanStack **React Query** en el cliente. El token se inyecta de forma transparente gracias a los interceptores de Axios.
 
 #### Acción de Lectura (`services.actions.ts`)
+
 ```typescript
 // Archivo de peticiones puras de cliente/servidor (sin "use server" al inicio si se usa en ambos)
 import { api } from "@/lib/axios";
@@ -58,6 +60,7 @@ export async function getServices(searchTerm = ""): Promise<Service[]> {
 ```
 
 #### Hook de React Query (`useServices.ts`)
+
 ```typescript
 import { useQuery } from "@tanstack/react-query";
 import { getServices } from "./services.actions";
@@ -79,6 +82,7 @@ export function useServices(searchTerm: string) {
 Para operaciones que mutan datos (Create, Update, Delete), utilizamos **Server Actions**. Al ejecutarse en el servidor de Next.js, debemos recuperar la sesión de manera asíncrona usando `auth()` e inyectar el token Bearer en Axios de forma manual.
 
 #### Acciones de Escritura (`services.actions.ts`)
+
 ```typescript
 "use server";
 
@@ -103,7 +107,9 @@ async function getAuthHeaders() {
 }
 
 // CREATE (Crear Servicio)
-export async function createServiceAction(formData: ServiceFormData): Promise<{ success: boolean; error?: string }> {
+export async function createServiceAction(
+  formData: ServiceFormData,
+): Promise<{ success: boolean; error?: string }> {
   try {
     // 1. Validar el payload en el servidor
     const validatedData = ServiceSchema.parse(formData);
@@ -124,7 +130,10 @@ export async function createServiceAction(formData: ServiceFormData): Promise<{ 
 }
 
 // UPDATE (Actualizar Servicio)
-export async function updateServiceAction(id: string, formData: ServiceFormData): Promise<{ success: boolean; error?: string }> {
+export async function updateServiceAction(
+  id: string,
+  formData: ServiceFormData,
+): Promise<{ success: boolean; error?: string }> {
   try {
     const validatedData = ServiceSchema.parse(formData);
     const authHeaders = await getAuthHeaders();
@@ -142,7 +151,9 @@ export async function updateServiceAction(id: string, formData: ServiceFormData)
 }
 
 // DELETE (Borrar Servicio)
-export async function deleteServiceAction(id: string): Promise<{ success: boolean; error?: string }> {
+export async function deleteServiceAction(
+  id: string,
+): Promise<{ success: boolean; error?: string }> {
   try {
     const authHeaders = await getAuthHeaders();
 
@@ -187,7 +198,7 @@ export function useServiceForm() {
   const onSubmit = (data: ServiceFormData) => {
     startTransition(async () => {
       const response = await createServiceAction(data);
-      
+
       if (response.success) {
         toast.success("Servicio creado exitosamente");
         // Revalidar el caché de React Query para que la tabla se actualice
@@ -219,7 +230,14 @@ Un componente puramente visual y declarativo que consume la lógica del hook.
 import { useServiceForm } from "./useServiceForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from "@/components/ui/form";
 import { Loader2 } from "lucide-react";
 
 export function ServiceForm() {
@@ -241,7 +259,7 @@ export function ServiceForm() {
             </FormItem>
           )}
         />
-        
+
         {/* Duración y Precio omitidos por brevedad */}
 
         <Button type="submit" disabled={isPending}>
@@ -257,9 +275,10 @@ export function ServiceForm() {
 ---
 
 ## 🛡️ Lista de Verificación (Checklist) para Desarrollo CRUD
-* [ ] ¿Las interfaces y validaciones de datos usan **Zod** y TypeScript estricto?
-* [ ] ¿La lectura utiliza **React Query** (`useQuery`) en el cliente para aprovechar la caché?
-* [ ] ¿La escritura (CUD) se maneja en **Server Actions** (`"use server"`)?
-* [ ] En el servidor, ¿se recupera el token de sesión con `await auth()` y se envía manualmente en los headers de Axios?
-* [ ] ¿Toda la lógica de formulario (estados, validaciones, mutate) está encapsulada en un hook custom (`use{Entity}Form`)?
-* [ ] Tras una mutación exitosa, ¿se invalida la caché correspondiente con `queryClient.invalidateQueries`?
+
+- [ ] ¿Las interfaces y validaciones de datos usan **Zod** y TypeScript estricto?
+- [ ] ¿La lectura utiliza **React Query** (`useQuery`) en el cliente para aprovechar la caché?
+- [ ] ¿La escritura (CUD) se maneja en **Server Actions** (`"use server"`)?
+- [ ] En el servidor, ¿se recupera el token de sesión con `await auth()` y se envía manualmente en los headers de Axios?
+- [ ] ¿Toda la lógica de formulario (estados, validaciones, mutate) está encapsulada en un hook custom (`use{Entity}Form`)?
+- [ ] Tras una mutación exitosa, ¿se invalida la caché correspondiente con `queryClient.invalidateQueries`?

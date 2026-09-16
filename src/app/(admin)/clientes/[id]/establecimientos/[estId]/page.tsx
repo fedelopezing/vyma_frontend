@@ -37,10 +37,7 @@ interface PageProps {
 export default async function DetalleSedePage({ params }: PageProps) {
   const { id, estId } = await params;
 
-  const [client, est] = await Promise.all([
-    getClientById(id),
-    getEstablishmentById(id, estId),
-  ]);
+  const [client, est] = await Promise.all([getClientById(id), getEstablishmentById(id, estId)]);
 
   if (!client || !est) {
     notFound();
@@ -53,15 +50,12 @@ export default async function DetalleSedePage({ params }: PageProps) {
 
   const addressText =
     est.address?.displayName ||
-    [est.address?.addressLine1, est.address?.city, est.address?.state]
-      .filter(Boolean)
-      .join(", ") ||
+    [est.address?.addressLine1, est.address?.city, est.address?.state].filter(Boolean).join(", ") ||
     "Dirección no especificada";
 
   const rawLat = est.address?.latitude ?? est.latitude;
   const rawLon = est.address?.longitude ?? est.longitude;
-  const coordsText =
-    rawLat != null && rawLon != null ? `${rawLat}, ${rawLon}` : "-";
+  const coordsText = rawLat != null && rawLon != null ? `${rawLat}, ${rawLon}` : "-";
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12 p-6">
@@ -130,25 +124,33 @@ export default async function DetalleSedePage({ params }: PageProps) {
                   <div className="flex gap-1.5 items-center min-w-0">
                     <Mail className="h-3.5 w-3.5 text-muted-foreground/70" />
                     <span>Email:</span>
-                    <span className="font-medium text-foreground break-all">{est.email || "-"}</span>
+                    <span className="font-medium text-foreground break-all">
+                      {est.email || "-"}
+                    </span>
                   </div>
                   {est.cadastralAccount && (
                     <div className="flex gap-1.5 items-center">
                       <FileText className="h-3.5 w-3.5 text-muted-foreground/70" />
                       <span>Cta. Catastral:</span>
-                      <span className="font-semibold font-mono text-foreground">{est.cadastralAccount}</span>
+                      <span className="font-semibold font-mono text-foreground">
+                        {est.cadastralAccount}
+                      </span>
                     </div>
                   )}
                   {est.padronNumber && (
                     <div className="flex gap-1.5 items-center">
                       <span>Padrón:</span>
-                      <span className="font-semibold font-mono text-foreground">{est.padronNumber}</span>
+                      <span className="font-semibold font-mono text-foreground">
+                        {est.padronNumber}
+                      </span>
                     </div>
                   )}
                   {est.estateFincaNumber && (
                     <div className="flex gap-1.5 items-center">
                       <span>Finca:</span>
-                      <span className="font-semibold font-mono text-foreground">{est.estateFincaNumber}</span>
+                      <span className="font-semibold font-mono text-foreground">
+                        {est.estateFincaNumber}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -179,7 +181,10 @@ export default async function DetalleSedePage({ params }: PageProps) {
                 </h2>
               </div>
               {est.geofenceRadiusMeters && est.geofenceRadiusMeters > 0 && (
-                <Badge variant="outline" className="text-xs font-semibold gap-1.5 bg-primary/5 text-primary border-primary/20">
+                <Badge
+                  variant="outline"
+                  className="text-xs font-semibold gap-1.5 bg-primary/5 text-primary border-primary/20"
+                >
                   <Radar className="h-3 w-3" />
                   Radio de Geocerca: {est.geofenceRadiusMeters}m
                 </Badge>
@@ -194,11 +199,15 @@ export default async function DetalleSedePage({ params }: PageProps) {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Referencia de Acceso</p>
-                <p className="font-medium text-foreground text-xs sm:text-sm">{est.locationReference || "-"}</p>
+                <p className="font-medium text-foreground text-xs sm:text-sm">
+                  {est.locationReference || "-"}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-0.5">Coordenadas (Lat / Lon)</p>
-                <p className="font-semibold font-mono text-foreground text-xs sm:text-sm">{coordsText}</p>
+                <p className="font-semibold font-mono text-foreground text-xs sm:text-sm">
+                  {coordsText}
+                </p>
               </div>
             </div>
 

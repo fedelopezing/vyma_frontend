@@ -69,7 +69,9 @@ export function StaffStatusDialog({ staffId, currentStatus, staffName, trigger }
     startTransition(async () => {
       const result = await updateStaffStatus(staffId, data);
       if (result.success) {
-        toast.success(`Estado de ${staffName} actualizado a ${statusLabels[data.status] ?? data.status}`);
+        toast.success(
+          `Estado de ${staffName} actualizado a ${statusLabels[data.status] ?? data.status}`,
+        );
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: ["staff"] }),
           queryClient.invalidateQueries({ queryKey: ["clients"] }),

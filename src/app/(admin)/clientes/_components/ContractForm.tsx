@@ -27,19 +27,24 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ClientContractType, ContractStatus } from "@/@core";
 import { ClientContractSchema, type ClientContractFormData } from "../_types";
 import { createContract } from "../_actions/create-contract";
 import { updateContract } from "../_actions/update-contract";
 import { formatCurrency, formatNumberWithDots, parseFormattedNumber } from "@/lib";
-import { Loader2, FileText, Trash2, ExternalLink, CloudUpload, Handshake, DollarSign, Paperclip, CheckCircle2, RefreshCw } from "lucide-react";
+import {
+  Loader2,
+  FileText,
+  Trash2,
+  ExternalLink,
+  CloudUpload,
+  Handshake,
+  DollarSign,
+  Paperclip,
+  CheckCircle2,
+  RefreshCw,
+} from "lucide-react";
 import { useActiveServices } from "../_hooks/use-services";
 
 interface ContractFormProps {
@@ -108,23 +113,23 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
     resolver: zodResolver(ClientContractSchema),
     defaultValues: initialData
       ? {
-        ...initialData,
-        serviceId: initialData.serviceId ?? undefined,
-        removeFile: false,
-      }
+          ...initialData,
+          serviceId: initialData.serviceId ?? undefined,
+          removeFile: false,
+        }
       : {
-        serviceId: undefined,
-        contractType: ClientContractType.ABONO_FIJO,
-        status: ContractStatus.ACTIVO,
-        monthlyAmount: 0,
-        currency: "PYG",
-        hoursBundleTotal: undefined,
-        hourlyRate: undefined,
-        startDate: new Date().toISOString().split("T")[0],
-        endDate: undefined,
-        notes: "",
-        removeFile: false,
-      },
+          serviceId: undefined,
+          contractType: ClientContractType.ABONO_FIJO,
+          status: ContractStatus.ACTIVO,
+          monthlyAmount: 0,
+          currency: "PYG",
+          hoursBundleTotal: undefined,
+          hourlyRate: undefined,
+          startDate: new Date().toISOString().split("T")[0],
+          endDate: undefined,
+          notes: "",
+          removeFile: false,
+        },
   });
 
   const contractType = useWatch({ control: form.control, name: "contractType" });
@@ -139,7 +144,9 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
       }
 
       if (result.success) {
-        toast.success(initialData ? "Contrato actualizado exitosamente" : "Contrato creado exitosamente");
+        toast.success(
+          initialData ? "Contrato actualizado exitosamente" : "Contrato creado exitosamente",
+        );
         await queryClient.invalidateQueries({
           queryKey: ["clients", clientId, "establishments", establishmentId, "contracts"],
         });
@@ -155,7 +162,6 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        
         {/* SECCIÓN 1: Configuración Principal */}
         <Card className="border-border/50 shadow-sm overflow-hidden">
           <CardHeader className="bg-muted/20 border-b border-border/40 pb-4">
@@ -208,7 +214,11 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                         Sin servicio específico (Acuerdo 100% personalizado)
                       </SelectItem>
                       {services?.map((s) => (
-                        <SelectItem key={s.id} value={String(s.id)} className="py-2.5 cursor-pointer">
+                        <SelectItem
+                          key={s.id}
+                          value={String(s.id)}
+                          className="py-2.5 cursor-pointer"
+                        >
                           <div className="flex items-center justify-between w-full gap-6">
                             <span className="font-medium text-foreground">{s.name}</span>
                             <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-md">
@@ -220,7 +230,8 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                     </SelectContent>
                   </Select>
                   <FormDescription className="text-xs">
-                    Vincular un servicio autocompletará el precio sugerido en los detalles económicos.
+                    Vincular un servicio autocompletará el precio sugerido en los detalles
+                    económicos.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -334,7 +345,13 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
               control={form.control}
               name="monthlyAmount"
               render={({ field }) => (
-                <FormItem className={contractType === ClientContractType.BOLSA_HORAS ? "md:col-span-2" : "md:col-span-1"}>
+                <FormItem
+                  className={
+                    contractType === ClientContractType.BOLSA_HORAS
+                      ? "md:col-span-2"
+                      : "md:col-span-1"
+                  }
+                >
                   <FormLabel>Monto Mensual / Fijo *</FormLabel>
                   <div className="flex gap-2">
                     <FormField
@@ -539,7 +556,9 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                                     <span className="font-medium text-foreground truncate max-w-[220px]">
                                       {pendingFileName}
                                     </span>
-                                    <span className="text-primary font-mono font-semibold">{uploadProgress}%</span>
+                                    <span className="text-primary font-mono font-semibold">
+                                      {uploadProgress}%
+                                    </span>
                                   </div>
                                   <div className="w-full bg-secondary/80 rounded-full h-2 overflow-hidden">
                                     <div
@@ -572,7 +591,8 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                                     </span>
                                   </div>
                                   <p className="text-xs text-muted-foreground">
-                                    {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB &bull; Documento PDF
+                                    {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB &bull;
+                                    Documento PDF
                                   </p>
                                 </div>
                               </div>
@@ -661,8 +681,8 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
           >
             Cancelar
           </Button>
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
             disabled={form.formState.isSubmitting}
             className="min-w-[150px] shadow-sm transition-all duration-200"
           >

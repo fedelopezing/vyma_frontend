@@ -21,11 +21,7 @@ type SubItem = NonNullable<MenuItemType["items"]>[number];
  * - Coincidencia por prefijo (subrutas), cediendo prioridad si existe un subítem
  *   hermano con una ruta más específica que también coincide con la URL.
  */
-function isSubItemActive(
-  subItem: SubItem,
-  pathname: string,
-  siblings?: SubItem[],
-): boolean {
+function isSubItemActive(subItem: SubItem, pathname: string, siblings?: SubItem[]): boolean {
   if (subItem.url === "#") return false;
   if (pathname === subItem.url) return true;
 
@@ -86,4 +82,3 @@ const NavCollapsible = ({ item }: { item: MenuItemType }) => {
 };
 
 export default NavCollapsible;
-

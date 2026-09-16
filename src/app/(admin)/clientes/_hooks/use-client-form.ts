@@ -111,7 +111,9 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
 
       if (taxpayerData.address) {
         form.setValue("fiscalAddress.displayName", taxpayerData.address, { shouldValidate: false });
-        form.setValue("fiscalAddress.addressLine1", taxpayerData.address, { shouldValidate: false });
+        form.setValue("fiscalAddress.addressLine1", taxpayerData.address, {
+          shouldValidate: false,
+        });
         form.setValue(
           "fiscalAddress",
           {

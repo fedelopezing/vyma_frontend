@@ -43,9 +43,7 @@ export function ContractList({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-bold tracking-tight text-foreground">
-              Contratos B2B
-            </h3>
+            <h3 className="text-lg font-bold tracking-tight text-foreground">Contratos B2B</h3>
             {contracts && contracts.length > 0 && (
               <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                 {contracts.length}
@@ -69,9 +67,7 @@ export function ContractList({
           <div className="h-10 w-10 rounded-xl bg-muted/70 flex items-center justify-center text-muted-foreground/60 mb-2">
             <FileText className="h-5 w-5" />
           </div>
-          <h4 className="text-sm font-semibold text-foreground mb-1">
-            Sin contratos asociados
-          </h4>
+          <h4 className="text-sm font-semibold text-foreground mb-1">Sin contratos asociados</h4>
           <p className="text-xs text-muted-foreground max-w-sm mb-3">
             No hay contratos comerciales activos registrados para este establecimiento.
           </p>
@@ -87,17 +83,32 @@ export function ContractList({
           <Table>
             <TableHeader className="bg-muted/30">
               <TableRow className="hover:bg-transparent border-border/60">
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Tipo de Contrato</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Monto Mensual</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Vigencia</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Bolsa Horas</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">Estado</TableHead>
-                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">Acciones</TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Tipo de Contrato
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Monto Mensual
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Vigencia
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Bolsa Horas
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-muted-foreground">
+                  Estado
+                </TableHead>
+                <TableHead className="font-semibold text-xs py-3 text-right text-muted-foreground">
+                  Acciones
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {contracts.map((contract) => (
-                <TableRow key={contract.id} className="hover:bg-muted/20 transition-colors border-border/40">
+                <TableRow
+                  key={contract.id}
+                  className="hover:bg-muted/20 transition-colors border-border/40"
+                >
                   <TableCell className="py-3">
                     <div className="flex items-center gap-2.5">
                       <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">

@@ -140,14 +140,14 @@ src/@core/types/
 
 El módulo hereda los tokens de `globals.css` de Vyma (Cyan `#21DEBE` / HSL 170 74%) con la misma estética **Enterprise Dark Dashboard** del módulo Personal:
 
-| Token semántico | Uso en el módulo |
-|:---|:---|
-| `bg-background` | Fondo general de la página |
-| `bg-card` | Fondo de tarjetas de ficha y secciones |
-| `text-primary` | Acciones primarias, highlights (Vyma Cyan) |
-| `text-muted-foreground` | Labels secundarios, metadatos |
-| `border-border` | Separadores, bordes de inputs y tarjetas |
-| `bg-destructive` | Badge CANCELADO, botón Eliminar |
+| Token semántico         | Uso en el módulo                           |
+| :---------------------- | :----------------------------------------- |
+| `bg-background`         | Fondo general de la página                 |
+| `bg-card`               | Fondo de tarjetas de ficha y secciones     |
+| `text-primary`          | Acciones primarias, highlights (Vyma Cyan) |
+| `text-muted-foreground` | Labels secundarios, metadatos              |
+| `border-border`         | Separadores, bordes de inputs y tarjetas   |
+| `bg-destructive`        | Badge CANCELADO, botón Eliminar            |
 
 ### 4.2. Pantalla 1 — Listado `/clientes`
 
@@ -167,6 +167,7 @@ El módulo hereda los tokens de `globals.css` de Vyma (Cyan `#21DEBE` / HSL 170 
 ```
 
 **Badges de tipo:**
+
 - `PERSONA_JURIDICA` → `bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400`
 - `PERSONA_FISICA` → `bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400`
 
@@ -195,6 +196,7 @@ Formulario multi-sección con **tabs** condicionales según `clientType`:
 ```
 
 **Condicionales:**
+
 - `PERSONA_JURIDICA`: Razón Social obligatoria, Forma Societaria (SA, SRL, etc.)
 - `PERSONA_FISICA`: Nombres + Apellidos + Fecha Nac. obligatorios
 
@@ -222,24 +224,24 @@ Layout 1/3 + 2/3 (igual que módulo Personal):
 
 ### 4.6. Badges de Estado de Contrato
 
-| ContractStatus | Clases |
-|:---|:---|
-| `ACTIVO` | `bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400` |
-| `VENCIDO` | `bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400` |
-| `RENOVANDO` | `bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400` |
-| `CANCELADO` | `bg-slate-100 text-slate-500 dark:bg-slate-800/40 dark:text-slate-400` |
+| ContractStatus | Clases                                                                     |
+| :------------- | :------------------------------------------------------------------------- |
+| `ACTIVO`       | `bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400`     |
+| `VENCIDO`      | `bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400`             |
+| `RENOVANDO`    | `bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400` |
+| `CANCELADO`    | `bg-slate-100 text-slate-500 dark:bg-slate-800/40 dark:text-slate-400`     |
 
 ### 4.7. Micro-interacciones (ui-craft-engineer)
 
-| Elemento | Clase aplicada |
-|:---|:---|
-| Filas de tabla | `hover:bg-muted/40 transition-colors duration-200 border-border/40` |
-| Botones | `transition-all duration-200 ease-in-out` |
-| Badges | `transition-colors duration-200` |
-| Dropdown menú | `animate-in fade-in-0 zoom-in-95` (Radix automático) |
-| Dialog/AlertDialog | Overlay + entrada suave (Radix automático) |
-| Focus | `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` |
-| Cards de detalle | `shadow-2xs hover:shadow-sm transition-shadow duration-200` |
+| Elemento           | Clase aplicada                                                             |
+| :----------------- | :------------------------------------------------------------------------- |
+| Filas de tabla     | `hover:bg-muted/40 transition-colors duration-200 border-border/40`        |
+| Botones            | `transition-all duration-200 ease-in-out`                                  |
+| Badges             | `transition-colors duration-200`                                           |
+| Dropdown menú      | `animate-in fade-in-0 zoom-in-95` (Radix automático)                       |
+| Dialog/AlertDialog | Overlay + entrada suave (Radix automático)                                 |
+| Focus              | `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` |
+| Cards de detalle   | `shadow-2xs hover:shadow-sm transition-shadow duration-200`                |
 
 ### 4.8. Instalación de Componentes Shadcn/UI
 
@@ -260,52 +262,52 @@ npx shadcn@latest add table badge dialog alert-dialog form input select \
 // ─── Enums ───────────────────────────────────────────────────────────────────
 
 export enum ClientType {
-  PERSONA_FISICA   = 'PERSONA_FISICA',
-  PERSONA_JURIDICA = 'PERSONA_JURIDICA',
+  PERSONA_FISICA = "PERSONA_FISICA",
+  PERSONA_JURIDICA = "PERSONA_JURIDICA",
 }
 
 export enum TaxCondition {
-  IVA_10 = 'IVA_10',
-  IVA_5  = 'IVA_5',
-  EXENTO = 'EXENTO',
+  IVA_10 = "IVA_10",
+  IVA_5 = "IVA_5",
+  EXENTO = "EXENTO",
 }
 
 export enum BusinessForm {
   // Persona Física
-  EIRL         = 'EIRL',
-  CONDOMINIO   = 'CONDOMINIO',
-  SUCESION     = 'SUCESION',
+  EIRL = "EIRL",
+  CONDOMINIO = "CONDOMINIO",
+  SUCESION = "SUCESION",
   // Persona Jurídica
-  SA           = 'SA',
-  SRL          = 'SRL',
-  SUCURSAL_EXT = 'SUCURSAL_EXT',
-  SIMPLE       = 'SIMPLE',
+  SA = "SA",
+  SRL = "SRL",
+  SUCURSAL_EXT = "SUCURSAL_EXT",
+  SIMPLE = "SIMPLE",
 }
 
 export enum RepresentativeRole {
-  PROPIETARIO = 'PROPIETARIO',
-  GERENTE     = 'GERENTE',
-  SOCIO       = 'SOCIO',
-  APODERADO   = 'APODERADO',
+  PROPIETARIO = "PROPIETARIO",
+  GERENTE = "GERENTE",
+  SOCIO = "SOCIO",
+  APODERADO = "APODERADO",
 }
 
 export enum DocumentType {
-  CEDULA_PY = 'CEDULA_PY',
-  PASAPORTE = 'PASAPORTE',
-  RUC       = 'RUC',
+  CEDULA_PY = "CEDULA_PY",
+  PASAPORTE = "PASAPORTE",
+  RUC = "RUC",
 }
 
 export enum ClientContractType {
-  ABONO_FIJO       = 'ABONO_FIJO',
-  BOLSA_HORAS      = 'BOLSA_HORAS',
-  EVENTO_ADICIONAL = 'EVENTO_ADICIONAL',
+  ABONO_FIJO = "ABONO_FIJO",
+  BOLSA_HORAS = "BOLSA_HORAS",
+  EVENTO_ADICIONAL = "EVENTO_ADICIONAL",
 }
 
 export enum ContractStatus {
-  ACTIVO    = 'ACTIVO',
-  VENCIDO   = 'VENCIDO',
-  RENOVANDO = 'RENOVANDO',
-  CANCELADO = 'CANCELADO',
+  ACTIVO = "ACTIVO",
+  VENCIDO = "VENCIDO",
+  RENOVANDO = "RENOVANDO",
+  CANCELADO = "CANCELADO",
 }
 
 // ─── Interfaces ───────────────────────────────────────────────────────────────
@@ -448,58 +450,72 @@ export interface ClientQueryParams {
 
 ```typescript
 // src/app/(admin)/clientes/_types/index.ts
-import { z } from 'zod';
+import { z } from "zod";
 import {
-  ClientType, TaxCondition, BusinessForm,
-  RepresentativeRole, DocumentType,
-  ClientContractType, ContractStatus,
-} from '@/@core';
+  ClientType,
+  TaxCondition,
+  BusinessForm,
+  RepresentativeRole,
+  DocumentType,
+  ClientContractType,
+  ContractStatus,
+} from "@/@core";
 
 // ─── Client Schema ────────────────────────────────────────────────────────────
 
-export const ClientSchema = z.object({
-  clientType: z.nativeEnum(ClientType),
-  ruc: z
-    .string()
-    .min(5, 'RUC inválido')
-    .max(20, 'RUC no puede exceder 20 caracteres')
-    .regex(/^[\d-]+$/, 'El RUC solo debe contener números y guiones'),
-  businessName: z.string().min(2, 'Razón social requerida').max(200),
-  fantasyName: z.string().max(200).nullable().optional(),
-  taxCondition: z.nativeEnum(TaxCondition).default(TaxCondition.IVA_10),
-  businessForm: z.nativeEnum(BusinessForm).nullable().optional(),
-  // Solo Persona Física (condicionales)
-  firstName: z.string().max(100).nullable().optional(),
-  lastName: z.string().max(100).nullable().optional(),
-  birthDate: z.string().nullable().optional(),
-  // Contacto
-  emailPrimary: z.string().email('Email inválido').max(150).nullable().optional(),
-  emailSecondary: z.string().email('Email inválido').max(150).nullable().optional(),
-  phone: z.string().max(30).nullable().optional(),
-  // Domicilio Fiscal
-  fiscalDepartment: z.string().max(100).nullable().optional(),
-  fiscalDistrict: z.string().max(100).nullable().optional(),
-  fiscalLocality: z.string().max(100).nullable().optional(),
-  fiscalNeighborhood: z.string().max(100).nullable().optional(),
-  fiscalAddress: z.string().max(255).nullable().optional(),
-}).superRefine((data, ctx) => {
-  if (data.clientType === ClientType.PERSONA_FISICA) {
-    if (!data.firstName || data.firstName.length < 2) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['firstName'], message: 'Nombre requerido para Persona Física' });
+export const ClientSchema = z
+  .object({
+    clientType: z.nativeEnum(ClientType),
+    ruc: z
+      .string()
+      .min(5, "RUC inválido")
+      .max(20, "RUC no puede exceder 20 caracteres")
+      .regex(/^[\d-]+$/, "El RUC solo debe contener números y guiones"),
+    businessName: z.string().min(2, "Razón social requerida").max(200),
+    fantasyName: z.string().max(200).nullable().optional(),
+    taxCondition: z.nativeEnum(TaxCondition).default(TaxCondition.IVA_10),
+    businessForm: z.nativeEnum(BusinessForm).nullable().optional(),
+    // Solo Persona Física (condicionales)
+    firstName: z.string().max(100).nullable().optional(),
+    lastName: z.string().max(100).nullable().optional(),
+    birthDate: z.string().nullable().optional(),
+    // Contacto
+    emailPrimary: z.string().email("Email inválido").max(150).nullable().optional(),
+    emailSecondary: z.string().email("Email inválido").max(150).nullable().optional(),
+    phone: z.string().max(30).nullable().optional(),
+    // Domicilio Fiscal
+    fiscalDepartment: z.string().max(100).nullable().optional(),
+    fiscalDistrict: z.string().max(100).nullable().optional(),
+    fiscalLocality: z.string().max(100).nullable().optional(),
+    fiscalNeighborhood: z.string().max(100).nullable().optional(),
+    fiscalAddress: z.string().max(255).nullable().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.clientType === ClientType.PERSONA_FISICA) {
+      if (!data.firstName || data.firstName.length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["firstName"],
+          message: "Nombre requerido para Persona Física",
+        });
+      }
+      if (!data.lastName || data.lastName.length < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["lastName"],
+          message: "Apellido requerido para Persona Física",
+        });
+      }
     }
-    if (!data.lastName || data.lastName.length < 2) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lastName'], message: 'Apellido requerido para Persona Física' });
-    }
-  }
-});
+  });
 
 // ─── Representative Schema ────────────────────────────────────────────────────
 
 export const RepresentativeSchema = z.object({
-  firstName: z.string().min(2, 'Nombre requerido').max(100),
-  lastName: z.string().min(2, 'Apellido requerido').max(100),
+  firstName: z.string().min(2, "Nombre requerido").max(100),
+  lastName: z.string().min(2, "Apellido requerido").max(100),
   documentType: z.nativeEnum(DocumentType).default(DocumentType.CEDULA_PY),
-  documentNumber: z.string().min(4, 'Número de documento requerido').max(30),
+  documentNumber: z.string().min(4, "Número de documento requerido").max(30),
   nationality: z.string().max(60).nullable().optional(),
   gender: z.string().max(20).nullable().optional(),
   maritalStatus: z.string().max(30).nullable().optional(),
@@ -517,7 +533,7 @@ export const RepresentativeSchema = z.object({
 // ─── Establishment Schema ─────────────────────────────────────────────────────
 
 export const EstablishmentSchema = z.object({
-  name: z.string().min(2, 'Nombre del establecimiento requerido').max(200),
+  name: z.string().min(2, "Nombre del establecimiento requerido").max(200),
   isHeadquarters: z.boolean().default(false),
   // Datos VUE/RIEL (opcionales Fase 1)
   cadastralAccount: z.string().max(50).nullable().optional(),
@@ -525,7 +541,7 @@ export const EstablishmentSchema = z.object({
   estateFincaNumber: z.string().max(30).nullable().optional(),
   // Contacto
   phone: z.string().max(30).nullable().optional(),
-  email: z.string().email('Email inválido').max(150).nullable().optional(),
+  email: z.string().email("Email inválido").max(150).nullable().optional(),
   address: z.string().max(255).nullable().optional(),
   locationReference: z.string().max(255).nullable().optional(),
   // Geocerca (opcional Fase 1)
@@ -540,12 +556,12 @@ export const ClientContractSchema = z.object({
   contractType: z.nativeEnum(ClientContractType).default(ClientContractType.ABONO_FIJO),
   status: z.nativeEnum(ContractStatus).default(ContractStatus.ACTIVO),
   monthlyAmount: z.coerce
-    .number({ invalid_type_error: 'Debe ser un número' })
-    .min(0, 'El monto debe ser mayor o igual a 0'),
-  currency: z.string().max(3).default('PYG'),
+    .number({ invalid_type_error: "Debe ser un número" })
+    .min(0, "El monto debe ser mayor o igual a 0"),
+  currency: z.string().max(3).default("PYG"),
   hoursBundleTotal: z.coerce.number().nullable().optional(),
   hourlyRate: z.coerce.number().nullable().optional(),
-  startDate: z.string().min(1, 'La fecha de inicio es obligatoria'),
+  startDate: z.string().min(1, "La fecha de inicio es obligatoria"),
   endDate: z.string().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
 });
@@ -553,8 +569,8 @@ export const ClientContractSchema = z.object({
 // ─── Staff Assignment Schema ──────────────────────────────────────────────────
 
 export const StaffAssignmentSchema = z.object({
-  staffMemberId: z.coerce.number().int().min(1, 'Seleccione un colaborador'),
-  startDate: z.string().min(1, 'La fecha de inicio es obligatoria'),
+  staffMemberId: z.coerce.number().int().min(1, "Seleccione un colaborador"),
+  startDate: z.string().min(1, "La fecha de inicio es obligatoria"),
 });
 
 // ─── Inferred Types ───────────────────────────────────────────────────────────
@@ -573,48 +589,48 @@ export type StaffAssignmentFormData = z.infer<typeof StaffAssignmentSchema>;
 
 #### Clientes (`/api/v1/clients`)
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `/api/v1/clients` | React Query | `use-clients.ts` |
-| `GET` | `/api/v1/clients/:id` | RSC fetch + React Query | `[id]/page.tsx` + `use-client.ts` |
-| `POST` | `/api/v1/clients` | Server Action | `_actions/create-client.ts` |
-| `PATCH` | `/api/v1/clients/:id` | Server Action | `_actions/update-client.ts` |
-| `DELETE` | `/api/v1/clients/:id` | Server Action | `_actions/delete-client.ts` |
+| Método   | Endpoint              | Estrategia              | Componente                        |
+| :------- | :-------------------- | :---------------------- | :-------------------------------- |
+| `GET`    | `/api/v1/clients`     | React Query             | `use-clients.ts`                  |
+| `GET`    | `/api/v1/clients/:id` | RSC fetch + React Query | `[id]/page.tsx` + `use-client.ts` |
+| `POST`   | `/api/v1/clients`     | Server Action           | `_actions/create-client.ts`       |
+| `PATCH`  | `/api/v1/clients/:id` | Server Action           | `_actions/update-client.ts`       |
+| `DELETE` | `/api/v1/clients/:id` | Server Action           | `_actions/delete-client.ts`       |
 
 #### Representantes (`/api/v1/clients/:clientId/representatives`)
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `.../representatives` | React Query | `use-representatives.ts` |
-| `POST` | `.../representatives` | Server Action | `_actions/create-representative.ts` |
-| `PATCH` | `.../representatives/:id` | Server Action | `_actions/update-representative.ts` |
+| Método   | Endpoint                  | Estrategia    | Componente                          |
+| :------- | :------------------------ | :------------ | :---------------------------------- |
+| `GET`    | `.../representatives`     | React Query   | `use-representatives.ts`            |
+| `POST`   | `.../representatives`     | Server Action | `_actions/create-representative.ts` |
+| `PATCH`  | `.../representatives/:id` | Server Action | `_actions/update-representative.ts` |
 | `DELETE` | `.../representatives/:id` | Server Action | `_actions/delete-representative.ts` |
 
 #### Establecimientos (`/api/v1/clients/:clientId/establishments`)
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `.../establishments` | React Query | `use-establishments.ts` |
-| `GET` | `.../establishments/:id` | RSC fetch | `establecimientos/[estId]/page.tsx` |
-| `POST` | `.../establishments` | Server Action | `_actions/create-establishment.ts` |
-| `PATCH` | `.../establishments/:id` | Server Action | `_actions/update-establishment.ts` |
-| `DELETE` | `.../establishments/:id` | Server Action | `_actions/delete-establishment.ts` |
+| Método   | Endpoint                 | Estrategia    | Componente                          |
+| :------- | :----------------------- | :------------ | :---------------------------------- |
+| `GET`    | `.../establishments`     | React Query   | `use-establishments.ts`             |
+| `GET`    | `.../establishments/:id` | RSC fetch     | `establecimientos/[estId]/page.tsx` |
+| `POST`   | `.../establishments`     | Server Action | `_actions/create-establishment.ts`  |
+| `PATCH`  | `.../establishments/:id` | Server Action | `_actions/update-establishment.ts`  |
+| `DELETE` | `.../establishments/:id` | Server Action | `_actions/delete-establishment.ts`  |
 
 #### Contratos (`.../establishments/:estId/contracts`)
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `.../contracts` | React Query | `use-contracts.ts` |
-| `POST` | `.../contracts` | Server Action | `_actions/create-contract.ts` |
-| `PATCH` | `.../contracts/:id` | Server Action | `_actions/update-contract.ts` |
+| Método   | Endpoint            | Estrategia    | Componente                    |
+| :------- | :------------------ | :------------ | :---------------------------- |
+| `GET`    | `.../contracts`     | React Query   | `use-contracts.ts`            |
+| `POST`   | `.../contracts`     | Server Action | `_actions/create-contract.ts` |
+| `PATCH`  | `.../contracts/:id` | Server Action | `_actions/update-contract.ts` |
 | `DELETE` | `.../contracts/:id` | Server Action | `_actions/delete-contract.ts` |
 
 #### Asignación Staff N:M (`.../establishments/:id/staff`)
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `.../staff` | React Query | `use-establishment-staff.ts` |
-| `POST` | `.../staff` | Server Action | `_actions/assign-staff.ts` |
+| Método   | Endpoint             | Estrategia    | Componente                   |
+| :------- | :------------------- | :------------ | :--------------------------- |
+| `GET`    | `.../staff`          | React Query   | `use-establishment-staff.ts` |
+| `POST`   | `.../staff`          | Server Action | `_actions/assign-staff.ts`   |
 | `DELETE` | `.../staff/:staffId` | Server Action | `_actions/unassign-staff.ts` |
 
 ---
@@ -624,13 +640,13 @@ export type StaffAssignmentFormData = z.infer<typeof StaffAssignmentSchema>;
 ### `_actions/create-client.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { ClientSchema } from '../_types';
-import type { ClientFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { ClientSchema } from "../_types";
+import type { ClientFormData } from "../_types";
 
 export async function createClient(data: ClientFormData) {
   const headers = await getAuthHeaders();
@@ -641,12 +657,12 @@ export async function createClient(data: ClientFormData) {
   }
 
   try {
-    await api.post('/clients', validated.data, { headers });
-    revalidatePath('/clientes');
+    await api.post("/clients", validated.data, { headers });
+    revalidatePath("/clientes");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el cliente' };
+    return { success: false, error: "Error al crear el cliente" };
   }
 }
 ```
@@ -654,13 +670,13 @@ export async function createClient(data: ClientFormData) {
 ### `_actions/update-client.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { ClientSchema } from '../_types';
-import type { ClientFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { ClientSchema } from "../_types";
+import type { ClientFormData } from "../_types";
 
 export async function updateClient(id: string, data: ClientFormData) {
   const headers = await getAuthHeaders();
@@ -673,11 +689,11 @@ export async function updateClient(id: string, data: ClientFormData) {
   try {
     await api.patch(`/clients/${id}`, validated.data, { headers });
     revalidatePath(`/clientes/${id}`);
-    revalidatePath('/clientes');
+    revalidatePath("/clientes");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al actualizar el cliente' };
+    return { success: false, error: "Error al actualizar el cliente" };
   }
 }
 ```
@@ -685,21 +701,21 @@ export async function updateClient(id: string, data: ClientFormData) {
 ### `_actions/delete-client.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
 
 export async function deleteClient(id: string) {
   const headers = await getAuthHeaders();
   try {
     await api.delete(`/clients/${id}`, { headers });
-    revalidatePath('/clientes');
+    revalidatePath("/clientes");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al eliminar el cliente' };
+    return { success: false, error: "Error al eliminar el cliente" };
   }
 }
 ```
@@ -707,13 +723,13 @@ export async function deleteClient(id: string) {
 ### `_actions/create-representative.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { RepresentativeSchema } from '../_types';
-import type { RepresentativeFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { RepresentativeSchema } from "../_types";
+import type { RepresentativeFormData } from "../_types";
 
 export async function createRepresentative(clientId: string, data: RepresentativeFormData) {
   const headers = await getAuthHeaders();
@@ -729,7 +745,7 @@ export async function createRepresentative(clientId: string, data: Representativ
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al agregar el representante' };
+    return { success: false, error: "Error al agregar el representante" };
   }
 }
 ```
@@ -737,13 +753,13 @@ export async function createRepresentative(clientId: string, data: Representativ
 ### `_actions/create-establishment.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { EstablishmentSchema } from '../_types';
-import type { EstablishmentFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { EstablishmentSchema } from "../_types";
+import type { EstablishmentFormData } from "../_types";
 
 export async function createEstablishment(clientId: string, data: EstablishmentFormData) {
   const headers = await getAuthHeaders();
@@ -759,7 +775,7 @@ export async function createEstablishment(clientId: string, data: EstablishmentF
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el establecimiento' };
+    return { success: false, error: "Error al crear el establecimiento" };
   }
 }
 ```
@@ -767,13 +783,13 @@ export async function createEstablishment(clientId: string, data: EstablishmentF
 ### `_actions/create-contract.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { ClientContractSchema } from '../_types';
-import type { ClientContractFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { ClientContractSchema } from "../_types";
+import type { ClientContractFormData } from "../_types";
 
 export async function createContract(
   clientId: string,
@@ -797,7 +813,7 @@ export async function createContract(
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el contrato' };
+    return { success: false, error: "Error al crear el contrato" };
   }
 }
 ```
@@ -805,13 +821,13 @@ export async function createContract(
 ### `_actions/assign-staff.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { api, getAuthHeaders } from '@/lib';
-import { StaffAssignmentSchema } from '../_types';
-import type { StaffAssignmentFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { api, getAuthHeaders } from "@/lib";
+import { StaffAssignmentSchema } from "../_types";
+import type { StaffAssignmentFormData } from "../_types";
 
 export async function assignStaff(
   clientId: string,
@@ -826,16 +842,14 @@ export async function assignStaff(
   }
 
   try {
-    await api.post(
-      `/clients/${clientId}/establishments/${establishmentId}/staff`,
-      validated.data,
-      { headers },
-    );
+    await api.post(`/clients/${clientId}/establishments/${establishmentId}/staff`, validated.data, {
+      headers,
+    });
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al asignar el colaborador' };
+    return { success: false, error: "Error al asignar el colaborador" };
   }
 }
 ```
@@ -847,17 +861,17 @@ export async function assignStaff(
 ### `_hooks/use-clients.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { PaginatedClientsResponse, ClientQueryParams } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { PaginatedClientsResponse, ClientQueryParams } from "@/@core";
 
 export function useClients(params: ClientQueryParams = {}) {
   return useQuery<PaginatedClientsResponse>({
-    queryKey: ['clients', params],
+    queryKey: ["clients", params],
     queryFn: async () => {
-      const { data } = await api.get('/clients', { params });
+      const { data } = await api.get("/clients", { params });
       return data;
     },
     staleTime: 30_000,
@@ -869,15 +883,15 @@ export function useClients(params: ClientQueryParams = {}) {
 ### `_hooks/use-client.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { Client } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { Client } from "@/@core";
 
 export function useClient(id: string) {
   return useQuery<Client>({
-    queryKey: ['clients', id],
+    queryKey: ["clients", id],
     queryFn: async () => {
       const { data } = await api.get(`/clients/${id}`);
       return data;
@@ -891,15 +905,15 @@ export function useClient(id: string) {
 ### `_hooks/use-representatives.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { ClientRepresentative } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { ClientRepresentative } from "@/@core";
 
 export function useRepresentatives(clientId: string) {
   return useQuery<ClientRepresentative[]>({
-    queryKey: ['clients', clientId, 'representatives'],
+    queryKey: ["clients", clientId, "representatives"],
     queryFn: async () => {
       const { data } = await api.get(`/clients/${clientId}/representatives`);
       return data;
@@ -913,15 +927,15 @@ export function useRepresentatives(clientId: string) {
 ### `_hooks/use-establishments.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { Establishment } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { Establishment } from "@/@core";
 
 export function useEstablishments(clientId: string) {
   return useQuery<Establishment[]>({
-    queryKey: ['clients', clientId, 'establishments'],
+    queryKey: ["clients", clientId, "establishments"],
     queryFn: async () => {
       const { data } = await api.get(`/clients/${clientId}/establishments`);
       return data;
@@ -935,15 +949,15 @@ export function useEstablishments(clientId: string) {
 ### `_hooks/use-contracts.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { ClientContract } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { ClientContract } from "@/@core";
 
 export function useContracts(clientId: string, establishmentId: string) {
   return useQuery<ClientContract[]>({
-    queryKey: ['clients', clientId, 'establishments', establishmentId, 'contracts'],
+    queryKey: ["clients", clientId, "establishments", establishmentId, "contracts"],
     queryFn: async () => {
       const { data } = await api.get(
         `/clients/${clientId}/establishments/${establishmentId}/contracts`,
@@ -959,15 +973,15 @@ export function useContracts(clientId: string, establishmentId: string) {
 ### `_hooks/use-establishment-staff.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { StaffAssignment } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { StaffAssignment } from "@/@core";
 
 export function useEstablishmentStaff(clientId: string, establishmentId: string) {
   return useQuery<StaffAssignment[]>({
-    queryKey: ['clients', clientId, 'establishments', establishmentId, 'staff'],
+    queryKey: ["clients", clientId, "establishments", establishmentId, "staff"],
     queryFn: async () => {
       const { data } = await api.get(
         `/clients/${clientId}/establishments/${establishmentId}/staff`,
@@ -1089,17 +1103,17 @@ export default async function ClientDetailPage({ params }: PageProps) {
 
 ```tsx
 // src/app/(admin)/clientes/_components/ClientTypeBadge.tsx
-import { cn } from '@/lib/utils';
-import { ClientType } from '@/@core';
+import { cn } from "@/lib/utils";
+import { ClientType } from "@/@core";
 
 const typeConfig: Record<ClientType, { label: string; className: string }> = {
   [ClientType.PERSONA_JURIDICA]: {
-    label: 'Persona Jurídica',
-    className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+    label: "Persona Jurídica",
+    className: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
   },
   [ClientType.PERSONA_FISICA]: {
-    label: 'Persona Física',
-    className: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400',
+    label: "Persona Física",
+    className: "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400",
   },
 };
 
@@ -1108,8 +1122,8 @@ export function ClientTypeBadge({ type }: { type: ClientType }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
-        'transition-colors duration-200',
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "transition-colors duration-200",
         className,
       )}
     >
@@ -1123,14 +1137,26 @@ export function ClientTypeBadge({ type }: { type: ClientType }) {
 
 ```tsx
 // src/app/(admin)/clientes/_components/ContractStatusBadge.tsx
-import { cn } from '@/lib/utils';
-import { ContractStatus } from '@/@core';
+import { cn } from "@/lib/utils";
+import { ContractStatus } from "@/@core";
 
 const statusConfig: Record<ContractStatus, { label: string; className: string }> = {
-  [ContractStatus.ACTIVO]:    { label: 'Activo',    className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' },
-  [ContractStatus.VENCIDO]:   { label: 'Vencido',   className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' },
-  [ContractStatus.RENOVANDO]: { label: 'Renovando', className: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400' },
-  [ContractStatus.CANCELADO]: { label: 'Cancelado', className: 'bg-slate-100 text-slate-500 dark:bg-slate-800/40 dark:text-slate-400' },
+  [ContractStatus.ACTIVO]: {
+    label: "Activo",
+    className: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+  },
+  [ContractStatus.VENCIDO]: {
+    label: "Vencido",
+    className: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+  },
+  [ContractStatus.RENOVANDO]: {
+    label: "Renovando",
+    className: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
+  },
+  [ContractStatus.CANCELADO]: {
+    label: "Cancelado",
+    className: "bg-slate-100 text-slate-500 dark:bg-slate-800/40 dark:text-slate-400",
+  },
 };
 
 export function ContractStatusBadge({ status }: { status: ContractStatus }) {
@@ -1138,8 +1164,8 @@ export function ContractStatusBadge({ status }: { status: ContractStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
-        'transition-colors duration-200',
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "transition-colors duration-200",
         className,
       )}
     >
@@ -1153,21 +1179,30 @@ export function ContractStatusBadge({ status }: { status: ContractStatus }) {
 
 ```tsx
 // src/app/(admin)/clientes/_components/DeleteClientDialog.tsx
-'use client';
+"use client";
 
-import { useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { toast } from 'react-toastify';
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel,
-  AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
-  AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Trash2 } from 'lucide-react';
-import { deleteClient } from '../_actions/delete-client';
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Trash2 } from "lucide-react";
+import { deleteClient } from "../_actions/delete-client";
 
-interface Props { clientId: string; clientName: string }
+interface Props {
+  clientId: string;
+  clientName: string;
+}
 
 export function DeleteClientDialog({ clientId, clientName }: Props) {
   const [isPending, startTransition] = useTransition();
@@ -1178,9 +1213,9 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
       const result = await deleteClient(clientId);
       if (result.success) {
         toast.success(`${clientName} fue eliminado correctamente`);
-        router.push('/clientes');
+        router.push("/clientes");
       } else {
-        toast.error(result.error ?? 'Error al eliminar el cliente');
+        toast.error(result.error ?? "Error al eliminar el cliente");
       }
     });
   };
@@ -1197,14 +1232,14 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle>Eliminar a {clientName}</AlertDialogTitle>
           <AlertDialogDescription>
-            Esta acción realiza una eliminación lógica del cliente. El registro quedará
-            desactivado pero no será borrado permanentemente de la base de datos.
+            Esta acción realiza una eliminación lógica del cliente. El registro quedará desactivado
+            pero no será borrado permanentemente de la base de datos.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction onClick={handleDelete} disabled={isPending}>
-            {isPending ? 'Eliminando...' : 'Confirmar eliminación'}
+            {isPending ? "Eliminando..." : "Confirmar eliminación"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -1217,37 +1252,39 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
 
 ## 10. Seguridad y Control de Acceso (RBAC)
 
-| Aspecto | Implementación |
-|:---|:---|
-| **Roles permitidos** | `ADMIN`, `MANAGER` — verificado en cada Server Action via `getAuthHeaders()` |
-| **Eliminación lógica** | Backend setea `deletedAt = now()`; frontend navega a listado post-delete |
-| **RUC único (409)** | Backend retorna `409 Conflict`; frontend muestra toast de error descriptivo |
-| **Middleware** | Rutas `(admin)` protegidas por `src/middleware.ts` existente |
-| **Auditoría** | Eventos `client.created`, `client.updated`, `establishment.created`, `contract.created` gestionados por backend |
+| Aspecto                | Implementación                                                                                                  |
+| :--------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| **Roles permitidos**   | `ADMIN`, `MANAGER` — verificado en cada Server Action via `getAuthHeaders()`                                    |
+| **Eliminación lógica** | Backend setea `deletedAt = now()`; frontend navega a listado post-delete                                        |
+| **RUC único (409)**    | Backend retorna `409 Conflict`; frontend muestra toast de error descriptivo                                     |
+| **Middleware**         | Rutas `(admin)` protegidas por `src/middleware.ts` existente                                                    |
+| **Auditoría**          | Eventos `client.created`, `client.updated`, `establishment.created`, `contract.created` gestionados por backend |
 
 ---
 
 ## 11. Consideraciones de Rendimiento
 
-| Técnica | Justificación |
-|:---|:---|
-| RSC page + Client components | Primera carga sin loading state visible; interactividad delegada a Client |
-| React Query + `placeholderData` | Evita parpadeo al cambiar filtros/página en el listado |
-| `staleTime` diferenciado | 30s para listados (alta frecuencia), 60s para detalle y sub-entidades |
-| `revalidatePath` post-mutación | Invalida caché RSC tras cada Server Action exitoso |
-| Tabs lazy-rendered | Representantes, Establecimientos y Contratos se cargan al activar su tab |
-| `Suspense` granular | Header visible inmediatamente; skeleton solo en tabla |
+| Técnica                         | Justificación                                                             |
+| :------------------------------ | :------------------------------------------------------------------------ |
+| RSC page + Client components    | Primera carga sin loading state visible; interactividad delegada a Client |
+| React Query + `placeholderData` | Evita parpadeo al cambiar filtros/página en el listado                    |
+| `staleTime` diferenciado        | 30s para listados (alta frecuencia), 60s para detalle y sub-entidades     |
+| `revalidatePath` post-mutación  | Invalida caché RSC tras cada Server Action exitoso                        |
+| Tabs lazy-rendered              | Representantes, Establecimientos y Contratos se cargan al activar su tab  |
+| `Suspense` granular             | Header visible inmediatamente; skeleton solo en tabla                     |
 
 ---
 
 ## 12. Plan de Implementación por Capas
 
 ### Capa 1 — Contratos y Tipos
+
 - [ ] `src/@core/types/clients.types.ts` — Enums + interfaces espejo del backend
 - [ ] Exportar tipos desde `src/@core/index.ts`
 - [ ] `src/app/(admin)/clientes/_types/index.ts` — Zod schemas + tipos inferidos
 
 ### Capa 2 — Server Actions
+
 - [ ] `_actions/create-client.ts`
 - [ ] `_actions/update-client.ts`
 - [ ] `_actions/delete-client.ts`
@@ -1264,6 +1301,7 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
 - [ ] `_actions/unassign-staff.ts`
 
 ### Capa 3 — React Query Hooks
+
 - [ ] `_hooks/use-clients.ts`
 - [ ] `_hooks/use-client.ts`
 - [ ] `_hooks/use-representatives.ts`
@@ -1273,6 +1311,7 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
 - [ ] `_hooks/use-establishment-staff.ts`
 
 ### Capa 4 — Componentes Client
+
 - [ ] `_components/ClientTypeBadge.tsx`
 - [ ] `_components/ContractStatusBadge.tsx`
 - [ ] `_components/ClientTable.tsx` — tabla con filtros (tipo, búsqueda), paginación y acciones
@@ -1291,6 +1330,7 @@ export function DeleteClientDialog({ clientId, clientName }: Props) {
 - [ ] `_components/StaffAssignmentList.tsx`
 
 ### Capa 5 — Páginas RSC
+
 - [ ] `page.tsx` — listado principal de clientes
 - [ ] `loading.tsx` — skeleton de tabla
 - [ ] `error.tsx` — pantalla de error con reset button

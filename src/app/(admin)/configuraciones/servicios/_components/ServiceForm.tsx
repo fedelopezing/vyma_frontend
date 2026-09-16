@@ -258,7 +258,9 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
                   render={({ field }) => (
                     <FormItem className="md:col-span-2 flex flex-row items-center justify-between rounded-lg border p-4 bg-muted/20">
                       <div className="space-y-0.5">
-                        <FormLabel className="text-base font-semibold">Estado del Servicio</FormLabel>
+                        <FormLabel className="text-base font-semibold">
+                          Estado del Servicio
+                        </FormLabel>
                         <FormDescription>
                           Los servicios inactivos no pueden seleccionarse para nuevos contratos ni
                           agendamientos.

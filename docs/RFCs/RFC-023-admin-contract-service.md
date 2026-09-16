@@ -9,7 +9,7 @@
 
 ## 1. Contexto y Motivación
 
-Basado en el **RFC-023 del Backend**, la asignación de servicios a establecimientos para tareas recurrentes (mensuales) se realiza a través de **Contratos**. Por lo tanto, el frontend debe permitir seleccionar un servicio al momento de crear o editar un contrato de un establecimiento, y enviar este `serviceId` al backend. 
+Basado en el **RFC-023 del Backend**, la asignación de servicios a establecimientos para tareas recurrentes (mensuales) se realiza a través de **Contratos**. Por lo tanto, el frontend debe permitir seleccionar un servicio al momento de crear o editar un contrato de un establecimiento, y enviar este `serviceId` al backend.
 
 Además, se debe autocompletar o sugerir el precio base del servicio en el campo de monto del contrato.
 
@@ -42,7 +42,7 @@ Se actualizará el esquema de validación del formulario de contrato para inclui
 // src/app/(admin)/clientes/_types/index.ts
 export const ClientContractSchema = z.object({
   // ...
-  serviceId: z.coerce.number().positive('Debe seleccionar un servicio').optional(),
+  serviceId: z.coerce.number().positive("Debe seleccionar un servicio").optional(),
   // ...
 });
 ```
@@ -74,16 +74,20 @@ export const ClientContractSchema = z.object({
 ## 5. Plan de Implementación
 
 ### Tarea 1: Tipos y Esquemas
+
 - [ ] Actualizar tipos base en `src/@core/` para incluir `serviceId` y `service`.
 - [ ] Actualizar `ClientContractSchema` en `src/app/(admin)/clientes/_types/index.ts` agregando `serviceId`.
 
 ### Tarea 2: Obtención de Datos
+
 - [ ] Crear o reutilizar hook para listar servicios activos (ej. `use-services.ts`).
 
 ### Tarea 3: Componentes de UI
+
 - [ ] Actualizar `ContractForm.tsx` para incluir el selector de servicios y la lógica de autocompletado de precio.
 - [ ] Actualizar `ContractList.tsx` para visualizar el servicio asignado a cada contrato.
 
 ### Tarea 4: Server Actions
+
 - [ ] Modificar `create-contract.ts` para enviar `serviceId`.
 - [ ] Modificar `update-contract.ts` para enviar `serviceId`.

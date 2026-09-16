@@ -25,12 +25,7 @@ export default async function StaffMemberPage({ params }: PageProps) {
 
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto pb-12">
-      <BreadcrumbSetter
-        items={[
-          { title: "Personal", url: "/personal" },
-          { title: fullName },
-        ]}
-      />
+      <BreadcrumbSetter items={[{ title: "Personal", url: "/personal" }, { title: fullName }]} />
 
       <StaffDetailCard staffMember={staffMember} />
     </div>

@@ -19,7 +19,8 @@ export default function NewStaffPage() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Nuevo Colaborador</h1>
         <p className="text-muted-foreground mt-2">
-          Completa los datos de identificación, información laboral y salarial para registrar un nuevo colaborador en la empresa.
+          Completa los datos de identificación, información laboral y salarial para registrar un
+          nuevo colaborador en la empresa.
         </p>
       </div>
 

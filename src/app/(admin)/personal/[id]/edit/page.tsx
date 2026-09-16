@@ -52,12 +52,8 @@ export default async function EditStaffPage({ params }: PageProps) {
   // Convert API data to form default values
   const defaultValues = {
     ...staffMember,
-    birthDate: staffMember.birthDate
-      ? String(staffMember.birthDate).split("T")[0]
-      : undefined,
-    hireDate: staffMember.hireDate
-      ? String(staffMember.hireDate).split("T")[0]
-      : "",
+    birthDate: staffMember.birthDate ? String(staffMember.birthDate).split("T")[0] : undefined,
+    hireDate: staffMember.hireDate ? String(staffMember.hireDate).split("T")[0] : "",
     terminationDate: staffMember.terminationDate
       ? String(staffMember.terminationDate).split("T")[0]
       : undefined,

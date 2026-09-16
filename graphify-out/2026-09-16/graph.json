@@ -48342,7 +48342,7 @@
       "file_type": "code",
       "norm_label": "sidebarmenusub",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L660"
+      "source_location": "L658"
     },
     {
       "id": "src_components_ui_sidebar_sidebarmenusubbutton",
@@ -48353,7 +48353,7 @@
       "file_type": "code",
       "norm_label": "sidebarmenusubbutton",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L681"
+      "source_location": "L679"
     },
     {
       "id": "src_components_ui_sidebar_sidebarmenusubitem",
@@ -48364,7 +48364,7 @@
       "file_type": "code",
       "norm_label": "sidebarmenusubitem",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L676"
+      "source_location": "L674"
     },
     {
       "id": "src_components_ui_sidebar_sidebarprovider",
@@ -55149,7 +55149,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/(admin)/clientes/_components/EstablishmentForm.tsx",
-      "source_location": "L252",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -58425,7 +58425,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L642",
+      "source_location": "L640",
       "weight": 1.0
     },
     {
@@ -58437,7 +58437,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L665",
+      "source_location": "L663",
       "weight": 1.0
     },
     {
@@ -58449,7 +58449,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L697",
+      "source_location": "L695",
       "weight": 1.0
     },
     {
@@ -125093,7 +125093,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L660",
+      "source_location": "L658",
       "weight": 1.0
     },
     {
@@ -125104,7 +125104,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L676",
+      "source_location": "L674",
       "weight": 1.0
     },
     {
@@ -125115,7 +125115,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/ui/sidebar.tsx",
-      "source_location": "L681",
+      "source_location": "L679",
       "weight": 1.0
     },
     {
@@ -131874,5 +131874,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "cc7f4517cec7a888ce57e92178a211016ea281f0"
+  "built_at_commit": "a014984c64721176713b5f51f173bd3b92b8fc87"
 }

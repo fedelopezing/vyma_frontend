@@ -26,16 +26,12 @@ export async function createContract(
   try {
     const formData = objectToFormData(validated.data, { exclude: ["removeFile"] });
 
-    await api.post(
-      `/clients/${clientId}/establishments/${establishmentId}/contracts`,
-      formData,
-      {
-        headers: {
-          ...headers,
-          "Content-Type": "multipart/form-data",
-        },
+    await api.post(`/clients/${clientId}/establishments/${establishmentId}/contracts`, formData, {
+      headers: {
+        ...headers,
+        "Content-Type": "multipart/form-data",
       },
-    );
+    });
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
     return { success: true, data: undefined };
   } catch (error) {

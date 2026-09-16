@@ -11,10 +11,12 @@
 ## 1. Resumen Ejecutivo
 
 ### 1.1 Contexto y Motivación
-Tras la adopción de Geoapify como proveedor de geocodificación (RFC-019), el sistema ahora expone un esquema de dirección rico y desglosado (`addressLine1`, `city`, `state`, `lat`, `lon`, etc.). 
+
+Tras la adopción de Geoapify como proveedor de geocodificación (RFC-019), el sistema ahora expone un esquema de dirección rico y desglosado (`addressLine1`, `city`, `state`, `lat`, `lon`, etc.).
 Actualmente, las entidades de negocio (`Client`, `StaffMember`, `Establishment`, `Profile` y `Member`) almacenan direcciones de forma plana e inconsistente (por ejemplo, `Client` utiliza `fiscalDepartment` y `fiscalLocality`, mientras que `Member` solo tiene `address`, `city` y `country`).
 
 ### 1.2 Objetivos del Cambio
+
 1. **Estandarización Absoluta:** Unificar el modelo de direcciones en toda la plataforma utilizando exactamente los campos provistos por el autocompletado de Geoapify.
 2. **Principio DRY (Don't Repeat Yourself):** Utilizar una **Entidad Embebida de TypeORM** (`@Column(() => Address)`) para inyectar este bloque de datos de manera limpia en cualquier entidad que lo requiera.
 3. **Geolocalización Universal:** Expandir el soporte de coordenadas geográficas (`latitude`, `longitude`) a todas las entidades relevantes de la plataforma, haciéndolo 100% opcional (nullable).
@@ -25,16 +27,19 @@ Actualmente, las entidades de negocio (`Client`, `StaffMember`, `Establishment`,
 ## 2. Arquitectura de la Solución
 
 ### 2.1 Entidad Embebida (`Address`)
+
 Se creará una clase embebida compartida que contendrá las definiciones de columna TypeORM. Al usar `@Column(() => Address)`, TypeORM creará las columnas en la tabla padre (ej. `client_city`, `client_lat`, etc. o directamente los nombres definidos con el prefijo predeterminado o vacío). Para mantener los nombres de columna limpios en DB, configuraremos el prefijo del embebido.
 
 Ubicación sugerida: `src/places/entities/address.embedded.ts`
 
 ### 2.2 Entidades Afectadas
+
 Se modificarán las siguientes entidades para reemplazar sus campos de dirección nativos por la entidad embebida:
+
 - `Client` (`src/clients/entities/client.entity.ts`)
 - `Establishment` (`src/clients/entities/establishment.entity.ts`)
 - `StaffMember` (`src/staff/entities/staff-member.entity.ts`)
-- `Profile` (`src/profiles/entities/profile.entity.ts`) — *Adicionalmente se estandariza su PK a UUID y sus timestamps a `timestamptz` (cumpliendo con la CONSTITUTION.md y DBA Checklist)*
+- `Profile` (`src/profiles/entities/profile.entity.ts`) — _Adicionalmente se estandariza su PK a UUID y sus timestamps a `timestamptz` (cumpliendo con la CONSTITUTION.md y DBA Checklist)_
 - `Member` (`src/members/entities/member.entity.ts`)
 
 ---
@@ -45,46 +50,46 @@ Se modificarán las siguientes entidades para reemplazar sus campos de direcció
 
 ```typescript
 // src/places/entities/address.embedded.ts
-import { Column } from 'typeorm';
+import { Column } from "typeorm";
 
 export class AddressEmbedded {
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: "varchar", length: 255, nullable: true })
   displayName: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: "varchar", length: 255, nullable: true })
   addressLine1: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: "varchar", length: 255, nullable: true })
   addressLine2: string | null;
 
-  @Column({ type: 'varchar', length: 150, nullable: true })
+  @Column({ type: "varchar", length: 150, nullable: true })
   street: string | null;
 
-  @Column({ type: 'varchar', length: 20, nullable: true })
+  @Column({ type: "varchar", length: 20, nullable: true })
   housenumber: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: "varchar", length: 100, nullable: true })
   district: string | null; // Barrio
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: "varchar", length: 100, nullable: true })
   city: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: "varchar", length: 100, nullable: true })
   state: string | null; // Departamento
 
-  @Column({ type: 'varchar', length: 20, nullable: true })
+  @Column({ type: "varchar", length: 20, nullable: true })
   postcode: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: "varchar", length: 100, nullable: true })
   country: string | null;
 
-  @Column({ type: 'decimal', precision: 10, scale: 7, nullable: true })
+  @Column({ type: "decimal", precision: 10, scale: 7, nullable: true })
   latitude: number | null;
 
-  @Column({ type: 'decimal', precision: 10, scale: 7, nullable: true })
+  @Column({ type: "decimal", precision: 10, scale: 7, nullable: true })
   longitude: number | null;
 
-  @Column({ type: 'varchar', length: 50, nullable: true })
+  @Column({ type: "varchar", length: 50, nullable: true })
   resultType: string | null; // e.g. 'street', 'city', 'amenity'
 }
 ```
@@ -101,6 +106,7 @@ import { AddressEmbedded } from '../../places/entities/address.embedded';
 @Column(() => AddressEmbedded, { prefix: 'address' })
 address: AddressEmbedded;
 ```
+
 > El uso de `{ prefix: 'address' }` asegurará que las columnas en DB se nombren como `address_city`, `address_latitude`, etc., evitando colisiones.
 
 ---
@@ -113,7 +119,7 @@ Para no romper radicalmente los contratos, en los DTOs de `CreateClientDto`, `Cr
 
 ```typescript
 // src/places/dto/address.dto.ts
-import { IsOptional, IsString, IsNumber } from 'class-validator';
+import { IsOptional, IsString, IsNumber } from "class-validator";
 
 export class AddressDto {
   @IsOptional() @IsString() displayName?: string;
@@ -125,6 +131,7 @@ export class AddressDto {
 ```
 
 Luego en los DTOs que lo requieran:
+
 ```typescript
 import { Type } from 'class-transformer';
 import { ValidateNested, IsOptional } from 'class-validator';
@@ -140,25 +147,30 @@ address?: AddressDto;
 ## 5. Plan de Implementación Atómico
 
 ### Tarea 1: Creación de Artefactos Base
+
 - [x] Crear clase `src/places/entities/address.embedded.ts`.
 - [x] Crear `src/places/dto/address.dto.ts` y exportarlo en el barrel `index.ts`.
 
 ### Tarea 2: Refactor de la Entidad Client
+
 - [x] Eliminar campos `fiscalDepartment`, `fiscalDistrict`, `fiscalLocality`, `fiscalNeighborhood`, `fiscalAddress`.
 - [x] Inyectar `@Column(() => AddressEmbedded, { prefix: 'fiscal_address' }) fiscalAddress: AddressEmbedded;`.
 - [x] Actualizar DTOs relacionados a Client (`create-client.dto.ts`, `client-response.dto.ts`).
 
 ### Tarea 3: Refactor de la Entidad Establishment
+
 - [x] Eliminar campos `address`, `latitude`, `longitude`.
 - [x] Inyectar `@Column(() => AddressEmbedded, { prefix: 'address' }) address: AddressEmbedded;`.
 - [x] Actualizar DTOs relacionados a Establishment (`create-establishment.dto.ts`, `establishment-response.dto.ts`).
 
 ### Tarea 4: Refactor de la Entidad StaffMember
+
 - [x] Eliminar campo `address`.
 - [x] Inyectar `@Column(() => AddressEmbedded, { prefix: 'address' }) address: AddressEmbedded;`.
 - [x] Actualizar DTOs y mapeos relacionados a StaffMember (`create-staff-member.dto.ts`, `staff-member-response.dto.ts`, `staff.repository.ts`).
 
 ### Tarea 5: Refactor de la Entidad Profile
+
 - [x] Eliminar campos `address`, `city`.
 - [x] Inyectar `@Column(() => AddressEmbedded, { prefix: 'address' }) address: AddressEmbedded;`.
 - [x] Migrar PK de `Profile` a UUID (`@PrimaryGeneratedColumn('uuid') id: string;`).
@@ -167,11 +179,13 @@ address?: AddressDto;
 - [x] Actualizar columna FK `profileId` en `CreateSchedulesTable` a tipo `uuid`.
 
 ### Tarea 6: Refactor de la Entidad Member
+
 - [x] Eliminar campos `address`, `city`, `country`.
 - [x] Inyectar `@Column(() => AddressEmbedded, { prefix: 'address' }) address: AddressEmbedded;`.
 - [x] Actualizar mapeos DTOs (`member-response.dto.ts`, `members.repository.ts`, `seed.repository.ts`) y fixtures de tests.
 
 ### Tarea 7: Modificación de Migraciones Iniciales (Sin ALTER TABLE)
+
 - [x] `1750000000009-CreateProfilesTable.ts`: Definición nativa con `uuid`, `timestamptz` y las 13 columnas de `AddressEmbedded`.
 - [x] `1750000000014-CreateSchedulesTable.ts`: Columna `profileId` nativa como `uuid`.
 - [x] `1750000000013-CreateMembersTable.ts`: Reemplazar `address`, `city`, `country` por las 13 columnas de `AddressEmbedded`.
@@ -179,6 +193,7 @@ address?: AddressDto;
 - [x] `1785788594828-CreateClientsModule.ts`: Columnas de `AddressEmbedded` en `clients` (prefix `fiscalAddress`) y `establishments` (prefix `address`).
 
 ### Tarea 8: Pruebas Unitarias e Integridad
+
 - [x] Corregir tests rotos por el cambio de esquemas y tipos de datos.
 - [x] Compilación limpia (`npm run build`).
 - [x] Ejecutar linting (`npm run lint`).
