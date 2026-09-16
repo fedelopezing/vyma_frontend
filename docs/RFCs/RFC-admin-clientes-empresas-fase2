@@ -1,0 +1,138 @@
+# Plan: 3 mejoras UX — Módulo de Clientes
+
+---
+
+## 1. "Usar dirección del cliente" en EstablishmentForm
+
+### Contexto
+El usuario ya completó `fiscalAddress` al crear el cliente. Al agregar el primer establecimiento (sede central), tiene que volver a escribir la misma dirección y marcarla como `isHeadquarters` manualmente.
+
+### Solución propuesta
+Un **banner informativo inteligente** que aparece en `EstablishmentForm` cuando el formulario recibe la dirección fiscal del cliente como prop (pasada desde la pantalla del detalle del cliente). El banner muestra:
+
+```
+📍 Este cliente tiene registrada la dirección:
+   "Av. Mariscal López 1234, Asunción"
+[Usar esta dirección y marcar como Casa Matriz]
+```
+
+Al hacer click → auto-rellena `address` (con el `fiscalAddress` del cliente) y activa `isHeadquarters: true`.
+
+### Cambios
+
+#### [MODIFY] [`EstablishmentForm.tsx`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/clientes/_components/EstablishmentForm.tsx)
+- Agregar prop opcional: `clientFiscalAddress?: string`
+- Mostrar un banner tipo `Alert` con ícono `MapPin` si `clientFiscalAddress` está definido
+- Botón que ejecuta:
+  ```ts
+  form.setValue("address", clientFiscalAddress);
+  form.setValue("isHeadquarters", true);
+  ```
+
+#### [MODIFY] Página de establecimientos (donde se renderiza `EstablishmentForm`)
+- Pasar `clientFiscalAddress={client.fiscalAddress}` desde el server component que ya tiene los datos del cliente.
+
+---
+
+## 2. Mapa OSM interactivo — Geocerca Fase 2
+
+### Solución propuesta
+Reemplazar los campos numéricos de `Latitud` y `Longitud` por un **mapa Leaflet interactivo** con:
+- Marcador draggable para seleccionar la posición
+- Círculo visual del radio de geocerca (ajustable con el slider ya existente)
+- Auto-centrado en Paraguay (`-25.28, -57.63`) si no hay coordenadas previas
+- Cuando el `PlacesAutocomplete` ya tiene coordenadas (via `onSelect`), el mapa se centra en ese punto automáticamente
+- Mantener los campos numéricos de lat/lon visibles pero en modo solo-lectura debajo del mapa para referencia y edición precisa
+
+### Librería
+**`leaflet` + `react-leaflet`** — gratuitas, sin API key, compatibles con OSM tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+
+> [!IMPORTANT]
+> Leaflet requiere `dynamic import` con `{ ssr: false }` en Next.js 15 porque usa `window` directamente. El componente mapa DEBE ser lazy-loaded.
+
+### Archivos nuevos
+
+#### [NEW] [`OsmMap.tsx`](file:///c:/Users/fedel/Next/vyma_frontend/src/components/ui/osm-map/OsmMap.tsx)
+```
+src/components/ui/osm-map/
+  ├── OsmMap.tsx          ← componente Leaflet (use client)
+  └── index.ts            ← barrel export
+```
+
+Props:
+```ts
+interface OsmMapProps {
+  lat?: number;
+  lon?: number;
+  radiusMeters?: number;
+  onLocationChange: (lat: number, lon: number) => void;
+}
+```
+
+#### [MODIFY] [`EstablishmentForm.tsx`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/clientes/_components/EstablishmentForm.tsx)
+- `dynamic(() => import("@/components/ui/osm-map/OsmMap"), { ssr: false })`
+- Reemplazar la sección "Geocerca (Opcional - Fase 1)" por el mapa + slider de radio
+- Los campos lat/lon numéricos pasan a ser inputs de solo referencia debajo del mapa
+
+---
+
+## 3. Redirect al perfil del cliente tras crearlo
+
+### Contexto
+En [`use-client-form.ts`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/clientes/_hooks/use-client-form.ts) línea 206, el `onSubmit` hace:
+```ts
+router.push("/clientes");  // ← redirige a la lista
+```
+
+La acción [`createClient`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/clientes/_actions/create-client.ts) ya retorna `{ success: true, data: res.data }` donde `res.data` contiene el `id` del cliente recién creado.
+
+### Solución
+Cambiar el redirect para que tras crear redirija a `/clientes/{id}`:
+
+```ts
+// use-client-form.ts  línea 202-207
+if (result.success) {
+  toast.success("Cliente creado correctamente");
+  if (!initialData && result.data?.id) {
+    router.push(`/clientes/${result.data.id}`);  // ← nuevo
+  } else {
+    router.push("/clientes");
+  }
+}
+```
+
+#### [MODIFY] [`use-client-form.ts`](file:///c:/Users/fedel/Next/vyma_frontend/src/app/(admin)/clientes/_hooks/use-client-form.ts)
+- Solo 2 líneas de cambio en `onSubmit`
+- No rompe el flujo de edición (sigue redirigiendo a la lista cuando `initialData` existe)
+
+---
+
+## Resumen de archivos
+
+| Acción | Archivo | Impacto |
+|---|---|---|
+| MODIFY | `EstablishmentForm.tsx` | Banner + mapa OSM |
+| MODIFY | `use-client-form.ts` | Redirect al perfil |
+| NEW | `src/components/ui/osm-map/OsmMap.tsx` | Mapa interactivo |
+| NEW | `src/components/ui/osm-map/index.ts` | Barrel export |
+| INSTALL | `leaflet` + `react-leaflet` + `@types/leaflet` | Dependencia mapa |
+| MODIFY | Página que renderiza `EstablishmentForm` | Pasar `clientFiscalAddress` |
+
+---
+
+## Open Questions
+
+> [!IMPORTANT]
+> **Mejora 2 — Mapa OSM:** ¿Lo implementamos en el formulario de nuevo establecimiento solamente o también en el de **edición** del establecimiento? (El de edición está en `/clientes/[id]/establecimientos/[estId]/edit`)
+
+> [!NOTE]
+> **Mejora 1 — Banner dirección**: La dirección del cliente está disponible en la pantalla `/clientes/[id]` que renderiza el `EstablishmentForm`. ¿Confirmas que en ese contexto siempre se tiene acceso al `client.fiscalAddress`?
+
+## Plan de verificación
+
+1. Crear cliente → redirige a `/clientes/{id}` ✓
+2. En detalle de cliente → crear establecimiento → aparece banner con dirección fiscal ✓
+3. Click en banner → address se rellena y `isHeadquarters: true` se activa ✓
+4. Mapa OSM carga correctamente → marcador draggable → lat/lon actualizan ✓
+5. PlacesAutocomplete selecciona lugar → mapa navega automáticamente ✓
+6. TypeScript sin errores (`tsc --noEmit`) ✓

@@ -54,6 +54,7 @@ src/
 Para mantener el enrutamiento limpio y escalable, las páginas y módulos se organizan de forma autocontenida usando **carpetas privadas** (prefijo `_`) para co-localizar el código que no debe ser expuesto como ruta pública.
 
 ### Estructura de ejemplo para un módulo (`dashboard` o `noticias`)
+
 ```
 src/app/dashboard/
 ├── layout.tsx             # Layout del módulo
@@ -86,6 +87,7 @@ src/app/dashboard/
 ## 4. Convenciones de Nombres y Estilo de Código
 
 ### 4.1. Nombres de Archivos y Carpetas
+
 - **Carpetas de Rutas:** Siempre en minúsculas y usando `kebab-case` para rutas compuestas (ej. `app/admin-settings/page.tsx`).
 - **Carpetas Privadas:** Prefijadas con guion bajo (`_components`, `_actions`, `_hooks`, etc.) para excluirlas del ruteo.
 - **Componentes React:** `PascalCase` (ej. `StatCard.tsx`, `SidebarWrapper.tsx`).
@@ -93,6 +95,7 @@ src/app/dashboard/
 - **Archivos de Lógica/Servicios/Acciones:** `camelCase` o `kebab-case` según el contexto (ej. `axios.ts`, `auth.actions.ts`).
 
 ### 4.2. Tipado y TypeScript
+
 - Evitar el uso de `any` a toda costa. Definir interfaces o tipos explícitos para respuestas de APIs, payloads y estados.
 - Los esquemas Zod deben llevar el sufijo `Schema` (ej. `LoginSchema`) y sus tipos inferidos el sufijo `FormData` o `Type` (ej. `LoginFormData = z.infer<typeof LoginSchema>`).
 - Exportar los tipos comunes y del negocio a través de `@core` o desde la carpeta `types` correspondiente.
@@ -105,7 +108,7 @@ Para maximizar el rendimiento y el SEO de la aplicación, seguimos un enfoque h�
 
 1. **RSC por defecto:** Todas las páginas (`page.tsx`) y layouts (`layout.tsx`) deben ser Server Components. No deben incluir `'use client'` a menos que sea estrictamente inevitable.
 2. **Data Fetching inicial:** Debe realizarse directamente en los RSC (por ejemplo, llamando a funciones de servidor o APIs externas) para evitar cascadas de carga en el cliente.
-3. **Límites de Client Components:** Se añade `'use client'` únicamente a los componentes hoja (*leaf components*) que requieran:
+3. **Límites de Client Components:** Se añade `'use client'` únicamente a los componentes hoja (_leaf components_) que requieran:
    - Estado local de React (`useState`, `useReducer`).
    - Efectos colaterales (`useEffect`, `useLayoutEffect`).
    - APIs exclusivas del navegador (ej. `window`, `localStorage`, etc.).
@@ -120,46 +123,55 @@ Para maximizar el rendimiento y el SEO de la aplicación, seguimos un enfoque h�
 Next.js 15 introduce APIs asíncronas para el manejo de parámetros y contextos de solicitud. Se deben seguir las siguientes reglas:
 
 ### 6.1. Params y SearchParams Asíncronos
+
 Tanto `params` como `searchParams` en páginas, layouts y controladores de ruta son **Promesas** y deben ser esperados antes de leer sus propiedades.
 
-*Ejemplo en Server Component / Page:*
+_Ejemplo en Server Component / Page:_
+
 ```tsx
 type Props = {
-  params: Promise<{ slug: string }>
-  searchParams: Promise<{ query?: string }>
-}
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ query?: string }>;
+};
 
 export default async function Page({ params, searchParams }: Props) {
-  const { slug } = await params
-  const { query } = await searchParams
-  
-  return <div>Post: {slug} - Query: {query}</div>
+  const { slug } = await params;
+  const { query } = await searchParams;
+
+  return (
+    <div>
+      Post: {slug} - Query: {query}
+    </div>
+  );
 }
 ```
 
-*Ejemplo en Componente Síncrono (Cliente) usando `use` de React:*
-```tsx
-import { use } from 'react'
+_Ejemplo en Componente Síncrono (Cliente) usando `use` de React:_
 
-type Props = { params: Promise<{ id: string }> }
+```tsx
+import { use } from "react";
+
+type Props = { params: Promise<{ id: string }> };
 
 export default function DetailComponent({ params }: Props) {
-  const { id } = use(params) // Desenvuelve la promesa síncronamente en el cliente
-  return <div>ID: {id}</div>
+  const { id } = use(params); // Desenvuelve la promesa síncronamente en el cliente
+  return <div>ID: {id}</div>;
 }
 ```
 
 ### 6.2. Headers y Cookies Asíncronas
+
 Las funciones `cookies()` y `headers()` de `next/headers` deben ser esperadas asíncronamente:
+
 ```tsx
-import { cookies, headers } from 'next/headers'
+import { cookies, headers } from "next/headers";
 
 export default async function ServerComponent() {
-  const cookieStore = await cookies()
-  const headersList = await headers()
+  const cookieStore = await cookies();
+  const headersList = await headers();
 
-  const token = cookieStore.get('token')
-  const userAgent = headersList.get('user-agent')
+  const token = cookieStore.get("token");
+  const userAgent = headersList.get("user-agent");
 }
 ```
 
@@ -168,28 +180,32 @@ export default async function ServerComponent() {
 ## 7. Estrategia de Data Fetching y Mutaciones
 
 ### 7.1. Lectura de Datos (GET)
+
 - **RSC (Recomendado para carga inicial):** Realizar la llamada HTTP/API directamente en el Server Component y pasar los datos a los componentes hijos.
 - **Client Components (React Query):** Para interactividad en cliente, filtros en tiempo real, recargas o estados de carga locales, usar React Query envolviendo los servicios de `@core`.
 
-*Ejemplo de hook de React Query:*
+_Ejemplo de hook de React Query:_
+
 ```tsx
-import { useQuery } from "@tanstack/react-query"
-import { getServices, Service } from "@/@core"
+import { useQuery } from "@tanstack/react-query";
+import { getServices, Service } from "@/@core";
 
 export const useServices = (searchTerm: string) => {
   return useQuery<Service[]>({
     queryKey: ["services", searchTerm],
     queryFn: () => getServices(searchTerm),
     staleTime: 5000, // Datos frescos por 5 segundos
-  })
-}
+  });
+};
 ```
 
 ### 7.2. Mutaciones (POST, PUT, DELETE)
+
 - Toda mutación de datos desde formularios o interacción del usuario debe pasar por **Server Actions** localizados en `_actions/` del módulo o de manera global en `@core/actions`.
 - Esto asegura la seguridad, consistencia y permite usar herramientas nativas de React para transiciones y estados pendientes (`useTransition`, `useActionState`).
 
 ### 7.3. Cliente HTTP (Axios)
+
 - Usar la instancia exportada de `@/lib` (`api`) para realizar peticiones al backend.
 - El cliente tiene configurada la `baseURL` en base a la variable `NEXT_PUBLIC_API_URL`.
 - Cuenta con un interceptor automático que inyecta la cabecera `Authorization` obteniendo el token de sesión de NextAuth (`/api/auth/session`), excepto para rutas públicas (`/login`, `/register`).
@@ -200,38 +216,43 @@ export const useServices = (searchTerm: string) => {
 ## 8. Manejo de Errores y Alertas
 
 ### 8.1. Pantallas de Error Estructuradas
+
 - **`error.tsx`:** Debe ser un Client Component colocado a nivel de módulo o de ruta para capturar errores de renderizado o fallos inesperados en esa sección. Debe proveer un botón para reintentar la acción llamando a `reset()`.
 - **`global-error.tsx`:** Ubicado en la raíz (`src/app/global-error.tsx`). Debe definir las etiquetas base `<html>` y `<body>`, ya que reemplaza al layout de la aplicación en caso de fallos críticos.
 - **`not-found.tsx`:** Pantalla personalizada para errores 404. Se dispara automáticamente al invocar `notFound()` desde `next/navigation`.
 
 ### 8.2. Alertas Visuales (Toastify)
+
 - Utilizar `react-toastify` para notificaciones rápidas de éxito o error tras acciones del usuario.
 - Evitar alertas del navegador (`alert()`).
 
 ### 8.3. Gotcha Crítico: APIs de Navegación de Next.js en bloques `try-catch`
+
 Las APIs de navegación de Next.js (como `redirect()`, `permanentRedirect()`, `notFound()`, `forbidden()`, `unauthorized()`) funcionan lanzando errores internos especiales de Next.js.
 **NUNCA** debemos capturar estos errores de forma genérica en un bloque `try-catch` sin relanzarlos, o de lo contrario la navegación fallará.
 
-*Ejemplo Incorrecto:*
+_Ejemplo Incorrecto:_
+
 ```tsx
 try {
   // lógica...
-  redirect('/dashboard') // Lanza un error interno de redirección
+  redirect("/dashboard"); // Lanza un error interno de redirección
 } catch (error) {
-  return { error: "Hubo un error" } // Captura el error de redirección y evita que Next.js navegue
+  return { error: "Hubo un error" }; // Captura el error de redirección y evita que Next.js navegue
 }
 ```
 
-*Ejemplo Correcto:*
+_Ejemplo Correcto:_
+
 ```tsx
-import { unstable_rethrow } from 'next/navigation'
+import { unstable_rethrow } from "next/navigation";
 
 try {
   // lógica...
-  redirect('/dashboard')
+  redirect("/dashboard");
 } catch (error) {
-  unstable_rethrow(error) // Deja pasar los errores de redirección de Next.js
-  return { error: "Hubo un error real en la mutación" }
+  unstable_rethrow(error); // Deja pasar los errores de redirección de Next.js
+  return { error: "Hubo un error real en la mutación" };
 }
 ```
 

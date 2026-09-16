@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Search, X, SlidersHorizontal, CalendarDays } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   Select,
   SelectContent,
@@ -34,14 +35,16 @@ interface NewsFiltersBarProps {
 
 export function NewsFiltersBar({ filters, onChange, onReset, isLoading }: NewsFiltersBarProps) {
   const currentQuery = filters.q ?? filters.search ?? "";
+  const [prevQuery, setPrevQuery] = useState(currentQuery);
   const [localSearch, setLocalSearch] = useState(currentQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showDateFilters, setShowDateFilters] = useState(!!(filters.dateFrom || filters.dateTo));
 
-  // Sync external reset
-  useEffect(() => {
-    setLocalSearch(filters.q ?? filters.search ?? "");
-  }, [filters.q, filters.search]);
+  // Sync external reset during render
+  if (prevQuery !== currentQuery) {
+    setPrevQuery(currentQuery);
+    setLocalSearch(currentQuery);
+  }
 
   const handleSearchChange = (value: string) => {
     setLocalSearch(value);
@@ -163,24 +166,24 @@ export function NewsFiltersBar({ filters, onChange, onReset, isLoading }: NewsFi
             <label className="text-xs text-muted-foreground whitespace-nowrap font-medium">
               Desde
             </label>
-            <Input
-              type="date"
+            <DatePicker
               value={filters.dateFrom ?? ""}
-              onChange={(e) => onChange({ dateFrom: e.target.value, page: 1 })}
+              onChange={(val) => onChange({ dateFrom: val || undefined, page: 1 })}
               className="h-9 text-sm"
               disabled={isLoading}
+              placeholder="Desde"
             />
           </div>
           <div className="flex items-center gap-2 flex-1">
             <label className="text-xs text-muted-foreground whitespace-nowrap font-medium">
               Hasta
             </label>
-            <Input
-              type="date"
+            <DatePicker
               value={filters.dateTo ?? ""}
-              onChange={(e) => onChange({ dateTo: e.target.value, page: 1 })}
+              onChange={(val) => onChange({ dateTo: val || undefined, page: 1 })}
               className="h-9 text-sm"
               disabled={isLoading}
+              placeholder="Hasta"
             />
           </div>
         </div>

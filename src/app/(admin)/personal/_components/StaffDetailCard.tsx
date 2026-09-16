@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { StaffMember } from "@/@core";
 import { StaffStatusBadge } from "./StaffStatusBadge";
 import { StaffStatusDialog } from "./StaffStatusDialog";
 import { DeleteStaffDialog } from "./DeleteStaffDialog";
 import { StaffDocumentList } from "./StaffDocumentList";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { formatCurrency, formatDate, getInitials } from "@/lib";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { formatCurrency, formatDate, getInitials, capitalize } from "@/lib";
 import {
   formatNationalId,
   formatGender,
@@ -23,68 +26,137 @@ import {
   User,
   Briefcase,
   BadgeDollarSign,
-  FileText,
   IdCard,
   MapPin,
+  Mail,
+  Phone,
   MessageCircle,
+  Calendar,
+  Building,
+  CreditCard,
+  ShieldCheck,
 } from "lucide-react";
-import Link from "next/link";
 
 interface Props {
   staffMember: StaffMember;
 }
 
 export function StaffDetailCard({ staffMember }: Props) {
-  const fullName = `${staffMember.firstName} ${staffMember.lastName}`;
+  const fullName = capitalize(`${staffMember.firstName} ${staffMember.lastName}`);
+
+  const addressObj =
+    typeof staffMember.address === "object" && staffMember.address ? staffMember.address : null;
+
+  // Dirección segura para renderizar texto completo
+  const addressText = addressObj
+    ? addressObj.displayName ||
+      [
+        addressObj.addressLine1 || addressObj.street,
+        addressObj.district,
+        addressObj.city,
+        addressObj.state,
+      ]
+        .filter(Boolean)
+        .join(", ") ||
+      "-"
+    : typeof staffMember.address === "string" && staffMember.address
+      ? staffMember.address
+      : "-";
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {/* Columna Izquierda: Perfil Básico */}
-      <div className="md:col-span-1 space-y-6">
-        <div className="bg-card border border-border/60 rounded-xl p-6 flex flex-col items-center text-center space-y-4 shadow-2xs">
-          <Avatar className="h-24 w-24 ring-2 ring-primary/20 bg-primary/10">
-            <AvatarFallback className="text-2xl bg-primary/10 text-primary font-bold">
-              {getInitials(staffMember.firstName, staffMember.lastName)}
-            </AvatarFallback>
-          </Avatar>
-          <div className="space-y-1">
-            <h2 className="text-xl font-bold text-foreground">{fullName}</h2>
-            <p className="text-sm text-muted-foreground font-medium">{staffMember.position}</p>
-          </div>
-          <StaffStatusBadge status={staffMember.status} />
+    <div className="space-y-6">
+      {/* ── CARD 1: Ficha Principal (Identidad + Acciones + Domicilio Particular) ── */}
+      <Card className="border-border/60 shadow-xs">
+        <CardContent className="p-6 space-y-6">
+          {/* Cabecera de Identidad y Acciones Principales */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-start gap-4 min-w-0 flex-1">
+              <Avatar className="h-14 w-14 shrink-0 bg-primary/10 border border-primary/20">
+                <AvatarFallback className="text-xl bg-primary/10 text-primary font-bold">
+                  {getInitials(staffMember.firstName, staffMember.lastName)}
+                </AvatarFallback>
+              </Avatar>
 
-          <div className="w-full pt-4 space-y-2.5 border-t border-border/50 text-xs">
-            <div className="flex justify-between items-center">
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <IdCard className="h-3.5 w-3.5 text-muted-foreground/70" />
-                Cédula (CI):
-              </span>
-              <span className="font-semibold font-mono text-foreground">
-                {formatNationalId(staffMember.nationalId)}
-              </span>
+              <div className="space-y-2 min-w-0 flex-1">
+                <div className="flex items-center flex-wrap gap-2.5">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground break-words min-w-0">
+                    {fullName}
+                  </h1>
+                  <StaffStatusBadge status={staffMember.status} />
+                  <Badge
+                    variant="outline"
+                    className="text-xs font-semibold bg-primary/5 text-primary border-primary/20"
+                  >
+                    {staffMember.position}
+                  </Badge>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground pt-0.5">
+                  <div className="flex gap-1.5 items-center">
+                    <IdCard className="h-3.5 w-3.5 text-muted-foreground/70" />
+                    <span>CI:</span>
+                    <span className="font-semibold font-mono text-foreground">
+                      {formatNationalId(staffMember.nationalId)}
+                    </span>
+                  </div>
+
+                  <div className="flex gap-1.5 items-center">
+                    <User className="h-3.5 w-3.5 text-muted-foreground/70" />
+                    <span>Género:</span>
+                    <span className="font-medium text-foreground">
+                      {formatGender(staffMember.gender)}
+                    </span>
+                  </div>
+
+                  {staffMember.birthDate && (
+                    <div className="flex gap-1.5 items-center">
+                      <Calendar className="h-3.5 w-3.5 text-muted-foreground/70" />
+                      <span>Nacimiento:</span>
+                      <span className="font-medium text-foreground">
+                        {formatDate(staffMember.birthDate)}
+                      </span>
+                    </div>
+                  )}
+
+                  {staffMember.phone && (
+                    <div className="flex gap-1.5 items-center">
+                      <Phone className="h-3.5 w-3.5 text-muted-foreground/70" />
+                      <span>Teléfono:</span>
+                      <a
+                        href={getWhatsAppLink(staffMember.phone) ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-foreground hover:text-emerald-500 transition-colors"
+                        title="Abrir en WhatsApp"
+                      >
+                        <span>{staffMember.phone}</span>
+                        <MessageCircle className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                      </a>
+                    </div>
+                  )}
+
+                  {staffMember.email && (
+                    <div className="flex gap-1.5 items-center min-w-0">
+                      <Mail className="h-3.5 w-3.5 text-muted-foreground/70" />
+                      <span>Email:</span>
+                      <span className="font-medium text-foreground break-all">
+                        {staffMember.email}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-muted-foreground flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-muted-foreground/70" />
-                Sucursal:
-              </span>
-              <span className="font-medium text-foreground">
-                {staffMember.assignedLocation || "-"}
-              </span>
-            </div>
-          </div>
 
-          <div className="w-full flex flex-col gap-2.5 pt-4 border-t border-border/50">
-            {/* Acción Principal */}
-            <Link href={`/personal/${staffMember.id}/edit`} className="w-full">
-              <Button className="w-full justify-center font-semibold gap-2 shadow-2xs transition-all duration-200 hover:shadow-xs">
-                <Pencil className="h-4 w-4" />
-                Editar Legajo
-              </Button>
-            </Link>
+            {/* Acciones */}
+            <div className="flex items-center gap-2.5 shrink-0 self-start lg:self-center flex-wrap">
+              <Link href={`/personal/${staffMember.id}/edit`}>
+                <Button size="sm" className="font-semibold gap-1.5 text-xs h-9 shadow-xs">
+                  <Pencil className="h-4 w-4" />
+                  Editar Legajo
+                </Button>
+              </Link>
 
-            {/* Acciones Secundarias */}
-            <div className="grid grid-cols-2 gap-2 w-full">
               <StaffStatusDialog
                 staffId={staffMember.id}
                 currentStatus={staffMember.status}
@@ -93,13 +165,14 @@ export function StaffDetailCard({ staffMember }: Props) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full justify-center gap-1.5 font-medium text-xs h-9 transition-colors"
+                    className="gap-1.5 font-medium text-xs h-9 transition-colors"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
-                    Estado
+                    Cambiar Estado
                   </Button>
                 }
               />
+
               <DeleteStaffDialog
                 staffId={staffMember.id}
                 staffName={fullName}
@@ -107,170 +180,177 @@ export function StaffDetailCard({ staffMember }: Props) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full justify-center gap-1.5 font-medium text-xs h-9 text-muted-foreground hover:text-destructive hover:bg-destructive/10 hover:border-destructive/30 transition-all duration-200"
+                    className="gap-1.5 font-medium text-xs h-9 border-red-500/50 text-red-500 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500 transition-all duration-200"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5 text-red-500" />
                     Eliminar
                   </Button>
                 }
               />
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Columna Derecha: Detalles (Tabs) */}
-      <div className="md:col-span-2">
-        <Tabs defaultValue="personales" className="w-full">
-          <TabsList className="w-full justify-start border-b border-border/50 rounded-none h-12 bg-transparent p-0 gap-1">
-            <TabsTrigger
-              value="personales"
-              className="gap-2 data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none h-full px-5 font-medium text-xs transition-colors"
-            >
-              <User className="h-3.5 w-3.5" />
-              Datos Personales
-            </TabsTrigger>
-            <TabsTrigger
-              value="laborales"
-              className="gap-2 data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none h-full px-5 font-medium text-xs transition-colors"
-            >
-              <Briefcase className="h-3.5 w-3.5" />
-              Laborales
-            </TabsTrigger>
-            <TabsTrigger
-              value="salario"
-              className="gap-2 data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none h-full px-5 font-medium text-xs transition-colors"
-            >
-              <BadgeDollarSign className="h-3.5 w-3.5" />
-              Salario
-            </TabsTrigger>
-            <TabsTrigger
-              value="documentos"
-              className="gap-2 data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none h-full px-5 font-medium text-xs transition-colors"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Documentos
-            </TabsTrigger>
-          </TabsList>
+          {/* Separador */}
+          <Separator className="bg-border/60" />
 
-          <div className="bg-card border rounded-lg p-6 mt-4">
-            <TabsContent value="personales" className="mt-0 space-y-4">
-              <h3 className="text-lg font-semibold mb-4">Información Personal</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Nombres</p>
-                  <p className="font-medium">{staffMember.firstName}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Apellidos</p>
-                  <p className="font-medium">{staffMember.lastName}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Cédula</p>
-                  <p className="font-medium font-mono">
-                    {formatNationalId(staffMember.nationalId)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Género</p>
-                  <p className="font-medium">{formatGender(staffMember.gender)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Teléfono</p>
-                  {staffMember.phone ? (
-                    <a
-                      href={getWhatsAppLink(staffMember.phone) ?? "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-emerald-400 transition-colors group"
-                      title="Abrir en WhatsApp Web"
-                    >
-                      <span>{staffMember.phone}</span>
-                      <MessageCircle className="h-3.5 w-3.5 text-emerald-500 group-hover:scale-110 transition-transform shrink-0" />
-                    </a>
-                  ) : (
-                    <p className="font-medium text-muted-foreground">-</p>
-                  )}
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <p className="font-medium">{staffMember.email || "-"}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Fecha de Nacimiento</p>
-                  <p className="font-medium">{formatDate(staffMember.birthDate)}</p>
-                </div>
-                <div className="col-span-2">
-                  <p className="text-sm text-muted-foreground">Dirección</p>
-                  <p className="font-medium">{staffMember.address || "-"}</p>
-                </div>
+          {/* Domicilio Particular Registrado */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-primary" />
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Domicilio Particular Registrado
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
+              <div>
+                <p className="text-xs text-muted-foreground mb-0.5">Departamento / Estado</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {addressObj?.state || "-"}
+                </p>
               </div>
-            </TabsContent>
-
-            <TabsContent value="laborales" className="mt-0 space-y-4">
-              <h3 className="text-lg font-semibold mb-4">Información Laboral</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Cargo</p>
-                  <p className="font-medium">{staffMember.position}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Tipo de Contrato</p>
-                  <p className="font-medium">{formatContractType(staffMember.contractType)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Fecha de Ingreso</p>
-                  <p className="font-medium">{formatDate(staffMember.hireDate)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Fecha de Salida</p>
-                  <p className="font-medium">{formatDate(staffMember.terminationDate)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Sucursal Asignada</p>
-                  <p className="font-medium">{staffMember.assignedLocation || "-"}</p>
-                </div>
+              <div>
+                <p className="text-xs text-muted-foreground mb-0.5">Distrito / Ciudad</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {addressObj?.city || "-"}
+                </p>
               </div>
-            </TabsContent>
-
-            <TabsContent value="salario" className="mt-0 space-y-4">
-              <h3 className="text-lg font-semibold mb-4">Parámetros Salariales</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Salario Base</p>
-                  <p className="font-medium font-mono">{formatCurrency(staffMember.baseSalary)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Tipo de Pago</p>
-                  <p className="font-medium">{formatPaymentType(staffMember.paymentType)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Cobertura IPS</p>
-                  <p className="font-medium">{staffMember.hasIpsCoverage ? "Sí" : "No"}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Tarifa por Hora</p>
-                  <p className="font-medium font-mono">
-                    {staffMember.hourlyRate ? formatCurrency(staffMember.hourlyRate) : "-"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Banco</p>
-                  <p className="font-medium">{staffMember.bankName || "-"}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Nro. de Cuenta</p>
-                  <p className="font-medium font-mono">{staffMember.bankAccountNumber || "-"}</p>
-                </div>
+              <div>
+                <p className="text-xs text-muted-foreground mb-0.5">Barrio</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {addressObj?.district || "-"}
+                </p>
               </div>
-            </TabsContent>
+              <div>
+                <p className="text-xs text-muted-foreground mb-0.5">Calle y Número</p>
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {addressObj?.addressLine1 || addressObj?.street || "-"}
+                </p>
+              </div>
+            </div>
 
-            <TabsContent value="documentos" className="mt-0">
-              <StaffDocumentList staffId={staffMember.id} documents={staffMember.documentUrls} />
-            </TabsContent>
+            {addressText && addressText !== "-" && (
+              <p className="text-xs text-muted-foreground px-1">
+                <span className="font-semibold text-foreground/80">Dirección Completa:</span>{" "}
+                {addressText}
+              </p>
+            )}
           </div>
-        </Tabs>
-      </div>
+        </CardContent>
+      </Card>
+
+      {/* ── CARD 2: Información Laboral y Previsión Social ── */}
+      <Card className="border-border/60 shadow-xs">
+        <CardContent className="p-6 space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold flex items-center gap-2 text-foreground">
+              <Briefcase className="h-4 w-4 text-primary" />
+              Información Laboral
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Condiciones de contratación, fechas de servicio y régimen de seguridad social.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Cargo / Puesto</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm">
+                {staffMember.position}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Tipo de Contrato</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm">
+                {formatContractType(staffMember.contractType)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Fecha de Ingreso</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-muted-foreground/70" />
+                {formatDate(staffMember.hireDate)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Fecha de Salida</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm">
+                {staffMember.terminationDate
+                  ? formatDate(staffMember.terminationDate)
+                  : "Indefinido / Activo"}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Cobertura IPS</p>
+              <div className="flex items-center gap-1.5 pt-0.5">
+                <ShieldCheck
+                  className={`h-4 w-4 ${staffMember.hasIpsCoverage ? "text-emerald-500" : "text-muted-foreground"}`}
+                />
+                <span className="font-semibold text-xs sm:text-sm text-foreground">
+                  {staffMember.hasIpsCoverage ? "Con Aporte a IPS" : "Sin Cobertura IPS"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* ── CARD 3: Parámetros Salariales y Pago ── */}
+      <Card className="border-border/60 shadow-xs">
+        <CardContent className="p-6 space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold flex items-center gap-2 text-foreground">
+              <BadgeDollarSign className="h-4 w-4 text-primary" />
+              Parámetros Salariales y Pago
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Remuneración, periodicidad y cuenta bancaria para liquidaciones.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Salario Base</p>
+              <p className="font-bold text-foreground font-mono text-sm sm:text-base">
+                {formatCurrency(staffMember.baseSalary)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Tipo de Pago</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm">
+                {formatPaymentType(staffMember.paymentType)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Tarifa por Hora</p>
+              <p className="font-semibold font-mono text-foreground text-xs sm:text-sm">
+                {staffMember.hourlyRate ? formatCurrency(staffMember.hourlyRate) : "-"}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Entidad Bancaria</p>
+              <p className="font-semibold text-foreground text-xs sm:text-sm flex items-center gap-1.5">
+                <Building className="h-3.5 w-3.5 text-muted-foreground/70" />
+                {staffMember.bankName || "-"}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Número de Cuenta</p>
+              <p className="font-semibold font-mono text-foreground text-xs sm:text-sm flex items-center gap-1.5">
+                <CreditCard className="h-3.5 w-3.5 text-muted-foreground/70" />
+                {staffMember.bankAccountNumber || "-"}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* ── CARD 4: Documentos del Legajo Digital ── */}
+      <Card className="border-border/60 shadow-xs">
+        <CardContent className="p-6">
+          <StaffDocumentList staffId={staffMember.id} documents={staffMember.documentUrls} />
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useTransition, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import {
   AlertDialog,
@@ -26,6 +28,8 @@ interface Props {
 export function DeleteRepresentativeDialog({ clientId, repId, repName }: Props) {
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -34,6 +38,10 @@ export function DeleteRepresentativeDialog({ clientId, repId, repName }: Props) 
         toast.error(result.error || "Error al eliminar el representante");
       } else {
         toast.success(`El representante ${repName} fue eliminado`);
+        await queryClient.invalidateQueries({
+          queryKey: ["clients", clientId, "representatives"],
+        });
+        router.refresh();
         setOpen(false);
       }
     });

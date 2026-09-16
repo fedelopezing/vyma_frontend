@@ -24,23 +24,8 @@ export default async function StaffMemberPage({ params }: PageProps) {
   const fullName = `${staffMember.firstName} ${staffMember.lastName}`;
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
-      <BreadcrumbSetter
-        items={[
-          { title: "Personal", url: "/personal" },
-          { title: "Gestión de Personal", url: "/personal" },
-          { title: fullName },
-        ]}
-      />
-
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Legajo del Colaborador
-        </h1>
-        <p className="text-xs text-muted-foreground">
-          Expediente digital, parámetros laborales y documentos de {fullName}
-        </p>
-      </div>
+    <div className="p-6 space-y-6 max-w-7xl mx-auto pb-12">
+      <BreadcrumbSetter items={[{ title: "Personal", url: "/personal" }, { title: fullName }]} />
 
       <StaffDetailCard staffMember={staffMember} />
     </div>

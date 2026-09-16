@@ -62,10 +62,10 @@ GET /api/v1/taxpayers/lookup
 
 ### Query Params
 
-| Parámetro  | Tipo     | Requerido | Default | Descripción                        |
-|:-----------|:---------|:----------|:--------|:-----------------------------------|
-| `document` | `string` | ✅        | —       | Número de CI o RUC (con o sin DV)  |
-| `country`  | `string` | ❌        | `PY`    | Código ISO del país                |
+| Parámetro  | Tipo     | Requerido | Default | Descripción                       |
+| :--------- | :------- | :-------- | :------ | :-------------------------------- |
+| `document` | `string` | ✅        | —       | Número de CI o RUC (con o sin DV) |
+| `country`  | `string` | ❌        | `PY`    | Código ISO del país               |
 
 > **Seguridad:** Requiere `JwtAuthGuard` (roles `ADMIN`, `MANAGER`, `USER`). El JWT se envía como `Authorization: Bearer` header igual que el resto del módulo cliente, desde el Server Action en contexto de servidor.
 
@@ -127,8 +127,8 @@ src/app/(admin)/clientes/
 ```typescript
 // src/@core/types/taxpayer.types.ts
 
-export type TaxpayerType = 'PERSONA_FISICA' | 'PERSONA_JURIDICA';
-export type TaxpayerStatus = 'ACTIVO' | 'SUSPENDIDO' | 'CANCELADO' | 'BLOQUEADO';
+export type TaxpayerType = "PERSONA_FISICA" | "PERSONA_JURIDICA";
+export type TaxpayerStatus = "ACTIVO" | "SUSPENDIDO" | "CANCELADO" | "BLOQUEADO";
 
 export interface TaxpayerLookupResponse {
   found: boolean;
@@ -154,7 +154,7 @@ export interface TaxpayerLookupParams {
 Agregar al barrel `src/@core/index.ts`:
 
 ```typescript
-export * from '@/@core/types/taxpayer.types';
+export * from "@/@core/types/taxpayer.types";
 ```
 
 ---
@@ -164,11 +164,11 @@ export * from '@/@core/types/taxpayer.types';
 ### `src/app/(admin)/clientes/_actions/lookup-taxpayer.ts` [NUEVO]
 
 ```typescript
-'use server';
+"use server";
 
-import { api, getAuthHeaders, handleActionError } from '@/lib';
-import type { TaxpayerLookupResponse, TaxpayerLookupParams } from '@/@core';
-import type { ActionResult } from '@/@core';
+import { api, getAuthHeaders, handleActionError } from "@/lib";
+import type { TaxpayerLookupResponse, TaxpayerLookupParams } from "@/@core";
+import type { ActionResult } from "@/@core";
 
 export async function lookupTaxpayer(
   params: TaxpayerLookupParams,
@@ -176,24 +176,25 @@ export async function lookupTaxpayer(
   const headers = await getAuthHeaders();
 
   // Guardia mínima: 5 dígitos numéricos para evitar llamadas prematuras
-  const digits = params.document.replace(/\D/g, '');
+  const digits = params.document.replace(/\D/g, "");
   if (digits.length < 5) {
-    return { success: false, statusCode: 400, error: 'Documento muy corto para consultar' };
+    return { success: false, statusCode: 400, error: "Documento muy corto para consultar" };
   }
 
   try {
-    const { data } = await api.get('/taxpayers/lookup', {
+    const { data } = await api.get("/taxpayers/lookup", {
       headers,
-      params: { document: params.document, country: params.country ?? 'PY' },
+      params: { document: params.document, country: params.country ?? "PY" },
     });
     return { success: true, data };
   } catch (error) {
-    return handleActionError(error, 'Error al consultar el contribuyente');
+    return handleActionError(error, "Error al consultar el contribuyente");
   }
 }
 ```
 
 **Notas de diseño:**
+
 - El JWT nunca se expone al cliente; el token vive solo en el contexto de servidor (Server Action).
 - Usa el mismo patrón `api.get + getAuthHeaders + handleActionError` del resto del módulo cliente.
 - Retorna `ActionResult<TaxpayerLookupResponse>` — mismo wrapper de toda la app.
@@ -205,34 +206,35 @@ export async function lookupTaxpayer(
 ### `src/app/(admin)/clientes/_hooks/use-taxpayer-lookup.ts` [NUEVO]
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { lookupTaxpayer } from '../_actions/lookup-taxpayer';
-import type { TaxpayerLookupResponse } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { lookupTaxpayer } from "../_actions/lookup-taxpayer";
+import type { TaxpayerLookupResponse } from "@/@core";
 
 const MIN_DIGITS = 5;
 
-export function useTaxpayerLookup(debouncedDocument: string, country = 'PY') {
-  const digits = debouncedDocument.replace(/\D/g, '');
+export function useTaxpayerLookup(debouncedDocument: string, country = "PY") {
+  const digits = debouncedDocument.replace(/\D/g, "");
   const enabled = digits.length >= MIN_DIGITS;
 
   return useQuery<TaxpayerLookupResponse>({
-    queryKey: ['taxpayer-lookup', debouncedDocument, country],
+    queryKey: ["taxpayer-lookup", debouncedDocument, country],
     queryFn: async () => {
       const result = await lookupTaxpayer({ document: debouncedDocument, country });
-      if (!result.success) throw new Error(result.error ?? 'Error de consulta');
+      if (!result.success) throw new Error(result.error ?? "Error de consulta");
       return result.data!;
     },
     enabled,
-    staleTime: 5 * 60 * 1000,  // 5 min cliente — backend tiene caché de 30 días
+    staleTime: 5 * 60 * 1000, // 5 min cliente — backend tiene caché de 30 días
     gcTime: 10 * 60 * 1000,
-    retry: false,               // No reintentar — fallback manual manejado en UI
+    retry: false, // No reintentar — fallback manual manejado en UI
   });
 }
 ```
 
 **Notas:**
+
 - El hook recibe el valor **estabilizado por debounce** del componente padre.
 - `enabled: false` cuando `< 5 dígitos` → cero consultas mientras el usuario escribe los primeros caracteres.
 - `retry: false` → si TuRuc falla, el backend ya retorna `manualEntryRequired: true`; no tiene sentido reintentar.
@@ -244,8 +246,8 @@ export function useTaxpayerLookup(debouncedDocument: string, country = 'PY') {
 ### 8.1. Nuevos imports
 
 ```typescript
-import { useTaxpayerLookup } from '../_hooks/use-taxpayer-lookup';
-import { Loader2 as LookupLoader, CheckCircle2, AlertTriangle, XCircle } from 'lucide-react';
+import { useTaxpayerLookup } from "../_hooks/use-taxpayer-lookup";
+import { Loader2 as LookupLoader, CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
 // Loader2 ya importado como alias distinto al existente — verificar colisión
 ```
 
@@ -255,11 +257,11 @@ Agregar junto a los demás `useState` y `useEffect` del componente:
 
 ```typescript
 // ── Taxpayer Lookup ──────────────────────────────────────────────
-const [debouncedRuc, setDebouncedRuc] = useState('');
-const rawRuc = form.watch('ruc');
+const [debouncedRuc, setDebouncedRuc] = useState("");
+const rawRuc = form.watch("ruc");
 
 useEffect(() => {
-  const timer = setTimeout(() => setDebouncedRuc(rawRuc || ''), 600);
+  const timer = setTimeout(() => setDebouncedRuc(rawRuc || ""), 600);
   return () => clearTimeout(timer);
 }, [rawRuc]);
 
@@ -279,27 +281,27 @@ useEffect(() => {
   if (taxpayerData.found) {
     // Normalizar RUC con DV
     if (taxpayerData.ruc) {
-      form.setValue('ruc', taxpayerData.ruc, { shouldValidate: true });
+      form.setValue("ruc", taxpayerData.ruc, { shouldValidate: true });
     }
 
-    if (taxpayerData.taxpayerType === 'PERSONA_JURIDICA') {
-      form.setValue('clientType', ClientType.PERSONA_JURIDICA, { shouldValidate: false });
+    if (taxpayerData.taxpayerType === "PERSONA_JURIDICA") {
+      form.setValue("clientType", ClientType.PERSONA_JURIDICA, { shouldValidate: false });
       if (taxpayerData.businessName) {
-        form.setValue('businessName', taxpayerData.businessName, { shouldValidate: true });
+        form.setValue("businessName", taxpayerData.businessName, { shouldValidate: true });
       }
     } else {
       // PERSONA_FISICA: DNIT retorna "APELLIDO1 APELLIDO2 NOMBRE1 NOMBRE2"
-      form.setValue('clientType', ClientType.PERSONA_FISICA, { shouldValidate: false });
+      form.setValue("clientType", ClientType.PERSONA_FISICA, { shouldValidate: false });
       if (taxpayerData.businessName) {
         const parts = taxpayerData.businessName.trim().split(/\s+/);
         if (parts.length >= 3) {
-          const lastName = parts.slice(0, 2).join(' ');
-          const firstName = parts.slice(2).join(' ');
-          form.setValue('lastName', lastName, { shouldValidate: true });
-          form.setValue('firstName', firstName, { shouldValidate: true });
+          const lastName = parts.slice(0, 2).join(" ");
+          const firstName = parts.slice(2).join(" ");
+          form.setValue("lastName", lastName, { shouldValidate: true });
+          form.setValue("firstName", firstName, { shouldValidate: true });
         } else if (parts.length === 2) {
-          form.setValue('lastName', parts[0], { shouldValidate: true });
-          form.setValue('firstName', parts[1], { shouldValidate: true });
+          form.setValue("lastName", parts[0], { shouldValidate: true });
+          form.setValue("firstName", parts[1], { shouldValidate: true });
         }
         // businessName se calcula en onSubmit como "firstName + lastName"
       }
@@ -307,24 +309,23 @@ useEffect(() => {
 
     // Dirección si viene (raro con TuRuc actual, pero preparado)
     if (taxpayerData.address) {
-      form.setValue('fiscalAddress', taxpayerData.address, { shouldValidate: false });
+      form.setValue("fiscalAddress", taxpayerData.address, { shouldValidate: false });
     }
 
     toast.success(`Contribuyente encontrado: ${taxpayerData.businessName}`);
-
   } else if (taxpayerData.manualEntryRequired) {
     // Setear DV calculado aunque no haya datos de nombre
     if (taxpayerData.ruc) {
-      form.setValue('ruc', taxpayerData.ruc, { shouldValidate: false });
+      form.setValue("ruc", taxpayerData.ruc, { shouldValidate: false });
     }
-    toast.warning('Contribuyente no encontrado en el padrón. Completa los datos manualmente.');
+    toast.warning("Contribuyente no encontrado en el padrón. Completa los datos manualmente.");
   }
-// eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [taxpayerData]);
 
 useEffect(() => {
   if (isLookupError) {
-    toast.warning('No se pudo consultar el padrón tributario. Ingresa los datos manualmente.');
+    toast.warning("No se pudo consultar el padrón tributario. Ingresa los datos manualmente.");
   }
 }, [isLookupError]);
 ```
@@ -344,63 +345,73 @@ useEffect(() => {
 Renderizar inmediatamente debajo del input RUC (en ambos formularios PF y PJ):
 
 ```tsx
-{/* Badge de estado del contribuyente — aparece tras la consulta */}
-{isLookingUp && (
-  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5 animate-pulse">
-    <LookupLoader className="h-3 w-3 animate-spin" />
-    <span>Consultando padrón DNIT...</span>
-  </div>
-)}
+{
+  /* Badge de estado del contribuyente — aparece tras la consulta */
+}
+{
+  isLookingUp && (
+    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5 animate-pulse">
+      <LookupLoader className="h-3 w-3 animate-spin" />
+      <span>Consultando padrón DNIT...</span>
+    </div>
+  );
+}
 
-{!isLookingUp && taxpayerData?.found && (
-  <div className="flex items-center gap-1.5 text-xs mt-1.5">
-    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-    <span className={`font-medium ${
-      taxpayerData.status === 'ACTIVO'
-        ? 'text-emerald-600 dark:text-emerald-400'
-        : taxpayerData.status === 'SUSPENDIDO'
-        ? 'text-amber-600 dark:text-amber-400'
-        : 'text-destructive'
-    }`}>
-      {taxpayerData.status}
-    </span>
-    <span className="text-muted-foreground">·</span>
-    <span className="text-muted-foreground">
-      {taxpayerData.taxpayerType === 'PERSONA_JURIDICA' ? 'Persona Jurídica' : 'Persona Física'}
-    </span>
-    {taxpayerData.fromCache && (
-      <span className="text-muted-foreground/60 italic">(caché)</span>
-    )}
-  </div>
-)}
+{
+  !isLookingUp && taxpayerData?.found && (
+    <div className="flex items-center gap-1.5 text-xs mt-1.5">
+      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+      <span
+        className={`font-medium ${
+          taxpayerData.status === "ACTIVO"
+            ? "text-emerald-600 dark:text-emerald-400"
+            : taxpayerData.status === "SUSPENDIDO"
+              ? "text-amber-600 dark:text-amber-400"
+              : "text-destructive"
+        }`}
+      >
+        {taxpayerData.status}
+      </span>
+      <span className="text-muted-foreground">·</span>
+      <span className="text-muted-foreground">
+        {taxpayerData.taxpayerType === "PERSONA_JURIDICA" ? "Persona Jurídica" : "Persona Física"}
+      </span>
+      {taxpayerData.fromCache && <span className="text-muted-foreground/60 italic">(caché)</span>}
+    </div>
+  );
+}
 
-{!isLookingUp && taxpayerData?.manualEntryRequired && (
-  <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 mt-1.5">
-    <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-    <span>No registrado en DNIT · ingresa manualmente</span>
-  </div>
-)}
+{
+  !isLookingUp && taxpayerData?.manualEntryRequired && (
+    <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 mt-1.5">
+      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+      <span>No registrado en DNIT · ingresa manualmente</span>
+    </div>
+  );
+}
 
-{!isLookingUp && isLookupError && (
-  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
-    <XCircle className="h-3.5 w-3.5 shrink-0" />
-    <span>Error de consulta · continúa manualmente</span>
-  </div>
-)}
+{
+  !isLookingUp && isLookupError && (
+    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1.5">
+      <XCircle className="h-3.5 w-3.5 shrink-0" />
+      <span>Error de consulta · continúa manualmente</span>
+    </div>
+  );
+}
 ```
 
 ---
 
 ## 9. Campos Autocompletados por Tipo
 
-| Campo del formulario | Fuente en la respuesta API      | Persona Física | Persona Jurídica |
-|:---------------------|:--------------------------------|:--------------:|:----------------:|
-| `ruc`                | `ruc` (normalizado base-DV)     | ✅             | ✅               |
-| `clientType`         | `taxpayerType`                  | ✅ (→ PF)      | ✅ (→ PJ)        |
-| `businessName`       | `businessName`                  | ❌             | ✅               |
-| `firstName`          | Parseado de `businessName`      | ✅ (heurística)| ❌               |
-| `lastName`           | Parseado de `businessName`      | ✅ (heurística)| ❌               |
-| `fiscalAddress`      | `address`                       | ✅ (si viene)  | ✅ (si viene)    |
+| Campo del formulario | Fuente en la respuesta API  | Persona Física  | Persona Jurídica |
+| :------------------- | :-------------------------- | :-------------: | :--------------: |
+| `ruc`                | `ruc` (normalizado base-DV) |       ✅        |        ✅        |
+| `clientType`         | `taxpayerType`              |    ✅ (→ PF)    |    ✅ (→ PJ)     |
+| `businessName`       | `businessName`              |       ❌        |        ✅        |
+| `firstName`          | Parseado de `businessName`  | ✅ (heurística) |        ❌        |
+| `lastName`           | Parseado de `businessName`  | ✅ (heurística) |        ❌        |
+| `fiscalAddress`      | `address`                   |  ✅ (si viene)  |  ✅ (si viene)   |
 
 > **Nota DNIT:** TuRuc no retorna dirección para la mayoría de contribuyentes (`address: null`). El campo `fiscalAddress` solo se sobrescribirá si el API retorna un valor no nulo.
 
@@ -408,17 +419,17 @@ Renderizar inmediatamente debajo del input RUC (en ambos formularios PF y PJ):
 
 ## 10. Edge Cases y Comportamiento Esperado
 
-| Escenario | Comportamiento |
-|:----------|:---------------|
-| Usuario tipea rápido (< 600ms) | Debounce cancela timer anterior; solo 1 consulta al detenerse |
-| `< 5` dígitos numéricos | Hook deshabilitado (`enabled: false`), 0 requests al servidor |
-| `manualEntryRequired: true` | DV calculado se aplica al campo `ruc`; toast de advertencia; todos los campos editables |
-| TuRuc caído | Backend retorna `{ found: false, manualEntryRequired: true }` silenciosamente → mismo flujo |
-| Misma CI consultada dos veces | React Query sirve desde caché (5 min `staleTime`), 0 peticiones adicionales |
-| Modo edición (`initialData` presente) | Hook activo para badge, pero `form.setValue` bloqueado en el efecto de autocompletado |
-| `businessName` de 2 palabras | Split: `lastName = parts[0]`, `firstName = parts[1]` |
-| `businessName` de 1 palabra | Campo `lastName` recibe la palabra, `firstName` queda vacío; usuario completa |
-| RUC con guión ingresado (`4484207-4`) | Backend normaliza internamente; devuelve el RUC formateado sin error |
+| Escenario                             | Comportamiento                                                                              |
+| :------------------------------------ | :------------------------------------------------------------------------------------------ |
+| Usuario tipea rápido (< 600ms)        | Debounce cancela timer anterior; solo 1 consulta al detenerse                               |
+| `< 5` dígitos numéricos               | Hook deshabilitado (`enabled: false`), 0 requests al servidor                               |
+| `manualEntryRequired: true`           | DV calculado se aplica al campo `ruc`; toast de advertencia; todos los campos editables     |
+| TuRuc caído                           | Backend retorna `{ found: false, manualEntryRequired: true }` silenciosamente → mismo flujo |
+| Misma CI consultada dos veces         | React Query sirve desde caché (5 min `staleTime`), 0 peticiones adicionales                 |
+| Modo edición (`initialData` presente) | Hook activo para badge, pero `form.setValue` bloqueado en el efecto de autocompletado       |
+| `businessName` de 2 palabras          | Split: `lastName = parts[0]`, `firstName = parts[1]`                                        |
+| `businessName` de 1 palabra           | Campo `lastName` recibe la palabra, `firstName` queda vacío; usuario completa               |
+| RUC con guión ingresado (`4484207-4`) | Backend normaliza internamente; devuelve el RUC formateado sin error                        |
 
 ---
 

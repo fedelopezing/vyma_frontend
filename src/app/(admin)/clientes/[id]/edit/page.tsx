@@ -51,10 +51,6 @@ export default async function EditarClientePage({ params }: PageProps) {
     emailPrimary: client.emailPrimary || undefined,
     emailSecondary: client.emailSecondary || undefined,
     phone: client.phone || undefined,
-    fiscalDepartment: client.fiscalDepartment || undefined,
-    fiscalDistrict: client.fiscalDistrict || undefined,
-    fiscalLocality: client.fiscalLocality || undefined,
-    fiscalNeighborhood: client.fiscalNeighborhood || undefined,
     fiscalAddress: client.fiscalAddress || undefined,
     id: client.id,
   };

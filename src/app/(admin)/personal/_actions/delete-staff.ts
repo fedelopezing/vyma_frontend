@@ -1,8 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, getAuthHeaders } from "@/lib";
+import { api, getAuthHeaders, handleActionError } from "@/lib";
 
 export async function deleteStaff(id: number) {
   const headers = await getAuthHeaders();
@@ -10,9 +9,10 @@ export async function deleteStaff(id: number) {
   try {
     await api.delete(`/staff/${id}`, { headers });
     revalidatePath("/personal");
+    revalidatePath(`/personal/${id}`);
+    revalidatePath("/clientes", "layout");
     return { success: true };
   } catch (error) {
-    unstable_rethrow(error);
-    return { success: false, error: "Error al eliminar el colaborador" };
+    return handleActionError(error, "Error al eliminar el colaborador");
   }
 }

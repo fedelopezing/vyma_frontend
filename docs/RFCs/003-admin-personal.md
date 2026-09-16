@@ -94,14 +94,14 @@ src/@core/types/
 
 El módulo hereda los tokens de `globals.css` de Vyma (Vyma Cyan `#21DEBE` / HSL 170 74%) con estética **Enterprise Dark Dashboard** de alta densidad:
 
-| Token semántico | Uso en el módulo |
-|:---|:---|
-| `bg-background` | Fondo general de la página |
-| `bg-card` | Fondo de tarjetas de legajo y secciones |
-| `text-primary` | Acciones primarias, badges activos, highlights (Vyma Cyan) |
-| `text-muted-foreground` | Labels secundarios, metadatos |
-| `border-border` | Separadores, bordes de inputs y tarjetas |
-| `bg-destructive` | Badge TERMINATED, botón Eliminar |
+| Token semántico         | Uso en el módulo                                           |
+| :---------------------- | :--------------------------------------------------------- |
+| `bg-background`         | Fondo general de la página                                 |
+| `bg-card`               | Fondo de tarjetas de legajo y secciones                    |
+| `text-primary`          | Acciones primarias, badges activos, highlights (Vyma Cyan) |
+| `text-muted-foreground` | Labels secundarios, metadatos                              |
+| `border-border`         | Separadores, bordes de inputs y tarjetas                   |
+| `bg-destructive`        | Badge TERMINATED, botón Eliminar                           |
 
 ### 4.2. Pantalla 1 — Listado `/personal`
 
@@ -123,6 +123,7 @@ El módulo hereda los tokens de `globals.css` de Vyma (Vyma Cyan `#21DEBE` / HSL
 **Menú de acciones `[···]`:** Ver detalle, Editar, Cambiar estado, Eliminar
 
 **Badges de estado:**
+
 - ACTIVE → `bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400`
 - INACTIVE → `bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400`
 - ON_LEAVE → `bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400`
@@ -160,19 +161,20 @@ El módulo hereda los tokens de `globals.css` de Vyma (Vyma Cyan `#21DEBE` / HSL
 ### 4.4. Pantalla 3 — Detalle `/personal/[id]`
 
 Layout 1/3 + 2/3:
+
 - **Panel izquierdo:** Avatar con iniciales (Shadcn `Avatar`), nombre completo, badge de estado, sucursal, acciones rápidas: [Editar] [Cambiar estado] [Eliminar]
 - **Panel derecho:** Tabs con Datos Personales | Datos Laborales | Parámetros Salariales | Documentos
 
 ### 4.5. Micro-interacciones (ui-craft-engineer)
 
-| Elemento | Clase aplicada |
-|:---|:---|
-| Filas de tabla | `hover:bg-muted/50 transition-colors duration-200` |
-| Botones | `transition-all duration-200 ease-in-out` |
-| Badges | `transition-colors duration-200` |
-| Dropdown menú | `animate-in fade-in-0 zoom-in-95` (Radix automático) |
-| Dialog/AlertDialog | Overlay + entrada suave (Radix automático) |
-| Focus | `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` |
+| Elemento           | Clase aplicada                                                             |
+| :----------------- | :------------------------------------------------------------------------- |
+| Filas de tabla     | `hover:bg-muted/50 transition-colors duration-200`                         |
+| Botones            | `transition-all duration-200 ease-in-out`                                  |
+| Badges             | `transition-colors duration-200`                                           |
+| Dropdown menú      | `animate-in fade-in-0 zoom-in-95` (Radix automático)                       |
+| Dialog/AlertDialog | Overlay + entrada suave (Radix automático)                                 |
+| Focus              | `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` |
 
 ### 4.6. Instalación de Componentes Shadcn/UI
 
@@ -191,29 +193,29 @@ npx shadcn@latest add table badge dialog alert-dialog form input select \
 // src/@core/types/staff.types.ts
 
 export enum StaffStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  ON_LEAVE = 'ON_LEAVE',
-  TERMINATED = 'TERMINATED',
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+  ON_LEAVE = "ON_LEAVE",
+  TERMINATED = "TERMINATED",
 }
 
 export enum ContractType {
-  FULL_TIME = 'FULL_TIME',
-  PART_TIME = 'PART_TIME',
-  CASUAL = 'CASUAL',
-  CONTRACTOR = 'CONTRACTOR',
+  FULL_TIME = "FULL_TIME",
+  PART_TIME = "PART_TIME",
+  CASUAL = "CASUAL",
+  CONTRACTOR = "CONTRACTOR",
 }
 
 export enum PaymentType {
-  MONTHLY = 'MONTHLY',
-  HOURLY = 'HOURLY',
-  BIWEEKLY = 'BIWEEKLY',
+  MONTHLY = "MONTHLY",
+  HOURLY = "HOURLY",
+  BIWEEKLY = "BIWEEKLY",
 }
 
 export enum StaffGender {
-  MALE = 'MALE',
-  FEMALE = 'FEMALE',
-  OTHER = 'OTHER',
+  MALE = "MALE",
+  FEMALE = "FEMALE",
+  OTHER = "OTHER",
 }
 
 export interface StaffDocument {
@@ -278,33 +280,33 @@ export interface StaffQueryParams {
 
 ```typescript
 // src/app/(admin)/personal/_types/index.ts
-import { z } from 'zod';
-import { StaffStatus, ContractType, PaymentType, StaffGender } from '@/@core';
+import { z } from "zod";
+import { StaffStatus, ContractType, PaymentType, StaffGender } from "@/@core";
 
 export const StaffMemberSchema = z.object({
   // Datos personales
-  firstName: z.string().min(2, 'Nombre requerido').max(100),
-  lastName: z.string().min(2, 'Apellido requerido').max(100),
+  firstName: z.string().min(2, "Nombre requerido").max(100),
+  lastName: z.string().min(2, "Apellido requerido").max(100),
   nationalId: z
     .string()
-    .min(5, 'CI debe tener al menos 5 caracteres')
-    .max(20, 'CI no puede exceder 20 caracteres')
-    .regex(/^[\d.]+$/, 'La CI solo debe contener números y puntos'),
+    .min(5, "CI debe tener al menos 5 caracteres")
+    .max(20, "CI no puede exceder 20 caracteres")
+    .regex(/^[\d.]+$/, "La CI solo debe contener números y puntos"),
   phone: z.string().max(30).nullable().optional(),
-  email: z.string().email('Email inválido').max(150).nullable().optional(),
+  email: z.string().email("Email inválido").max(150).nullable().optional(),
   address: z.string().max(255).nullable().optional(),
   gender: z.nativeEnum(StaffGender).default(StaffGender.OTHER),
   birthDate: z.string().nullable().optional(),
   // Datos laborales
-  position: z.string().min(1).max(100).default('Personal de Limpieza'),
+  position: z.string().min(1).max(100).default("Personal de Limpieza"),
   contractType: z.nativeEnum(ContractType).default(ContractType.FULL_TIME),
-  hireDate: z.string().min(1, 'La fecha de ingreso es obligatoria'),
+  hireDate: z.string().min(1, "La fecha de ingreso es obligatoria"),
   terminationDate: z.string().nullable().optional(),
   assignedLocation: z.string().max(255).nullable().optional(),
   // Parámetros salariales
   baseSalary: z.coerce
-    .number({ invalid_type_error: 'Debe ser un número' })
-    .min(0, 'El salario debe ser mayor o igual a 0'),
+    .number({ invalid_type_error: "Debe ser un número" })
+    .min(0, "El salario debe ser mayor o igual a 0"),
   paymentType: z.nativeEnum(PaymentType).default(PaymentType.MONTHLY),
   hourlyRate: z.coerce.number().nullable().optional(),
   hasIpsCoverage: z.boolean().default(true),
@@ -313,7 +315,7 @@ export const StaffMemberSchema = z.object({
 });
 
 export const UpdateStaffStatusSchema = z.object({
-  status: z.nativeEnum(StaffStatus, { required_error: 'El estado es obligatorio' }),
+  status: z.nativeEnum(StaffStatus, { required_error: "El estado es obligatorio" }),
 });
 
 export type StaffMemberFormData = z.infer<typeof StaffMemberSchema>;
@@ -322,14 +324,14 @@ export type UpdateStaffStatusFormData = z.infer<typeof UpdateStaffStatusSchema>;
 
 ### 5.3. Endpoints Consumidos
 
-| Método | Endpoint | Estrategia | Componente |
-|:---|:---|:---|:---|
-| `GET` | `/api/v1/staff` | RSC fetch + React Query | `page.tsx` + `use-staff.ts` |
-| `GET` | `/api/v1/staff/:id` | RSC fetch | `[id]/page.tsx` |
-| `POST` | `/api/v1/staff` | Server Action | `_actions/create-staff.ts` |
-| `PATCH` | `/api/v1/staff/:id` | Server Action | `_actions/update-staff.ts` |
-| `PATCH` | `/api/v1/staff/:id/status` | Server Action | `_actions/update-staff-status.ts` |
-| `DELETE` | `/api/v1/staff/:id` | Server Action | `_actions/delete-staff.ts` |
+| Método   | Endpoint                   | Estrategia              | Componente                        |
+| :------- | :------------------------- | :---------------------- | :-------------------------------- |
+| `GET`    | `/api/v1/staff`            | RSC fetch + React Query | `page.tsx` + `use-staff.ts`       |
+| `GET`    | `/api/v1/staff/:id`        | RSC fetch               | `[id]/page.tsx`                   |
+| `POST`   | `/api/v1/staff`            | Server Action           | `_actions/create-staff.ts`        |
+| `PATCH`  | `/api/v1/staff/:id`        | Server Action           | `_actions/update-staff.ts`        |
+| `PATCH`  | `/api/v1/staff/:id/status` | Server Action           | `_actions/update-staff-status.ts` |
+| `DELETE` | `/api/v1/staff/:id`        | Server Action           | `_actions/delete-staff.ts`        |
 
 ---
 
@@ -338,19 +340,19 @@ export type UpdateStaffStatusFormData = z.infer<typeof UpdateStaffStatusSchema>;
 ### `_actions/create-staff.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { api } from '@/lib';
-import { StaffMemberSchema } from '../_types';
-import type { StaffMemberFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { api } from "@/lib";
+import { StaffMemberSchema } from "../_types";
+import type { StaffMemberFormData } from "../_types";
 
 export async function createStaff(data: StaffMemberFormData) {
   const session = await getServerSession(authOptions);
-  if (!session?.accessToken) throw new Error('No autorizado');
+  if (!session?.accessToken) throw new Error("No autorizado");
 
   const validated = StaffMemberSchema.safeParse(data);
   if (!validated.success) {
@@ -358,14 +360,14 @@ export async function createStaff(data: StaffMemberFormData) {
   }
 
   try {
-    await api.post('/staff', validated.data, {
+    await api.post("/staff", validated.data, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     });
-    revalidatePath('/personal');
+    revalidatePath("/personal");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al crear el colaborador' };
+    return { success: false, error: "Error al crear el colaborador" };
   }
 }
 ```
@@ -373,19 +375,19 @@ export async function createStaff(data: StaffMemberFormData) {
 ### `_actions/update-staff.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { api } from '@/lib';
-import { StaffMemberSchema } from '../_types';
-import type { StaffMemberFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { api } from "@/lib";
+import { StaffMemberSchema } from "../_types";
+import type { StaffMemberFormData } from "../_types";
 
 export async function updateStaff(id: number, data: StaffMemberFormData) {
   const session = await getServerSession(authOptions);
-  if (!session?.accessToken) throw new Error('No autorizado');
+  if (!session?.accessToken) throw new Error("No autorizado");
 
   const validated = StaffMemberSchema.safeParse(data);
   if (!validated.success) {
@@ -397,11 +399,11 @@ export async function updateStaff(id: number, data: StaffMemberFormData) {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     });
     revalidatePath(`/personal/${id}`);
-    revalidatePath('/personal');
+    revalidatePath("/personal");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al actualizar el colaborador' };
+    return { success: false, error: "Error al actualizar el colaborador" };
   }
 }
 ```
@@ -409,19 +411,19 @@ export async function updateStaff(id: number, data: StaffMemberFormData) {
 ### `_actions/update-staff-status.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { api } from '@/lib';
-import { UpdateStaffStatusSchema } from '../_types';
-import type { UpdateStaffStatusFormData } from '../_types';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { api } from "@/lib";
+import { UpdateStaffStatusSchema } from "../_types";
+import type { UpdateStaffStatusFormData } from "../_types";
 
 export async function updateStaffStatus(id: number, data: UpdateStaffStatusFormData) {
   const session = await getServerSession(authOptions);
-  if (!session?.accessToken) throw new Error('No autorizado');
+  if (!session?.accessToken) throw new Error("No autorizado");
 
   const validated = UpdateStaffStatusSchema.safeParse(data);
   if (!validated.success) {
@@ -433,11 +435,11 @@ export async function updateStaffStatus(id: number, data: UpdateStaffStatusFormD
       headers: { Authorization: `Bearer ${session.accessToken}` },
     });
     revalidatePath(`/personal/${id}`);
-    revalidatePath('/personal');
+    revalidatePath("/personal");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al actualizar el estado' };
+    return { success: false, error: "Error al actualizar el estado" };
   }
 }
 ```
@@ -445,27 +447,27 @@ export async function updateStaffStatus(id: number, data: UpdateStaffStatusFormD
 ### `_actions/delete-staff.ts`
 
 ```typescript
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { unstable_rethrow } from 'next/navigation';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { api } from '@/lib';
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { api } from "@/lib";
 
 export async function deleteStaff(id: number) {
   const session = await getServerSession(authOptions);
-  if (!session?.accessToken) throw new Error('No autorizado');
+  if (!session?.accessToken) throw new Error("No autorizado");
 
   try {
     await api.delete(`/staff/${id}`, {
       headers: { Authorization: `Bearer ${session.accessToken}` },
     });
-    revalidatePath('/personal');
+    revalidatePath("/personal");
     return { success: true };
   } catch (error) {
     unstable_rethrow(error);
-    return { success: false, error: 'Error al eliminar el colaborador' };
+    return { success: false, error: "Error al eliminar el colaborador" };
   }
 }
 ```
@@ -477,20 +479,20 @@ export async function deleteStaff(id: number) {
 ### `_hooks/use-staff.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { PaginatedStaffResponse, StaffQueryParams } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { PaginatedStaffResponse, StaffQueryParams } from "@/@core";
 
 export function useStaff(params: StaffQueryParams = {}) {
   return useQuery<PaginatedStaffResponse>({
-    queryKey: ['staff', params],
+    queryKey: ["staff", params],
     queryFn: async () => {
-      const { data } = await api.get('/staff', { params });
+      const { data } = await api.get("/staff", { params });
       return data;
     },
-    staleTime: 30_000,             // 30 segundos
+    staleTime: 30_000, // 30 segundos
     placeholderData: (prev) => prev, // sin parpadeo al cambiar filtros
   });
 }
@@ -499,15 +501,15 @@ export function useStaff(params: StaffQueryParams = {}) {
 ### `_hooks/use-staff-member.ts`
 
 ```typescript
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/lib';
-import type { StaffMember } from '@/@core';
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib";
+import type { StaffMember } from "@/@core";
 
 export function useStaffMember(id: number) {
   return useQuery<StaffMember>({
-    queryKey: ['staff', id],
+    queryKey: ["staff", id],
     queryFn: async () => {
       const { data } = await api.get(`/staff/${id}`);
       return data;
@@ -633,25 +635,25 @@ export default async function StaffMemberPage({ params }: PageProps) {
 
 ```tsx
 // src/app/(admin)/personal/_components/StaffStatusBadge.tsx
-import { cn } from '@/lib/utils';
-import { StaffStatus } from '@/@core';
+import { cn } from "@/lib/utils";
+import { StaffStatus } from "@/@core";
 
 const statusConfig: Record<StaffStatus, { label: string; className: string }> = {
   [StaffStatus.ACTIVE]: {
-    label: 'Activo',
-    className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+    label: "Activo",
+    className: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
   },
   [StaffStatus.INACTIVE]: {
-    label: 'Inactivo',
-    className: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+    label: "Inactivo",
+    className: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
   },
   [StaffStatus.ON_LEAVE]: {
-    label: 'De Licencia',
-    className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+    label: "De Licencia",
+    className: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
   },
   [StaffStatus.TERMINATED]: {
-    label: 'Desvinculado',
-    className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+    label: "Desvinculado",
+    className: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
   },
 };
 
@@ -660,8 +662,8 @@ export function StaffStatusBadge({ status }: { status: StaffStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
-        'transition-colors duration-200',
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "transition-colors duration-200",
         className,
       )}
     >
@@ -675,21 +677,30 @@ export function StaffStatusBadge({ status }: { status: StaffStatus }) {
 
 ```tsx
 // src/app/(admin)/personal/_components/DeleteStaffDialog.tsx
-'use client';
+"use client";
 
-import { useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { toast } from 'react-toastify';
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel,
-  AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
-  AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Trash2 } from 'lucide-react';
-import { deleteStaff } from '../_actions/delete-staff';
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Trash2 } from "lucide-react";
+import { deleteStaff } from "../_actions/delete-staff";
 
-interface Props { staffId: number; staffName: string }
+interface Props {
+  staffId: number;
+  staffName: string;
+}
 
 export function DeleteStaffDialog({ staffId, staffName }: Props) {
   const [isPending, startTransition] = useTransition();
@@ -700,9 +711,9 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
       const result = await deleteStaff(staffId);
       if (result.success) {
         toast.success(`${staffName} fue eliminado correctamente`);
-        router.push('/personal');
+        router.push("/personal");
       } else {
-        toast.error(result.error ?? 'Error al eliminar el colaborador');
+        toast.error(result.error ?? "Error al eliminar el colaborador");
       }
     });
   };
@@ -719,14 +730,14 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle>Eliminar a {staffName}</AlertDialogTitle>
           <AlertDialogDescription>
-            Esta acción realiza una eliminación lógica del legajo. El registro quedará
-            desactivado pero no será borrado permanentemente de la base de datos.
+            Esta acción realiza una eliminación lógica del legajo. El registro quedará desactivado
+            pero no será borrado permanentemente de la base de datos.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction onClick={handleDelete} disabled={isPending}>
-            {isPending ? 'Eliminando...' : 'Confirmar eliminación'}
+            {isPending ? "Eliminando..." : "Confirmar eliminación"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -739,37 +750,39 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
 
 ## 10. Seguridad y Control de Acceso (RBAC)
 
-| Aspecto | Implementación |
-|:---|:---|
-| **Roles permitidos** | `ADMIN`, `MANAGER` — verificado en cada Server Action via `getServerSession` |
-| **Salario base** | Visible en UI solo para rol `ADMIN` (condicional en `StaffDetailCard`) |
-| **Middleware** | Rutas `(admin)` protegidas por `src/middleware.ts` existente |
-| **CI única (409)** | Backend retorna `409 Conflict`; frontend muestra toast de error descriptivo |
-| **Eliminación lógica** | Backend setea `isActive: false` / `status: TERMINATED`; sin borrado físico |
-| **Auditoría** | Eventos `staff.created`, `staff.updated`, `staff.status_changed` gestionados por el backend |
+| Aspecto                | Implementación                                                                              |
+| :--------------------- | :------------------------------------------------------------------------------------------ |
+| **Roles permitidos**   | `ADMIN`, `MANAGER` — verificado en cada Server Action via `getServerSession`                |
+| **Salario base**       | Visible en UI solo para rol `ADMIN` (condicional en `StaffDetailCard`)                      |
+| **Middleware**         | Rutas `(admin)` protegidas por `src/middleware.ts` existente                                |
+| **CI única (409)**     | Backend retorna `409 Conflict`; frontend muestra toast de error descriptivo                 |
+| **Eliminación lógica** | Backend setea `isActive: false` / `status: TERMINATED`; sin borrado físico                  |
+| **Auditoría**          | Eventos `staff.created`, `staff.updated`, `staff.status_changed` gestionados por el backend |
 
 ---
 
 ## 11. Consideraciones de Rendimiento
 
-| Técnica | Justificación |
-|:---|:---|
-| RSC fetch inicial | Elimina loading state visible en primera carga |
-| React Query + `placeholderData` | Evita parpadeo al cambiar filtros/página |
-| Suspense granular | Header visible inmediatamente; skeleton solo en tabla |
-| `revalidatePath` | Invalida caché RSC tras cada mutación |
-| `staleTime` 30s/60s | Apropiado para datos RRHH de baja frecuencia de cambio |
+| Técnica                         | Justificación                                          |
+| :------------------------------ | :----------------------------------------------------- |
+| RSC fetch inicial               | Elimina loading state visible en primera carga         |
+| React Query + `placeholderData` | Evita parpadeo al cambiar filtros/página               |
+| Suspense granular               | Header visible inmediatamente; skeleton solo en tabla  |
+| `revalidatePath`                | Invalida caché RSC tras cada mutación                  |
+| `staleTime` 30s/60s             | Apropiado para datos RRHH de baja frecuencia de cambio |
 
 ---
 
 ## 12. Plan de Implementación por Capas
 
 ### Capa 1 — Contratos y Tipos
+
 - [ ] `src/@core/types/staff.types.ts` — Interfaces, Enums espejo del backend
 - [ ] `src/app/(admin)/personal/_types/index.ts` — Zod schemas + tipos inferidos
 - [ ] Exportar tipos desde `src/@core/index.ts`
 
 ### Capa 2 — Server Actions
+
 - [ ] `_actions/create-staff.ts`
 - [ ] `_actions/update-staff.ts`
 - [ ] `_actions/update-staff-status.ts`
@@ -777,6 +790,7 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
 - [ ] `_actions/upload-staff-document.ts` — Carga multipart vía `POST /media/upload` + `PATCH /staff/:id`
 
 ### Capa 3 — Componentes Client
+
 - [ ] `_components/StaffStatusBadge.tsx`
 - [ ] `_components/StaffTable.tsx` — tabla con filtros, paginación y menú de acciones
 - [ ] `_components/StaffForm.tsx` — formulario multi-sección con RHF + Zod
@@ -787,10 +801,12 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
 - [ ] `_components/StaffDocumentUploadModal.tsx` — Modal de carga de archivos (PDF/Imágenes) a `/media/upload`
 
 ### Capa 4 — React Query Hooks
+
 - [ ] `_hooks/use-staff.ts`
 - [ ] `_hooks/use-staff-member.ts`
 
 ### Capa 5 — Páginas RSC
+
 - [ ] `page.tsx` — Listado principal
 - [ ] `loading.tsx` — Skeleton de tabla
 - [ ] `error.tsx` — Pantalla de error con reset button
@@ -799,16 +815,19 @@ export function DeleteStaffDialog({ staffId, staffName }: Props) {
 - [ ] `nuevo/page.tsx` — Formulario de creación
 
 ### Capa 6 — Layout y Navegación
+
 - [ ] `layout.tsx` — Breadcrumb dinámico del módulo
 - [ ] Agregar ítem "Personal" al sidebar de `(admin)/layout.tsx` con ícono `Users` de Lucide
 
 ### Capa 7 — Instalación de Componentes Shadcn/UI
+
 ```bash
 npx shadcn@latest add table badge dialog alert-dialog form input select \
   tabs dropdown-menu avatar skeleton tooltip switch
 ```
 
 ### Capa 8 — Verificación y QA
+
 - [ ] Flujo E2E: Crear → Ver detalle → Editar → Cambiar estado → Eliminar
 - [ ] Validaciones Zod: campos requeridos, formato CI, mínimos/máximos
 - [ ] Carga de adjuntos: subir Cédula (PDF/Imagen) vía `POST /media/upload` y verificar persistencia en `documentUrls`
@@ -821,13 +840,12 @@ npx shadcn@latest add table badge dialog alert-dialog form input select \
 
 ## 13. Extensiones Futuras (Roadmap)
 
-| Fase | Feature Frontend |
-|:---|:---|
-| Fase 2 | Vista de Asistencia y calendario de horarios |
-| Fase 2 | Dashboard de horas trabajadas y cómputo de extras |
+| Fase   | Feature Frontend                                                     |
+| :----- | :------------------------------------------------------------------- |
+| Fase 2 | Vista de Asistencia y calendario de horarios                         |
+| Fase 2 | Dashboard de horas trabajadas y cómputo de extras                    |
 | Fase 2 | Panel de Pre-liquidación (IPS 9% / Patronal 16.5% / Aguinaldo 8.33%) |
-| Fase 2 | Alertas de vencimiento 48hs para altas/bajas |
-| Fase 3 | Botón "Exportar REI IPS (.txt)" |
-| Fase 3 | Generador de Planillas REGOBPAT (MTESS) |
-| Fase 3 | Dispersión bancaria — exportar CSV por banco |
-
+| Fase 2 | Alertas de vencimiento 48hs para altas/bajas                         |
+| Fase 3 | Botón "Exportar REI IPS (.txt)"                                      |
+| Fase 3 | Generador de Planillas REGOBPAT (MTESS)                              |
+| Fase 3 | Dispersión bancaria — exportar CSV por banco                         |

@@ -26,6 +26,8 @@ export async function updateRepresentative(
   try {
     await api.patch(`/clients/${clientId}/representatives/${id}`, validated.data, { headers });
     revalidatePath(`/clientes/${clientId}`);
+    revalidatePath(`/clientes/${clientId}/edit`);
+    revalidatePath("/clientes");
     return { success: true, data: undefined };
   } catch (error) {
     return handleActionError(error, "Error al actualizar el representante");

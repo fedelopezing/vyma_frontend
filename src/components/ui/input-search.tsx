@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -8,11 +8,13 @@ interface InputSearchProps {
 }
 
 const InputSearch: React.FC<InputSearchProps> = ({ onSearch, value: externalValue }) => {
+  const [prevExternalValue, setPrevExternalValue] = useState(externalValue);
   const [value, setValue] = useState(externalValue);
 
-  useEffect(() => {
+  if (prevExternalValue !== externalValue) {
+    setPrevExternalValue(externalValue);
     setValue(externalValue);
-  }, [externalValue]);
+  }
 
   const handleClear = () => {
     setValue("");

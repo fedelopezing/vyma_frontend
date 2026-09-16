@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { ClientType } from "@/@core";
 import { Eye, Pencil, Plus, Search, Building2 } from "lucide-react";
-import { getInitials } from "@/lib";
+import { getInitials, capitalize } from "@/lib";
 import { TablePagination } from "@/components/ui/table-pagination";
 
 export function ClientTable() {
@@ -128,10 +128,11 @@ export function ClientTable() {
               </TableRow>
             ) : (
               clientsData?.data.map((client) => {
-                const name =
+                const rawName =
                   client.clientType === ClientType.PERSONA_FISICA
-                    ? `${client.firstName} ${client.lastName}`
+                    ? `${client.firstName || ""} ${client.lastName || ""}`.trim()
                     : client.fantasyName || client.businessName;
+                const name = capitalize(rawName);
 
                 return (
                   <TableRow
@@ -149,11 +150,12 @@ export function ClientTable() {
                           <span className="font-semibold text-sm leading-tight text-foreground">
                             {name}
                           </span>
-                          {client.clientType === ClientType.PERSONA_JURIDICA && (
-                            <span className="text-xs text-muted-foreground">
-                              {client.businessName}
-                            </span>
-                          )}
+                          {client.clientType === ClientType.PERSONA_JURIDICA &&
+                            client.businessName && (
+                              <span className="text-xs text-muted-foreground">
+                                {capitalize(client.businessName)}
+                              </span>
+                            )}
                         </div>
                       </div>
                     </TableCell>

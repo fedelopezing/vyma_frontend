@@ -26,7 +26,11 @@ export default async function EditarContratoPage({ params }: PageProps) {
     notFound();
   }
 
-  const initialData: ClientContractFormData & { id: string } = {
+  const initialData: ClientContractFormData & {
+    id: string;
+    fileUrl?: string;
+    fileName?: string;
+  } = {
     contractType: contract.contractType,
     status: contract.status,
     monthlyAmount: contract.monthlyAmount,
@@ -36,6 +40,9 @@ export default async function EditarContratoPage({ params }: PageProps) {
     startDate: contract.startDate.split("T")[0],
     endDate: contract.endDate ? contract.endDate.split("T")[0] : undefined,
     notes: contract.notes || undefined,
+    serviceId: contract.serviceId ? Number(contract.serviceId) : undefined,
+    fileUrl: contract.fileUrl || undefined,
+    fileName: contract.fileName || undefined,
     id: contract.id,
   };
 

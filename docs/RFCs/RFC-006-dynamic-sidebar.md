@@ -8,6 +8,7 @@
 Actualmente el `AppSidebar` tiene los ítems de navegación hardcodeados como un array estático. El backend ya devuelve en el payload del login la lista de módulos activos de la empresa (`activeModules`) dentro del objeto de sesión NextAuth, pero el frontend no los utiliza para filtrar la navegación.
 
 **Sesión actual expuesta por NextAuth:**
+
 ```json
 {
   "user": {
@@ -28,18 +29,18 @@ Convertir el sidebar en dinámico: cada empresa verá solo los módulos que tien
 
 ## Módulos del Backend (`CompanyModule` Enum)
 
-| Módulo | Ruta Admin | Ícono |
-|:---|:---|:---|
-| `NEWS` | `/news` | `Newspaper` |
-| `EVENTS` | `/eventos` | `CalendarDays` |
-| `MEMBERS` | `/socios` | `UserCheck` |
-| `ADS` | `/publicidad` | `Megaphone` |
-| `EXCHANGE_RATES` | `/tipos-de-cambio` | `TrendingUp` |
-| `SCHEDULES` | `/horarios` | `Clock` |
-| `SCHEDULE_BREAKS` | `/descansos` | `Coffee` |
-| `SERVICES` | `/servicios` | `Settings2` |
-| `STAFF` | `/personal` | `Users` |
-| `CLIENTS` | `/clientes` | `Building2` |
+| Módulo            | Ruta Admin         | Ícono          |
+| :---------------- | :----------------- | :------------- |
+| `NEWS`            | `/news`            | `Newspaper`    |
+| `EVENTS`          | `/eventos`         | `CalendarDays` |
+| `MEMBERS`         | `/socios`          | `UserCheck`    |
+| `ADS`             | `/publicidad`      | `Megaphone`    |
+| `EXCHANGE_RATES`  | `/tipos-de-cambio` | `TrendingUp`   |
+| `SCHEDULES`       | `/horarios`        | `Clock`        |
+| `SCHEDULE_BREAKS` | `/descansos`       | `Coffee`       |
+| `SERVICES`        | `/servicios`       | `Settings2`    |
+| `STAFF`           | `/personal`        | `Users`        |
+| `CLIENTS`         | `/clientes`        | `Building2`    |
 
 ---
 
@@ -48,6 +49,7 @@ Convertir el sidebar en dinámico: cada empresa verá solo los módulos que tien
 ### Capa 1: Tipos
 
 #### [MODIFY] `src/@core/types/menu-item.type.ts`
+
 Agregar el campo opcional `module` para asociar cada ítem de menú al enum del backend.
 
 ```typescript
@@ -71,6 +73,7 @@ export type MenuItemType = {
 ### Capa 2: Registro Maestro de Módulos
 
 #### [NEW] `src/@core/config/modules-registry.ts`
+
 Único punto donde se mantiene el mapeo `CompanyModule → MenuItemType`. Agregar un módulo al sistema = agregar una línea a este archivo.
 
 ```typescript
@@ -195,6 +198,7 @@ export function buildNavItems(activeModules?: string[]): MenuItemType[] {
 ### Capa 3: AppSidebar
 
 #### [MODIFY] `src/components/sidebar/app-sidebar.tsx`
+
 Recibe `navItems: MenuItemType[]` como prop, eliminando el array estático `data`.
 
 ```tsx
@@ -231,6 +235,7 @@ export function AppSidebar({ navItems, ...props }: AppSidebarProps) {
 ### Capa 4: Layout RSC
 
 #### [MODIFY] `src/app/(admin)/layout.tsx`
+
 El RSC extrae `activeModules` de la sesión y calcula el nav antes de renderizar.
 
 ```tsx

@@ -16,12 +16,12 @@ El módulo permite que desde el Frontend se ingrese un documento (RUC/Cédula) y
 
 ### Decisiones Arquitectónicas Clave (v2.0)
 
-| Decisión | Alternativa Descartada | Razón |
-|:---|:---|:---|
-| **TuRuc API como proveedor PY** | Padrón offline (archivo .txt/.zip) | La DNIT eliminó la descarga masiva del portal. TuRuc es un servicio estable, gratuito, sin API key, basado en datos oficiales de la DNIT. |
-| **Caché local PostgreSQL (TTL 7 días)** | Consultar TuRuc en cada request | Reduce latencia (<2ms vs ~300ms) y resiliencia (funciona aunque TuRuc tenga downtime). |
-| **Sin `taxpayer_directory` para PY** | FTS sobre padrón local | Sin archivo masivo descargable, el directorio offline no aplica. La búsqueda por nombre usa la caché ya poblada. |
-| **Caché global (multi-tenant compartida)** | Caché por empresa | Maximiza hit-rate. El aislamiento de datos del cliente está en `ClientsModule`. |
+| Decisión                                   | Alternativa Descartada             | Razón                                                                                                                                     |
+| :----------------------------------------- | :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| **TuRuc API como proveedor PY**            | Padrón offline (archivo .txt/.zip) | La DNIT eliminó la descarga masiva del portal. TuRuc es un servicio estable, gratuito, sin API key, basado en datos oficiales de la DNIT. |
+| **Caché local PostgreSQL (TTL 7 días)**    | Consultar TuRuc en cada request    | Reduce latencia (<2ms vs ~300ms) y resiliencia (funciona aunque TuRuc tenga downtime).                                                    |
+| **Sin `taxpayer_directory` para PY**       | FTS sobre padrón local             | Sin archivo masivo descargable, el directorio offline no aplica. La búsqueda por nombre usa la caché ya poblada.                          |
+| **Caché global (multi-tenant compartida)** | Caché por empresa                  | Maximiza hit-rate. El aislamiento de datos del cliente está en `ClientsModule`.                                                           |
 
 ### Soporte Multi-País
 
@@ -48,23 +48,23 @@ sequenceDiagram
     Svc->>Svc: normalizeDocumentInput() → base + DV (Módulo 11)
 
     Svc->>Cache: findByRuc('PY', '4484207-4')
-    
+
     alt Cache HIT (válida, cacheExpiresAt > NOW())
         Cache-->>Svc: TaxpayerCache entity
         Svc-->>User: TaxpayerResponseDto (fromCache: true)
     else Cache MISS o expirada
         Svc->>TuRuc: GET /api/contribuyente/4484207 (timeout: 3s)
-        
+
         alt TuRuc responde OK
             TuRuc-->>Svc: { data: { razonSocial, estado, esPersonaJuridica... } }
-            
+
             opt Estado cambió (ej: ACTIVO → SUSPENDIDO)
                 Svc->>Events: emit('taxpayer.status_changed', event)
             end
-            
+
             Svc->>Cache: UPSERT (cacheExpiresAt = NOW() + 30d)
             Svc-->>User: TaxpayerResponseDto (fromCache: false)
-        
+
         else TuRuc no responde (timeout / error)
             Svc-->>User: TaxpayerResponseDto (found: false, manualEntryRequired: true, dv calculado)
         end
@@ -210,13 +210,13 @@ GET https://turuc.com.py/api/contribuyente/{rucBase}
 
 ### Mapeo a `ITaxpayerExternalData`
 
-| Campo TuRuc | Campo Interno | Transformación |
-|:---|:---|:---|
-| `razonSocial` | `businessName` | Directo |
+| Campo TuRuc         | Campo Interno  | Transformación                                          |
+| :------------------ | :------------- | :------------------------------------------------------ |
+| `razonSocial`       | `businessName` | Directo                                                 |
 | `esPersonaJuridica` | `taxpayerType` | `true` → `PERSONA_JURIDICA`, `false` → `PERSONA_FISICA` |
-| `estado` | `status` | `normalizeDnitStatus()` → enum `TaxpayerStatus` |
-| `dv` | `dv` | Convertido a string |
-| `ruc` | `ruc` | Directo (ya tiene formato `base-dv`) |
+| `estado`            | `status`       | `normalizeDnitStatus()` → enum `TaxpayerStatus`         |
+| `dv`                | `dv`           | Convertido a string                                     |
+| `ruc`               | `ruc`          | Directo (ya tiene formato `base-dv`)                    |
 
 > [!IMPORTANT]
 > TuRuc no retorna dirección, teléfono ni email. Los campos `address`, `city`, `phone`, `email` quedan `null` en la caché. Si en el futuro se requieren estos datos, se puede complementar con la API extendida de TuRuc para personas jurídicas (`/api/contribuyente/persona-juridica?ruc={ruc}`).
@@ -238,6 +238,7 @@ GET https://turuc.com.py/api/contribuyente/{rucBase}
 ```
 
 **Flujo de decisión de la caché:**
+
 1. `findByRuc(countryCode, ruc)` → ¿Existe y `cacheExpiresAt > NOW()`?
    - **SÍ** → Retorna de PG, `fromCache: true`.
    - **NO** → Consulta TuRuc, hace UPSERT en PG, retorna datos frescos, `fromCache: false`.
@@ -247,11 +248,11 @@ GET https://turuc.com.py/api/contribuyente/{rucBase}
 
 ## 7. Contrato de API REST
 
-| Método | Ruta | Descripción |
-|:---|:---|:---|
-| `GET` | `/api/v1/taxpayers/lookup` | Busca en caché → TuRuc → fallback manual. Parámetros: `document`, `country` (opt, default `PY`) |
-| `GET` | `/api/v1/taxpayers/validate-dv` | Cálculo offline del Dígito Verificador Módulo 11. Sin llamadas externas. Parámetros: `document`, `country` |
-| `GET` | `/api/v1/taxpayers/search` | Búsqueda por nombre/razón social sobre `taxpayer_cache` (trigram FTS). Parámetros: `q`, `search`, `limit`, `page`, `country` |
+| Método | Ruta                            | Descripción                                                                                                                  |
+| :----- | :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/v1/taxpayers/lookup`      | Busca en caché → TuRuc → fallback manual. Parámetros: `document`, `country` (opt, default `PY`)                              |
+| `GET`  | `/api/v1/taxpayers/validate-dv` | Cálculo offline del Dígito Verificador Módulo 11. Sin llamadas externas. Parámetros: `document`, `country`                   |
+| `GET`  | `/api/v1/taxpayers/search`      | Búsqueda por nombre/razón social sobre `taxpayer_cache` (trigram FTS). Parámetros: `q`, `search`, `limit`, `page`, `country` |
 
 ### Ejemplo de Respuesta `lookup` (éxito)
 
@@ -293,7 +294,7 @@ El evento `taxpayer.status_changed` se emite via `EventEmitter2` cuando el cron 
 
 ```typescript
 export enum TaxpayerEvents {
-  STATUS_CHANGED = 'taxpayer.status_changed',
+  STATUS_CHANGED = "taxpayer.status_changed",
 }
 
 export interface TaxpayerStatusChangedEvent {

@@ -11,7 +11,7 @@ export function useRepresentatives(clientId: string) {
       const { data } = await api.get(`/clients/${clientId}/representatives`);
       return data;
     },
-    staleTime: 60_000,
+    staleTime: 0,
     enabled: !!clientId,
   });
 }

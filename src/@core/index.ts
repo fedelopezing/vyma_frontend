@@ -10,12 +10,15 @@ export {
   ActivateAccountSchema,
 } from "@/@core/types/auth.types";
 export { type MenuItemType } from "@/@core/types/menu-item.type";
-export { type Service } from "@/@core/types/services.types";
+export { type Service, type ServiceQueryParams } from "@/@core/types/services.types";
 export { type Professional } from "@/@core/types/professionals.types";
 export * from "@/@core/types/staff.types";
 export * from "@/@core/types/clients.types";
 export * from "@/@core/types/api-response.types";
 export * from "@/@core/types/taxpayer.types";
+export * from "@/@core/types/places.types";
+export * from "@/@core/types/banks.types";
+export * from "@/@core/types/positions.types";
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";

@@ -38,15 +38,8 @@ export default async function ClientDetailPage({ params }: PageProps) {
       : client.fantasyName || client.businessName;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 p-6">
       <BreadcrumbSetter items={[{ title: "Clientes", url: "/clientes" }, { title: name }]} />
-
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Perfil del Cliente</h1>
-        <p className="text-xs text-muted-foreground">
-          Información general, sedes, representantes y contratos de {name}.
-        </p>
-      </div>
 
       <ClientDetailCard client={client} />
     </div>

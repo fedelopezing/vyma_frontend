@@ -4,6 +4,8 @@ import { StaffForm } from "../../_components/StaffForm";
 import { getStaffMemberById } from "../../_actions/get-staff-member";
 import { BreadcrumbSetter } from "@/components/sidebar/breadcrumb-setter";
 
+import { getAllEstablishments } from "../../../clientes/_actions/get-all-establishments";
+
 interface PageProps {
   params: Promise<{ id: string }>;
 }
@@ -14,7 +16,10 @@ export const metadata: Metadata = {
 
 export default async function EditStaffPage({ params }: PageProps) {
   const { id } = await params;
-  const staffMember = await getStaffMemberById(id);
+  const [staffMember, allEstablishments] = await Promise.all([
+    getStaffMemberById(id),
+    getAllEstablishments(),
+  ]);
 
   if (!staffMember) {
     notFound();
@@ -22,36 +27,59 @@ export default async function EditStaffPage({ params }: PageProps) {
 
   const fullName = `${staffMember.firstName} ${staffMember.lastName}`;
 
+  // Detectar si el colaborador tiene una sede asignada
+  let initialEstablishmentId: string | undefined = undefined;
+  if (allEstablishments && allEstablishments.length > 0) {
+    const numId = Number(id);
+    for (const est of allEstablishments) {
+      const assignments = (est as unknown as { staffAssignments?: unknown[] }).staffAssignments;
+      const isAssigned =
+        Array.isArray(assignments) &&
+        assignments.some((a: unknown) => {
+          if (typeof a === "object" && a !== null) {
+            const assignObj = a as { staffMemberId?: number; id?: number };
+            return assignObj.staffMemberId === numId || assignObj.id === numId;
+          }
+          return a === numId || a === String(numId);
+        });
+      if (isAssigned) {
+        initialEstablishmentId = est.id;
+        break;
+      }
+    }
+  }
+
   // Convert API data to form default values
   const defaultValues = {
     ...staffMember,
-    birthDate: staffMember.birthDate
-      ? new Date(staffMember.birthDate).toISOString().split("T")[0]
-      : undefined,
-    hireDate: new Date(staffMember.hireDate).toISOString().split("T")[0],
+    birthDate: staffMember.birthDate ? String(staffMember.birthDate).split("T")[0] : undefined,
+    hireDate: staffMember.hireDate ? String(staffMember.hireDate).split("T")[0] : "",
     terminationDate: staffMember.terminationDate
-      ? new Date(staffMember.terminationDate).toISOString().split("T")[0]
+      ? String(staffMember.terminationDate).split("T")[0]
       : undefined,
     hourlyRate: staffMember.hourlyRate ?? undefined,
+    address: staffMember.address ?? undefined,
+    assignedEstablishmentId: initialEstablishmentId,
   };
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-6">
+    <div className="p-6 space-y-6 max-w-5xl mx-auto pb-12">
       <BreadcrumbSetter
         items={[
           { title: "Personal", url: "/personal" },
-          { title: "Gestión de Personal", url: "/personal" },
-          { title: `Editar Legajo (${fullName})` },
+          { title: fullName, url: `/personal/${id}` },
+          { title: "Editar Legajo" },
         ]}
       />
 
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Editar Colaborador</h1>
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">Editar Colaborador</h1>
+        <p className="text-muted-foreground mt-2">
+          Actualiza los datos personales, condiciones laborales o esquema salarial del colaborador.
+        </p>
       </div>
 
-      <div className="bg-card border rounded-lg p-6">
-        <StaffForm staffId={staffMember.id} defaultValues={defaultValues} />
-      </div>
+      <StaffForm staffId={staffMember.id} defaultValues={defaultValues} />
     </div>
   );
 }

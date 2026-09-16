@@ -3,19 +3,24 @@
 ## 1. Architectural Proposal & Justification
 
 ### 1.1 Problema Detectado
+
 Actualmente, las Server Actions de la aplicación (como `createClient`, `updateClient`, `assignStaff`, etc.) capturan los errores en bloques `catch` genéricos y devuelven cadenas hardcodeadas como:
+
 ```typescript
 catch (error) {
   unstable_rethrow(error);
   return { success: false, error: "Error al crear el cliente" };
 }
 ```
+
 Esto genera los siguientes problemas críticos en la experiencia de usuario y arquitectura:
-1. **Pérdida del Mensaje del Backend:** Si NestJS responde con un error 400/409/422 (*ej: "El RUC 4484287-4 ya se encuentra registrado"* o un array de validación de `class-validator`), el mensaje es descartado y la UI solo muestra un Toast genérico e inútil (*"Error al crear el cliente"*).
+
+1. **Pérdida del Mensaje del Backend:** Si NestJS responde con un error 400/409/422 (_ej: "El RUC 4484287-4 ya se encuentra registrado"_ o un array de validación de `class-validator`), el mensaje es descartado y la UI solo muestra un Toast genérico e inútil (_"Error al crear el cliente"_).
 2. **Falta de Códigos de Estado y Tipificación:** La UI no puede distinguir entre un error de validación (400), un conflicto de duplicado (409), falta de permisos (403), sesión expirada (401) o caída del servidor (500).
 3. **Código Duplicado:** Cada Server Action implementa su propia lógica de captura `try/catch` sin un criterio unificado.
 
 ### 1.2 Propuesta de Solución
+
 Implementar una **Capa Centralizada de Normalización de Errores de API** (`src/lib/api-error.ts`) y un estándar unificado para los retornos de todas las Server Actions (`ActionResult<T>`).
 
 ```mermaid
@@ -55,12 +60,13 @@ export type ActionResult<T = unknown> = ActionSuccess<T> | ActionError;
 ### 2.2 Utilidad de Extracción (`src/lib/api-error.ts`)
 
 Esta utilidad:
+
 1. Detecta si el error proviene de Axios (`isAxiosError`).
 2. Extrae el `statusCode` HTTP real (`error.response?.status` o `500`).
 3. Normaliza `error.response?.data?.message`:
    - Si es un `string`, lo utiliza directamente.
    - Si es un `array` de strings (típico de NestJS `ValidationPipe`), lo unifica en un mensaje legible y llena el campo `details`.
-4. Si no hay conexión (red caída / `ECONNREFUSED`), genera un mensaje claro (*"No se pudo conectar con el servidor de Vyma"*).
+4. Si no hay conexión (red caída / `ECONNREFUSED`), genera un mensaje claro (_"No se pudo conectar con el servidor de Vyma"_).
 5. Respeta el mecanismo de navegación de Next.js mediante `unstable_rethrow` para evitar interceptar redirects internos.
 
 ```typescript
@@ -68,7 +74,10 @@ import axios from "axios";
 import { unstable_rethrow } from "next/navigation";
 import type { ActionError } from "@/@core";
 
-export function handleActionError(error: unknown, fallbackMessage = "Ocurrió un error inesperado"): ActionError {
+export function handleActionError(
+  error: unknown,
+  fallbackMessage = "Ocurrió un error inesperado",
+): ActionError {
   // Re-lanzar errores de control de flujo de Next.js (redirects, notFound)
   unstable_rethrow(error);
 
@@ -113,15 +122,27 @@ export function handleActionError(error: unknown, fallbackMessage = "Ocurrió un
     // Caso 3: Códigos de estado HTTP estándar
     switch (statusCode) {
       case 400:
-        return { success: false, statusCode, error: "Solicitud inválida. Revisa los datos ingresados." };
+        return {
+          success: false,
+          statusCode,
+          error: "Solicitud inválida. Revisa los datos ingresados.",
+        };
       case 401:
         return { success: false, statusCode, error: "Sesión no autorizada o expirada." };
       case 403:
-        return { success: false, statusCode, error: "No tienes permisos suficientes para realizar esta acción." };
+        return {
+          success: false,
+          statusCode,
+          error: "No tienes permisos suficientes para realizar esta acción.",
+        };
       case 404:
         return { success: false, statusCode, error: "El recurso solicitado no fue encontrado." };
       case 409:
-        return { success: false, statusCode, error: "Conflicto: El registro ya existe o está duplicado." };
+        return {
+          success: false,
+          statusCode,
+          error: "Conflicto: El registro ya existe o está duplicado.",
+        };
       case 500:
       default:
         return { success: false, statusCode, error: fallbackMessage };
@@ -149,6 +170,7 @@ export function handleActionError(error: unknown, fallbackMessage = "Ocurrió un
 ## 3. Ejemplo de Uso en Server Actions
 
 ### `src/app/(admin)/clientes/_actions/create-client.ts`
+
 ```typescript
 "use server";
 
@@ -185,6 +207,7 @@ export async function createClient(data: ClientFormData): Promise<ActionResult<{
 ## 4. UX/UI & Feedback en Formularios
 
 Al recibir la respuesta en el componente cliente (`ClientForm`, `QuickClientSheet`):
+
 ```typescript
 const result = await createClient(payload);
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { api, getAuthHeaders, handleActionError } from "@/lib";
+import { api, getAuthHeaders, handleActionError, objectToFormData } from "@/lib";
 import type { ActionResult } from "@/@core";
 import { ClientContractSchema } from "../_types";
 import type { ClientContractFormData } from "../_types";
@@ -25,10 +25,17 @@ export async function updateContract(
   }
 
   try {
+    const formData = objectToFormData(validated.data);
+
     await api.patch(
       `/clients/${clientId}/establishments/${establishmentId}/contracts/${id}`,
-      validated.data,
-      { headers },
+      formData,
+      {
+        headers: {
+          ...headers,
+          "Content-Type": "multipart/form-data",
+        },
+      },
     );
     revalidatePath(`/clientes/${clientId}/establecimientos/${establishmentId}`);
     return { success: true, data: undefined };

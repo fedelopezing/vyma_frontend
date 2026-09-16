@@ -48,15 +48,41 @@ export function getAvatarStyles(index: number): string {
 }
 
 /**
- * Capitaliza el nombre de la empresa a Title Case (ej. "vyma s.a." -> "Vyma S.A.")
+ * Capitaliza cadenas a Title Case respetando acentos, caracteres Unicode y siglas societarias (ej. "GONZÁLEZ, JUAN CARLOS" -> "González, Juan Carlos")
  */
-export function capitalize(str?: string): string {
+export function capitalize(str?: string | null): string {
   if (!str) return "";
   return str
     .toLowerCase()
-    .replace(/\b\w/g, (char) => char.toUpperCase())
+    .replace(/(?:^|[^\p{L}\p{N}])\p{L}/gu, (match) => match.toUpperCase())
     .replace(/\bS\.a\b/gi, "S.A.")
-    .replace(/\bSa\b/gi, "S.A.");
+    .replace(/\bSa\b/gi, "S.A.")
+    .replace(/\bS\.r\.l\b/gi, "S.R.L.")
+    .replace(/\bSrl\b/gi, "S.R.L.")
+    .replace(/\bS\.a\.e\.c\.a\b/gi, "S.A.E.C.A.")
+    .replace(/\bSaeca\b/gi, "S.A.E.C.A.")
+    .replace(/\bS\.a\.s\b/gi, "S.A.S.")
+    .replace(/\bSas\b/gi, "S.A.S.")
+    .replace(/\bE\.i\.r\.l\b/gi, "E.I.R.L.");
+}
+
+/**
+ * Formatea números enteros con separadores de miles para inputs en tiempo real (ej: 3000000 -> 3.000.000)
+ */
+export function formatNumberWithDots(val?: number | string | null): string {
+  if (val === undefined || val === null || val === "") return "";
+  const clean = String(val).replace(/\D/g, "");
+  if (!clean) return "";
+  return new Intl.NumberFormat("es-PY").format(Number(clean));
+}
+
+/**
+ * Parsea un string formateado con puntos a un número (ej: "3.000.000" -> 3000000)
+ */
+export function parseFormattedNumber(val?: string | null): number {
+  if (!val) return 0;
+  const clean = String(val).replace(/\./g, "").replace(/,/g, ".").replace(/\D/g, "");
+  return Number(clean) || 0;
 }
 
 /**
@@ -86,6 +112,32 @@ export function buildPageNumbers(current: number, total: number): (number | "…
   if (current < total - 2) pages.push("…");
   pages.push(total);
   return pages;
+}
+
+/**
+ * Convierte un objeto plano o formulario a FormData.
+ * Omite valores null o undefined, y claves excluidas opcionalmente.
+ * Adjunta instancias de Blob/File como binarios y el resto convertidos a string.
+ */
+export function objectToFormData(
+  data: Record<string, unknown>,
+  options?: { exclude?: string[] },
+): FormData {
+  const formData = new FormData();
+  const excludeSet = new Set(options?.exclude || []);
+
+  Object.entries(data).forEach(([key, value]) => {
+    if (excludeSet.has(key)) return;
+    if (value === undefined || value === null) return;
+
+    if (value instanceof Blob) {
+      formData.append(key, value);
+    } else {
+      formData.append(key, String(value));
+    }
+  });
+
+  return formData;
 }
 
 export { formatCurrency };

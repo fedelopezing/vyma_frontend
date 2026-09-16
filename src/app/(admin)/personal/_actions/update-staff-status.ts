@@ -1,8 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { unstable_rethrow } from "next/navigation";
-import { api, getAuthHeaders } from "@/lib";
+import { api, getAuthHeaders, handleActionError } from "@/lib";
 import { UpdateStaffStatusSchema } from "../_types";
 import type { UpdateStaffStatusFormData } from "../_types";
 
@@ -15,12 +14,16 @@ export async function updateStaffStatus(id: number, data: UpdateStaffStatusFormD
   }
 
   try {
-    await api.patch(`/staff/${id}/status`, validated.data, { headers });
+    const res = await api.patch(
+      `/staff/${id}/status`,
+      { status: validated.data.status },
+      { headers },
+    );
     revalidatePath(`/personal/${id}`);
     revalidatePath("/personal");
-    return { success: true };
+    revalidatePath("/clientes", "layout");
+    return { success: true, data: res.data };
   } catch (error) {
-    unstable_rethrow(error);
-    return { success: false, error: "Error al actualizar el estado" };
+    return handleActionError(error, "Error al actualizar el estado del colaborador");
   }
 }

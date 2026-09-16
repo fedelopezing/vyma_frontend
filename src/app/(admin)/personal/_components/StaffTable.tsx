@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { StaffStatus } from "@/@core";
 import { Eye, Pencil, Plus, Search, UserX } from "lucide-react";
-import { getInitials } from "@/lib";
+import { getInitials, capitalize } from "@/lib";
 import { formatNationalId } from "../_lib/formatters";
 import { TablePagination } from "@/components/ui/table-pagination";
 
@@ -35,7 +35,12 @@ export function StaffTable() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<StaffStatus | undefined>();
 
-  const { data: staffData, isLoading } = useStaff({
+  const {
+    data: staffData,
+    isLoading,
+    isError,
+    error,
+  } = useStaff({
     page,
     limit: 10,
     search: search || undefined,
@@ -124,7 +129,19 @@ export function StaffTable() {
                   </TableCell>
                 </TableRow>
               ))
-            ) : staffData?.data.length === 0 ? (
+            ) : isError ? (
+              <TableRow>
+                <TableCell colSpan={6} className="text-center py-12 text-destructive">
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <UserX className="h-8 w-8 text-destructive/50" />
+                    <p className="text-sm font-medium">
+                      {(error as { response?: { data?: { message?: string } } })?.response?.data
+                        ?.message || "Error al cargar los colaboradores de la empresa."}
+                    </p>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ) : !staffData?.data || staffData.data.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="text-center py-12 text-muted-foreground">
                   <div className="flex flex-col items-center justify-center gap-2">
@@ -134,7 +151,7 @@ export function StaffTable() {
                 </TableCell>
               </TableRow>
             ) : (
-              staffData?.data.map((staff) => (
+              staffData.data.map((staff) => (
                 <TableRow
                   key={staff.id}
                   className="hover:bg-muted/40 transition-colors border-border/40"
@@ -148,7 +165,7 @@ export function StaffTable() {
                       </Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-sm leading-tight text-foreground">
-                          {staff.firstName} {staff.lastName}
+                          {capitalize(`${staff.firstName} ${staff.lastName}`)}
                         </span>
                         <span className="text-xs text-muted-foreground">{staff.email || "-"}</span>
                       </div>
@@ -203,8 +220,8 @@ export function StaffTable() {
       {staffData && (
         <TablePagination
           page={page}
-          total={staffData.meta.total}
-          limit={staffData.meta.limit}
+          total={staffData.meta?.total ?? (staffData as unknown as { total?: number })?.total ?? 0}
+          limit={staffData.meta?.limit ?? (staffData as unknown as { limit?: number })?.limit ?? 10}
           onPageChange={setPage}
           entityName="colaboradores"
         />

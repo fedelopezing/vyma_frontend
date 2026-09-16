@@ -6,22 +6,24 @@ Este documento explica paso a paso cómo ejecutar y aprovechar los **5 Workflows
 
 ## 📑 Resumen de Comandos y Agentes
 
-| Comando Slash | Agente / Rol | Casos de Uso Frecuentes en Vyma SaaS |
-| :--- | :--- | :--- |
-| **`/brand-architect`** | Arquitecto de Marca y Tokens | Definir guías de estilo, tokens HSL para Dark Mode y auditar colores hardcodeados en la app. |
-| **`/art-director`** | Director de Arte UI/UX | Diseñar la estético Bento Grid/Glassmorphism para dashboards y generar `MASTER.md`. |
-| **`/ui-craft-engineer`** | Ingeniero Frontend UI | Codificar y refactorizar componentes Next.js 15 (Sidebar, Tablas, Modales) con shadcn/ui. |
-| **`/creative-assets`** | Especialista en Activos Creativos | Crear el logo de Vyma, banderas OpenGraph, banners de marketing e iconos SVG dinámicos. |
-| **`/slide-strategist`** | Estratega de Presentaciones | Generar Pitch Decks en HTML5 con Chart.js para presentar Vyma SaaS a inversores o clientes. |
+| Comando Slash            | Agente / Rol                      | Casos de Uso Frecuentes en Vyma SaaS                                                         |
+| :----------------------- | :-------------------------------- | :------------------------------------------------------------------------------------------- |
+| **`/brand-architect`**   | Arquitecto de Marca y Tokens      | Definir guías de estilo, tokens HSL para Dark Mode y auditar colores hardcodeados en la app. |
+| **`/art-director`**      | Director de Arte UI/UX            | Diseñar la estético Bento Grid/Glassmorphism para dashboards y generar `MASTER.md`.          |
+| **`/ui-craft-engineer`** | Ingeniero Frontend UI             | Codificar y refactorizar componentes Next.js 15 (Sidebar, Tablas, Modales) con shadcn/ui.    |
+| **`/creative-assets`**   | Especialista en Activos Creativos | Crear el logo de Vyma, banderas OpenGraph, banners de marketing e iconos SVG dinámicos.      |
+| **`/slide-strategist`**  | Estratega de Presentaciones       | Generar Pitch Decks en HTML5 con Chart.js para presentar Vyma SaaS a inversores o clientes.  |
 
 ---
 
 ## 1️⃣ Workflow: `/brand-architect` (Arquitecto de Marca y Tokens)
 
 ### 🎯 Propósito en Vyma SaaS
+
 Establecer la identidad corporativa de Vyma (paleta de colores primaria, fuentes como Inter/Outfit, escalas de grises neutros y radios de borde), sincronizar el archivo `docs/brand-guidelines.md` hacia `assets/design-tokens.css` / `json` y auditar que ningún componente del frontend tenga colores hardcodeados en Tailwind (ej. `bg-[#6366f1]`).
 
 ### 💬 Ejemplo de Instrucción para la IA
+
 ```text
 /brand-architect
 
@@ -29,6 +31,7 @@ Define las variables HSL de la marca Vyma para el tema oscuro y claro. La marca 
 ```
 
 ### ⚡ Pasos y Comandos que Ejecutará el Agente:
+
 1. **Actualizar la guía de marca:** Edita o valida `docs/brand-guidelines.md`.
 2. **Sincronizar tokens:**
    ```bash
@@ -44,9 +47,11 @@ Define las variables HSL de la marca Vyma para el tema oscuro y claro. La marca 
 ## 2️⃣ Workflow: `/art-director` (Director de Arte UI/UX)
 
 ### 🎯 Propósito en Vyma SaaS
+
 Tomar requerimientos funcionales de una nueva pantalla (por ejemplo, la vista del Dashboard Principal de Métricas Multi-empresa o la vista de Configuración de Roles `/admin/roles`) y definir la dirección estético, paleta, componentes y reglas de experiencia de usuario generando un archivo de diseño persistente.
 
 ### 💬 Ejemplo de Instrucción para la IA
+
 ```text
 /art-director
 
@@ -54,6 +59,7 @@ Necesitamos diseñar la pantalla de Dashboard Principal para Vyma SaaS. Debe ser
 ```
 
 ### ⚡ Pasos y Comandos que Ejecutará el Agente:
+
 1. **Ejecutar la Inteligencia de Diseño UI/UX:**
    ```bash
    python .agents/skills/ui-ux-pro-max/scripts/search.py "saas analytics dashboard bento grid dark mode" --design-system --persist -p "Vyma SaaS"
@@ -69,9 +75,11 @@ Necesitamos diseñar la pantalla de Dashboard Principal para Vyma SaaS. Debe ser
 ## 3️⃣ Workflow: `/ui-craft-engineer` (Ingeniero Frontend UI)
 
 ### 🎯 Propósito en Vyma SaaS
+
 Construir o refactorizar código en React 19 / Next.js 15 (usando Tailwind CSS, `shadcn/ui`, y Lucide/Solar Icons) respetando estrictamente el archivo `MASTER.md` y los tokens semánticos del sistema.
 
 ### 💬 Ejemplo de Instrucción para la IA
+
 ```text
 /ui-craft-engineer
 
@@ -79,6 +87,7 @@ Refactoriza la barra lateral `src/components/sidebar/app-sidebar.tsx` de Vyma. A
 ```
 
 ### ⚡ Pasos y Comandos que Ejecutará el Agente:
+
 1. **Añadir componentes base de shadcn si faltan:**
    ```bash
    python .agents/skills/ui-styling/scripts/shadcn_add.py avatar dropdown-menu collapsible tooltip
@@ -87,16 +96,18 @@ Refactoriza la barra lateral `src/components/sidebar/app-sidebar.tsx` de Vyma. A
    - Garantizar el uso de clases semánticas (`bg-primary`, `hover:bg-accent`, `text-muted-foreground`).
    - Aplicar la clase de transición `transition-all duration-200 ease-in-out`.
    - Reemplazar imágenes HTML por `<Image>` de `next/image`.
-   - Utilizar componentes hoja (*leaf components*) en `_components/` cuando requiera estado de cliente (`'use client'`).
+   - Utilizar componentes hoja (_leaf components_) en `_components/` cuando requiera estado de cliente (`'use client'`).
 
 ---
 
 ## 4️⃣ Workflow: `/creative-assets` (Especialista en Activos Creativos)
 
 ### 🎯 Propósito en Vyma SaaS
+
 Generar logotipos vectoriales, imágenes promocionales OpenGraph para redes sociales (`1200x630`), favicons, mockups de marca e iconos SVG personalizados para las distintas funciones del SaaS (ej. icono de Multi-tenant, icono de Roles/Permisos).
 
 ### 💬 Ejemplo de Instrucción para la IA
+
 ```text
 /creative-assets
 
@@ -104,6 +115,7 @@ Genera una imagen de vista previa OpenGraph (1200x630px) para promocionar Vyma S
 ```
 
 ### ⚡ Pasos y Comandos que Ejecutará el Agente:
+
 1. **Generar el logo o recurso SVG inicial con IA:**
    ```bash
    python .agents/skills/design/scripts/logo/generate.py --brand "Vyma" --style minimalist --industry tech
@@ -122,9 +134,11 @@ Genera una imagen de vista previa OpenGraph (1200x630px) para promocionar Vyma S
 ## 5️⃣ Workflow: `/slide-strategist` (Estratega de Presentaciones y Pitch Decks)
 
 ### 🎯 Propósito en Vyma SaaS
+
 Crear presentaciones ejecutivas e interactivas en HTML5 (para demostraciones a clientes Enterprise, onboarding de usuarios o Pitch Decks de inversión de Vyma SaaS) con gráficos dinámicos en Chart.js y navegación por teclado.
 
 ### 💬 Ejemplo de Instrucción para la IA
+
 ```text
 /slide-strategist
 
@@ -138,6 +152,7 @@ Crea un Pitch Deck de 8 diapositivas en HTML5 para Vyma SaaS. Debe incluir:
 ```
 
 ### ⚡ Pasos y Comandos que Ejecutará el Agente:
+
 1. **Buscar estrategias y fórmulas de copywriting:**
    ```bash
    python .agents/skills/design-system/scripts/search-slides.py "investor pitch deck saas"

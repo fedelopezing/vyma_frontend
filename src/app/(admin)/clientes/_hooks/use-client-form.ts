@@ -1,14 +1,16 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { ClientType, TaxCondition } from "@/@core";
+import { capitalize } from "@/lib";
 import { ClientSchema, type ClientFormData } from "../_types";
 import { createClient } from "../_actions/create-client";
 import { updateClient } from "../_actions/update-client";
+import { createEstablishment } from "../_actions/create-establishment";
 import { useTaxpayerLookup } from "./use-taxpayer-lookup";
 import {
   FISCAL_FIELDS,
@@ -26,6 +28,12 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<string>("fiscal");
 
+  const [createHeadquarters, setCreateHeadquarters] = useState<boolean>(true);
+  const [headquartersCoords, setHeadquartersCoords] = useState<{
+    lat?: number;
+    lon?: number;
+  } | null>(null);
+
   const form = useForm<ClientFormData>({
     resolver: zodResolver(ClientSchema),
     defaultValues: initialData || {
@@ -41,20 +49,30 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
       emailPrimary: "",
       emailSecondary: "",
       phone: "",
-      fiscalDepartment: "",
-      fiscalDistrict: "",
-      fiscalLocality: "",
-      fiscalNeighborhood: "",
-      fiscalAddress: "",
+      fiscalAddress: {
+        displayName: "",
+        addressLine1: "",
+        addressLine2: "",
+        street: "",
+        housenumber: "",
+        district: "",
+        city: "",
+        state: "",
+        postcode: "",
+        country: "",
+        latitude: undefined,
+        longitude: undefined,
+        resultType: "",
+      },
     },
   });
 
-  const clientType = form.watch("clientType");
+  const clientType = useWatch({ control: form.control, name: "clientType" });
   const errors = form.formState.errors;
 
   // ── Taxpayer Lookup & Debounce ──────────────────────────────────
   const [debouncedRuc, setDebouncedRuc] = useState<string>("");
-  const rawRuc = form.watch("ruc");
+  const rawRuc = useWatch({ control: form.control, name: "ruc" });
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedRuc(rawRuc || ""), 600);
@@ -78,7 +96,8 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
       }
 
       if (taxpayerData.businessName) {
-        form.setValue("businessName", taxpayerData.businessName, { shouldValidate: true });
+        const formattedName = capitalize(taxpayerData.businessName);
+        form.setValue("businessName", formattedName, { shouldValidate: true });
         const { lastName, firstName } = parseTaxpayerName(taxpayerData.businessName);
         if (lastName) form.setValue("lastName", lastName, { shouldValidate: true });
         if (firstName) form.setValue("firstName", firstName, { shouldValidate: true });
@@ -91,7 +110,18 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
       }
 
       if (taxpayerData.address) {
-        form.setValue("fiscalAddress", taxpayerData.address, { shouldValidate: false });
+        form.setValue("fiscalAddress.displayName", taxpayerData.address, { shouldValidate: false });
+        form.setValue("fiscalAddress.addressLine1", taxpayerData.address, {
+          shouldValidate: false,
+        });
+        form.setValue(
+          "fiscalAddress",
+          {
+            displayName: taxpayerData.address,
+            addressLine1: taxpayerData.address,
+          },
+          { shouldValidate: false },
+        );
       }
 
       toast.success(`Contribuyente encontrado: ${taxpayerData.businessName || taxpayerData.ruc}`);
@@ -200,10 +230,54 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
         }
 
         if (result.success) {
-          toast.success(
-            initialData ? "Cliente actualizado correctamente" : "Cliente creado correctamente",
-          );
-          router.push("/clientes");
+          const createdClientId = result.data?.id;
+
+          // Si es un cliente nuevo y tiene activado crear sede principal
+          if (!initialData && createdClientId && createHeadquarters) {
+            try {
+              const establishmentName =
+                data.businessName?.trim() ||
+                [data.firstName, data.lastName].filter(Boolean).join(" ").trim() ||
+                "Sede Principal";
+
+              const establishmentAddress = data.fiscalAddress
+                ? {
+                    ...data.fiscalAddress,
+                    latitude: headquartersCoords?.lat ?? data.fiscalAddress.latitude,
+                    longitude: headquartersCoords?.lon ?? data.fiscalAddress.longitude,
+                  }
+                : headquartersCoords
+                  ? {
+                      latitude: headquartersCoords.lat,
+                      longitude: headquartersCoords.lon,
+                    }
+                  : undefined;
+
+              await createEstablishment(createdClientId, {
+                name: establishmentName,
+                isHeadquarters: true,
+                address: establishmentAddress,
+                phone: data.phone || undefined,
+                email: data.emailPrimary || undefined,
+                geofenceRadiusMeters: 50,
+              });
+              toast.success("Cliente y Sede Principal creados correctamente");
+            } catch {
+              toast.success("Cliente creado correctamente");
+              toast.warning("No se pudo registrar automáticamente la sede principal");
+            }
+          } else {
+            toast.success(
+              initialData ? "Cliente actualizado correctamente" : "Cliente creado correctamente",
+            );
+          }
+
+          // Redirección al perfil del cliente creado o lista si es edición
+          if (!initialData && createdClientId) {
+            router.push(`/clientes/${createdClientId}`);
+          } else {
+            router.push("/clientes");
+          }
         } else {
           toast.error(result.error || "Ocurrió un error al guardar el cliente");
         }
@@ -211,7 +285,7 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
         toast.error("Ocurrió un error inesperado");
       }
     },
-    [initialData, router],
+    [initialData, router, createHeadquarters, headquartersCoords],
   );
 
   // ── Atajos de Teclado (F12 o Ctrl+Enter) ───────────────────────
@@ -233,6 +307,10 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
     clientType,
     activeTab,
     setActiveTab,
+    createHeadquarters,
+    setCreateHeadquarters,
+    headquartersCoords,
+    setHeadquartersCoords,
     isLookingUp,
     taxpayerData,
     isLookupError,

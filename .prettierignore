@@ -16,6 +16,9 @@ package-lock.json
 .specify/
 .agents/
 skills-lock.json
+graphify-out/
+*.tsbuildinfo
+docs/
 
 # Public assets
 public/

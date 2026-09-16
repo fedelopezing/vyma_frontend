@@ -1,4 +1,5 @@
 import { ClientType } from "@/@core";
+import { capitalize } from "@/lib";
 import type { ClientFormData } from "../_types";
 
 export const FISCAL_FIELDS = [
@@ -15,13 +16,7 @@ export const FISCAL_FIELDS = [
 
 export const CONTACT_FIELDS = ["emailPrimary", "emailSecondary", "phone"];
 
-export const DOMICILE_FIELDS = [
-  "fiscalDepartment",
-  "fiscalDistrict",
-  "fiscalLocality",
-  "fiscalNeighborhood",
-  "fiscalAddress",
-];
+export const DOMICILE_FIELDS = ["fiscalAddress"];
 
 /**
  * Parsea el nombre/razón social devuelto por la DNIT para segregar nombres y apellidos.
@@ -35,8 +30,8 @@ export function parseTaxpayerName(rawName: string): { lastName: string; firstNam
   if (trimmed.includes(",")) {
     const parts = trimmed.split(",").map((s) => s.trim());
     return {
-      lastName: parts[0] || "",
-      firstName: parts.slice(1).join(" ").trim() || "",
+      lastName: capitalize(parts[0] || ""),
+      firstName: capitalize(parts.slice(1).join(" ").trim() || ""),
     };
   }
 
@@ -44,18 +39,18 @@ export function parseTaxpayerName(rawName: string): { lastName: string; firstNam
   const tokens = trimmed.split(/\s+/);
   if (tokens.length >= 3) {
     return {
-      lastName: tokens.slice(0, 2).join(" "),
-      firstName: tokens.slice(2).join(" "),
+      lastName: capitalize(tokens.slice(0, 2).join(" ")),
+      firstName: capitalize(tokens.slice(2).join(" ")),
     };
   } else if (tokens.length === 2) {
     return {
-      lastName: tokens[0],
-      firstName: tokens[1],
+      lastName: capitalize(tokens[0]),
+      firstName: capitalize(tokens[1]),
     };
   }
 
   return {
-    lastName: trimmed,
+    lastName: capitalize(trimmed),
     firstName: "",
   };
 }
@@ -81,11 +76,25 @@ export function formatClientPayload(data: ClientFormData): ClientFormData {
   if (!payload.emailSecondary?.trim()) payload.emailSecondary = undefined;
   if (!payload.phone?.trim()) payload.phone = undefined;
   if (!payload.fantasyName?.trim()) payload.fantasyName = undefined;
-  if (!payload.fiscalDepartment?.trim()) payload.fiscalDepartment = undefined;
-  if (!payload.fiscalDistrict?.trim()) payload.fiscalDistrict = undefined;
-  if (!payload.fiscalLocality?.trim()) payload.fiscalLocality = undefined;
-  if (!payload.fiscalNeighborhood?.trim()) payload.fiscalNeighborhood = undefined;
-  if (!payload.fiscalAddress?.trim()) payload.fiscalAddress = undefined;
+
+  if (payload.fiscalAddress) {
+    const hasAnyValue = Object.values(payload.fiscalAddress).some(
+      (val) => val !== null && val !== undefined && val !== "",
+    );
+    if (!hasAnyValue) {
+      payload.fiscalAddress = undefined;
+    } else if (!payload.fiscalAddress.displayName?.trim()) {
+      const parts = [
+        payload.fiscalAddress.addressLine1,
+        payload.fiscalAddress.district,
+        payload.fiscalAddress.city,
+        payload.fiscalAddress.state,
+      ].filter((p) => typeof p === "string" && p.trim().length > 0);
+      if (parts.length > 0) {
+        payload.fiscalAddress.displayName = parts.join(", ");
+      }
+    }
+  }
 
   return payload;
 }

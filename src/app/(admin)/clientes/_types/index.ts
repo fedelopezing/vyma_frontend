@@ -9,6 +9,26 @@ import {
   ContractStatus,
 } from "@/@core";
 
+// ─── Address Schema ───────────────────────────────────────────────────────────
+
+export const AddressSchema = z.object({
+  displayName: z.string().max(255).nullable().optional(),
+  addressLine1: z.string().max(255).nullable().optional(),
+  addressLine2: z.string().max(255).nullable().optional(),
+  street: z.string().max(150).nullable().optional(),
+  housenumber: z.string().max(20).nullable().optional(),
+  district: z.string().max(100).nullable().optional(),
+  city: z.string().max(100).nullable().optional(),
+  state: z.string().max(100).nullable().optional(),
+  postcode: z.string().max(20).nullable().optional(),
+  country: z.string().max(100).nullable().optional(),
+  latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
+  longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
+  resultType: z.string().max(50).nullable().optional(),
+});
+
+export type AddressFormData = z.infer<typeof AddressSchema>;
+
 // ─── Client Schema ────────────────────────────────────────────────────────────
 
 export const ClientSchema = z
@@ -50,11 +70,7 @@ export const ClientSchema = z
       .optional(),
     phone: z.string().max(30).nullable().optional(),
     // Domicilio Fiscal
-    fiscalDepartment: z.string().max(100).nullable().optional(),
-    fiscalDistrict: z.string().max(100).nullable().optional(),
-    fiscalLocality: z.string().max(100).nullable().optional(),
-    fiscalNeighborhood: z.string().max(100).nullable().optional(),
-    fiscalAddress: z.string().max(255).nullable().optional(),
+    fiscalAddress: AddressSchema.nullable().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.clientType === ClientType.PERSONA_JURIDICA) {
@@ -129,19 +145,31 @@ export const EstablishmentSchema = z.object({
   padronNumber: z.string().max(30).nullable().optional(),
   estateFincaNumber: z.string().max(30).nullable().optional(),
   // Contacto
-  phone: z.string().max(30).nullable().optional(),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .refine(
+      (val) => {
+        if (!val) return true;
+        const clean = val.replace(/\D/g, "");
+        return clean.length >= 6 && clean.length <= 15 && /^[\d\s\-+().]+$/.test(val);
+      },
+      { message: "Número de teléfono inválido (ej: 0981 123 456 o +595 21 123456)" },
+    )
+    .nullable()
+    .optional(),
   email: z
     .string()
     .trim()
     .max(150)
-    .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
-      message: "Email inválido",
+    .refine((val) => !val || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val), {
+      message: "Correo electrónico inválido (ej: sede@empresa.com)",
     })
     .nullable()
     .optional(),
-  address: z.string().max(255).nullable().optional(),
   locationReference: z.string().max(255).nullable().optional(),
-  // Geocerca (opcional Fase 1)
+  address: AddressSchema.nullable().optional(),
   latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
   longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
   geofenceRadiusMeters: z.coerce.number().int().min(10).max(5000).nullable().optional(),
@@ -161,6 +189,9 @@ export const ClientContractSchema = z.object({
   startDate: z.string().min(1, "La fecha de inicio es obligatoria"),
   endDate: z.string().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
+  serviceId: z.coerce.number().int().positive().nullable().optional(),
+  file: z.any().optional(),
+  removeFile: z.boolean().optional(),
 });
 
 // ─── Staff Assignment Schema ──────────────────────────────────────────────────

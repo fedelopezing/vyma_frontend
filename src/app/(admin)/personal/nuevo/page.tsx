@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NewStaffPage() {
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-6">
+    <div className="space-y-6 max-w-5xl mx-auto pb-12">
       <BreadcrumbSetter
         items={[
           { title: "Personal", url: "/personal" },
@@ -16,13 +16,15 @@ export default function NewStaffPage() {
           { title: "Nuevo Colaborador" },
         ]}
       />
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Nuevo Colaborador</h1>
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">Nuevo Colaborador</h1>
+        <p className="text-muted-foreground mt-2">
+          Completa los datos de identificación, información laboral y salarial para registrar un
+          nuevo colaborador en la empresa.
+        </p>
       </div>
 
-      <div className="bg-card border rounded-lg p-6">
-        <StaffForm />
-      </div>
+      <StaffForm />
     </div>
   );
 }

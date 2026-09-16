@@ -1,6 +1,22 @@
 import { z } from "zod";
 import { StaffStatus, ContractType, PaymentType, StaffGender } from "@/@core";
 
+export const AddressSchema = z.object({
+  displayName: z.string().max(255).nullable().optional(),
+  addressLine1: z.string().max(255).nullable().optional(),
+  addressLine2: z.string().max(255).nullable().optional(),
+  street: z.string().max(150).nullable().optional(),
+  housenumber: z.string().max(20).nullable().optional(),
+  district: z.string().max(100).nullable().optional(),
+  city: z.string().max(100).nullable().optional(),
+  state: z.string().max(100).nullable().optional(),
+  postcode: z.string().max(20).nullable().optional(),
+  country: z.string().max(100).nullable().optional(),
+  latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
+  longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
+  resultType: z.string().max(50).nullable().optional(),
+});
+
 export const StaffMemberSchema = z.object({
   userId: z.number().nullable().optional(),
   // Datos personales
@@ -12,8 +28,16 @@ export const StaffMemberSchema = z.object({
     .max(20, "CI no puede exceder 20 caracteres")
     .regex(/^[\d.]+$/, "La CI solo debe contener números y puntos"),
   phone: z.string().max(30).nullable().optional(),
-  email: z.string().email("Email inválido").max(150).nullable().optional(),
-  address: z.string().max(255).nullable().optional(),
+  email: z
+    .string()
+    .trim()
+    .max(150)
+    .refine((val) => !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Email inválido",
+    })
+    .nullable()
+    .optional(),
+  address: AddressSchema.nullable().optional(),
   gender: z.nativeEnum(StaffGender).default(StaffGender.OTHER),
   birthDate: z.string().nullable().optional(),
   // Datos laborales
@@ -22,6 +46,7 @@ export const StaffMemberSchema = z.object({
   hireDate: z.string().min(1, "La fecha de ingreso es obligatoria"),
   terminationDate: z.string().nullable().optional(),
   assignedLocation: z.string().max(255).nullable().optional(),
+  assignedEstablishmentId: z.string().nullable().optional(),
   // Parámetros salariales
   baseSalary: z.coerce
     .number({ invalid_type_error: "Debe ser un número" })

@@ -1,4 +1,6 @@
 import axios, { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from "axios";
+import { signOut } from "next-auth/react";
+import { toast } from "react-toastify";
 
 // ── Tipos y Aumentos ─────────────────────────────────────────────────────────
 
@@ -97,8 +99,13 @@ const onRequest = async (
 const onResponseError = async (error: AxiosError): Promise<unknown> => {
   const originalRequest = error.config as InternalAxiosRequestConfig | undefined;
 
-  // Si es un error 401 y aún no hemos reintentado esta petición
-  if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
+  // Si es un error 401, estamos en el cliente (navegador) y aún no hemos reintentado
+  if (
+    typeof window !== "undefined" &&
+    error.response?.status === 401 &&
+    originalRequest &&
+    !originalRequest._retry
+  ) {
     // Si ya hay un refresh en curso, encolamos la petición
     if (isRefreshing) {
       return new Promise<string>((resolve, reject) => {
@@ -148,12 +155,26 @@ const onResponseError = async (error: AxiosError): Promise<unknown> => {
       // Si el refresh falla (ej. refresh token expirado/revocado), limpiamos la caché y deslogueamos
       clearAuthCache();
       processQueue(refreshError, null);
-      if (typeof window !== "undefined") {
-        window.location.href = "/login";
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        toast.error("Tu sesión ha expirado por inactividad. Por favor, vuelve a iniciar sesión.", {
+          toastId: "session-expired",
+        });
+        signOut({ callbackUrl: "/login", redirect: true });
       }
       return Promise.reject(refreshError);
     } finally {
       isRefreshing = false;
+    }
+  }
+
+  // Si fue un 401 que ya se reintentó y volvió a fallar
+  if (typeof window !== "undefined" && error.response?.status === 401 && originalRequest?._retry) {
+    clearAuthCache();
+    if (window.location.pathname !== "/login") {
+      toast.error("Tu sesión ha expirado por inactividad. Por favor, vuelve a iniciar sesión.", {
+        toastId: "session-expired",
+      });
+      signOut({ callbackUrl: "/login", redirect: true });
     }
   }
 

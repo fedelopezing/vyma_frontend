@@ -202,6 +202,17 @@ export const authConfig = {
     },
 
     authorized({ auth, request: { nextUrl } }) {
+      const isPublic = ROUTES.publicPaths.some((p) => nextUrl.pathname.startsWith(p));
+      const hasRefreshError = auth?.error === "RefreshAccessTokenError";
+
+      // Si el token falló al renovarse, bloqueamos el acceso a rutas protegidas
+      if (hasRefreshError) {
+        if (!isPublic) {
+          return Response.redirect(new URL(ROUTES.signIn, nextUrl));
+        }
+        return true;
+      }
+
       const isLoggedIn = !!auth?.user;
       const requiresSelection = auth?.requiresCompanySelection === true;
       const accessResult = evaluateAccess(isLoggedIn, requiresSelection, nextUrl.pathname);

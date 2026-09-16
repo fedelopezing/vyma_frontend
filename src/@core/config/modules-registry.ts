@@ -98,12 +98,15 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     items: [{ title: "Gestión de Descansos", url: "/descansos" }],
   },
   [CompanyModule.SERVICES]: {
-    title: "Servicios",
-    url: "/servicios",
+    title: "Configuraciones",
+    url: "/configuraciones/servicios",
     icon: Settings2,
     module: CompanyModule.SERVICES,
-    implemented: false, // 🔧 en desarrollo
-    items: [{ title: "Gestión de Servicios", url: "/servicios" }],
+    implemented: true,
+    items: [
+      { title: "Servicios", url: "/configuraciones/servicios" },
+      { title: "Profesionales", url: "/configuraciones/profesionales" },
+    ],
   },
   [CompanyModule.STAFF]: {
     title: "Personal",
@@ -119,7 +122,10 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     icon: Building2,
     module: CompanyModule.CLIENTS,
     implemented: true,
-    items: [{ title: "Gestión de Clientes", url: "/clientes" }],
+    items: [
+      { title: "Gestión de Clientes", url: "/clientes" },
+      { title: "Establecimientos", url: "/clientes/establecimientos" },
+    ],
   },
 };
 

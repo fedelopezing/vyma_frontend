@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ClientesPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6">
       <BreadcrumbSetter
         items={[{ title: "Clientes", url: "/clientes" }, { title: "Gestión de Clientes" }]}
       />

@@ -71,6 +71,12 @@ export function handleActionError(
           statusCode,
           error: "Conflicto: El registro ya existe o está duplicado.",
         };
+      case 413:
+        return {
+          success: false,
+          statusCode,
+          error: "El archivo adjunto supera el tamaño máximo permitido (5 MB).",
+        };
       case 500:
       default:
         return { success: false, statusCode, error: fallbackMessage };

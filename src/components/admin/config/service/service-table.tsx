@@ -42,7 +42,7 @@ const ServiceTable = ({ services }: { services: Service[] }) => {
               </TableCell>
               <TableCell className="capitalize-first-letter">{service.description}</TableCell>
               <TableCell>{service.durationMinutes} min.</TableCell>
-              <TableCell>{formatCurrency(parseInt(service.price))}</TableCell>
+              <TableCell>{formatCurrency(Number(service.price))}</TableCell>
               <TableCell>
                 <Badge className={service.isActive ? "badge-success" : "badge-danger"}>
                   {service.isActive ? "Active" : "Inactive"}

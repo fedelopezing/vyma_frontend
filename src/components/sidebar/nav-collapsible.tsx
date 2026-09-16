@@ -13,6 +13,32 @@ import { MenuItemType } from "@/@core";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
+type SubItem = NonNullable<MenuItemType["items"]>[number];
+
+/**
+ * Determina si un subítem de navegación debe considerarse activo.
+ * - Coincidencia exacta con la ruta actual.
+ * - Coincidencia por prefijo (subrutas), cediendo prioridad si existe un subítem
+ *   hermano con una ruta más específica que también coincide con la URL.
+ */
+function isSubItemActive(subItem: SubItem, pathname: string, siblings?: SubItem[]): boolean {
+  if (subItem.url === "#") return false;
+  if (pathname === subItem.url) return true;
+
+  const isPrefixMatch = subItem.url !== "/" && pathname.startsWith(`${subItem.url}/`);
+  if (!isPrefixMatch) return false;
+
+  const hasMoreSpecificSiblingMatch = siblings?.some(
+    (sibling) =>
+      sibling !== subItem &&
+      sibling.url !== "#" &&
+      sibling.url.length > subItem.url.length &&
+      (pathname === sibling.url || pathname.startsWith(`${sibling.url}/`)),
+  );
+
+  return !hasMoreSpecificSiblingMatch;
+}
+
 const NavCollapsible = ({ item }: { item: MenuItemType }) => {
   const pathname = usePathname();
 
@@ -33,10 +59,7 @@ const NavCollapsible = ({ item }: { item: MenuItemType }) => {
         <CollapsibleContent>
           <SidebarMenuSub className="ml-6 border-l-transparent pl-4 space-y-1">
             {item.items?.map((subItem) => {
-              const isSubActive =
-                subItem.url !== "#" &&
-                (pathname === subItem.url ||
-                  (subItem.url !== "/" && pathname.startsWith(`${subItem.url}/`)));
+              const isSubActive = isSubItemActive(subItem, pathname, item.items);
               return (
                 <SidebarMenuSubItem key={subItem.title}>
                   <SidebarMenuSubButton

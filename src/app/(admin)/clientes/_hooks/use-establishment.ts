@@ -11,7 +11,7 @@ export function useEstablishment(clientId: string, establishmentId: string) {
       const { data } = await api.get(`/clients/${clientId}/establishments/${establishmentId}`);
       return data;
     },
-    staleTime: 60_000,
+    staleTime: 0,
     enabled: !!clientId && !!establishmentId,
   });
 }
