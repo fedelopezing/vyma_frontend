@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Search, X, SlidersHorizontal, CalendarDays } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -35,14 +35,16 @@ interface NewsFiltersBarProps {
 
 export function NewsFiltersBar({ filters, onChange, onReset, isLoading }: NewsFiltersBarProps) {
   const currentQuery = filters.q ?? filters.search ?? "";
+  const [prevQuery, setPrevQuery] = useState(currentQuery);
   const [localSearch, setLocalSearch] = useState(currentQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showDateFilters, setShowDateFilters] = useState(!!(filters.dateFrom || filters.dateTo));
 
-  // Sync external reset
-  useEffect(() => {
-    setLocalSearch(filters.q ?? filters.search ?? "");
-  }, [filters.q, filters.search]);
+  // Sync external reset during render
+  if (prevQuery !== currentQuery) {
+    setPrevQuery(currentQuery);
+    setLocalSearch(currentQuery);
+  }
 
   const handleSearchChange = (value: string) => {
     setLocalSearch(value);

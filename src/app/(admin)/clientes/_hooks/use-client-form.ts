@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -67,12 +67,12 @@ export function useClientForm({ initialData }: UseClientFormOptions = {}) {
     },
   });
 
-  const clientType = form.watch("clientType");
+  const clientType = useWatch({ control: form.control, name: "clientType" });
   const errors = form.formState.errors;
 
   // ── Taxpayer Lookup & Debounce ──────────────────────────────────
   const [debouncedRuc, setDebouncedRuc] = useState<string>("");
-  const rawRuc = form.watch("ruc");
+  const rawRuc = useWatch({ control: form.control, name: "ruc" });
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedRuc(rawRuc || ""), 600);

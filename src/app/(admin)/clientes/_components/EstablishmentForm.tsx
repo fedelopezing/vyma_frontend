@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -116,12 +116,14 @@ export function EstablishmentForm({
     }
   };
 
-  const geofenceRadius = form.watch("geofenceRadiusMeters") || 50;
+  const geofenceRadius = useWatch({ control: form.control, name: "geofenceRadiusMeters" }) || 50;
 
   // Extraer y normalizar coordenadas observadas
-  const watchedAddress = form.watch("address");
-  const rawWatchedLat = watchedAddress?.latitude ?? form.watch("latitude");
-  const rawWatchedLon = watchedAddress?.longitude ?? form.watch("longitude");
+  const watchedAddress = useWatch({ control: form.control, name: "address" });
+  const watchedLat = useWatch({ control: form.control, name: "latitude" });
+  const watchedLon = useWatch({ control: form.control, name: "longitude" });
+  const rawWatchedLat = watchedAddress?.latitude ?? watchedLat;
+  const rawWatchedLon = watchedAddress?.longitude ?? watchedLon;
 
   const activeLat =
     rawWatchedLat != null && !isNaN(Number(rawWatchedLat))

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -127,7 +127,7 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
       },
   });
 
-  const contractType = form.watch("contractType");
+  const contractType = useWatch({ control: form.control, name: "contractType" });
 
   const onSubmit = async (data: ClientContractFormData) => {
     try {

@@ -16,22 +16,30 @@ export function usePlacesSearch(query: string, options: UsePlacesSearchOptions =
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [prevQuery, setPrevQuery] = useState(query);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const trimmedQuery = query.trim();
 
-  useEffect(() => {
-    const trimmedQuery = query.trim();
-
+  if (prevQuery !== query) {
+    setPrevQuery(query);
     if (trimmedQuery.length < minChars) {
       setResults([]);
       setIsLoading(false);
       setError(null);
+    }
+  }
+
+  useEffect(() => {
+    const trimmed = query.trim();
+
+    if (trimmed.length < minChars) {
       return;
     }
 
-    setIsLoading(true);
-    setError(null);
-
     const handler = setTimeout(async () => {
+      setIsLoading(true);
+      setError(null);
+
       // Cancel previous in-flight request if exists
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
@@ -41,7 +49,7 @@ export function usePlacesSearch(query: string, options: UsePlacesSearchOptions =
 
       try {
         const response = await api.get<PlaceResponseDto[]>("/places/search", {
-          params: { q: trimmedQuery, limit },
+          params: { q: trimmed, limit },
           signal: abortControllerRef.current.signal,
         });
 

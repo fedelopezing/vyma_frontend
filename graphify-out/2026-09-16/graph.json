@@ -54974,54 +54974,6 @@
     },
     {
       "source": "src_app_admin_clientes_components_contractform_contractform",
-      "target": "src_lib_utils_formatcurrency",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L169",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_admin_clientes_components_contractform_contractform",
-      "target": "src_lib_utils_formatnumberwithdots",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L322",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_admin_clientes_components_contractform_contractform",
-      "target": "src_lib_utils_parseformattednumber",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L326",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_admin_clientes_components_contractform_contractform",
-      "target": "src_app_admin_clientes_hooks_use_services_useactiveservices",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L59",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_admin_clientes_components_contractform_contractform",
       "target": "src_app_admin_clientes_actions_update_contract_updatecontract",
       "relation": "calls",
       "_origin": "ast",
@@ -55029,7 +54981,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L90",
+      "source_location": "L136",
       "weight": 1.0
     },
     {
@@ -55041,7 +54993,55 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
-      "source_location": "L92",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_admin_clientes_components_contractform_contractform",
+      "target": "src_lib_utils_formatcurrency",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
+      "source_location": "L215",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_admin_clientes_components_contractform_contractform",
+      "target": "src_lib_utils_formatnumberwithdots",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
+      "source_location": "L368",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_admin_clientes_components_contractform_contractform",
+      "target": "src_lib_utils_parseformattednumber",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
+      "source_location": "L372",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_admin_clientes_components_contractform_contractform",
+      "target": "src_app_admin_clientes_hooks_use_services_useactiveservices",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/app/(admin)/clientes/_components/ContractForm.tsx",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
