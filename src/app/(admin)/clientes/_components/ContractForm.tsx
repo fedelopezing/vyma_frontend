@@ -39,7 +39,7 @@ import { ClientContractSchema, type ClientContractFormData } from "../_types";
 import { createContract } from "../_actions/create-contract";
 import { updateContract } from "../_actions/update-contract";
 import { formatCurrency, formatNumberWithDots, parseFormattedNumber } from "@/lib";
-import { Loader2, FileText, Trash2, ExternalLink, CloudUpload, Handshake, DollarSign, Paperclip } from "lucide-react";
+import { Loader2, FileText, Trash2, ExternalLink, CloudUpload, Handshake, DollarSign, Paperclip, CheckCircle2, RefreshCw } from "lucide-react";
 import { useActiveServices } from "../_hooks/use-services";
 
 interface ContractFormProps {
@@ -56,7 +56,53 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
   const router = useRouter();
   const queryClient = useQueryClient();
   const [fileRemoved, setFileRemoved] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [pendingFileName, setPendingFileName] = useState<string>("");
   const { data: services, isLoading: isLoadingServices } = useActiveServices();
+
+  const handleFileSelect = (file: File | undefined, onChange: (file: File | undefined) => void) => {
+    if (!file) {
+      setSelectedFile(null);
+      setUploadProgress(null);
+      setPendingFileName("");
+      onChange(undefined);
+      return;
+    }
+
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("Solo se admiten documentos en formato PDF.");
+      return;
+    }
+
+    const MAX_SIZE_BYTES = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE_BYTES) {
+      toast.error("El archivo supera el límite máximo de 5MB.");
+      return;
+    }
+
+    setPendingFileName(file.name);
+    setUploadProgress(20);
+
+    const interval = setInterval(() => {
+      setUploadProgress((prev) => {
+        if (prev === null) return null;
+        if (prev >= 85) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 25;
+      });
+    }, 80);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      setUploadProgress(null);
+      setSelectedFile(file);
+      onChange(file);
+      toast.info(`Contrato "${file.name}" adjuntado correctamente.`);
+    }, 450);
+  };
 
   const form = useForm<ClientContractFormData>({
     resolver: zodResolver(ClientContractSchema),
@@ -434,14 +480,15 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                 Documento Respaldo (PDF)
               </Label>
 
-              {initialData?.fileUrl && !fileRemoved && (
+              {/* Caso 1: Archivo ya existente en el servidor (modo edición) */}
+              {initialData?.fileUrl && !fileRemoved && !selectedFile && (
                 <div className="group relative flex items-center justify-between p-4 bg-muted/30 hover:bg-muted/50 rounded-xl border border-border/70 transition-all duration-200">
                   <div className="flex items-center space-x-4 overflow-hidden">
                     <div className="p-3 bg-background shadow-sm rounded-lg text-primary border border-border/50 group-hover:scale-105 transition-transform">
                       <FileText className="w-6 h-6" />
                     </div>
                     <div className="truncate">
-                      <p className="text-sm font-semibold leading-none truncate mb-1">
+                      <p className="text-sm font-semibold leading-none truncate mb-1 text-foreground">
                         {initialData.fileName || "Contrato_Firmado.pdf"}
                       </p>
                       <a
@@ -471,54 +518,127 @@ export function ContractForm({ clientId, establishmentId, initialData }: Contrac
                 </div>
               )}
 
-              {(!initialData?.fileUrl || fileRemoved) && (
+              {/* Caso 2: Carga en curso, archivo adjunto o dropzone para nuevo archivo */}
+              {(!initialData?.fileUrl || fileRemoved || selectedFile) && (
                 <FormField
                   control={form.control}
                   name="file"
                   render={({ field: { onChange, onBlur, name, ref } }) => (
                     <FormItem>
                       <FormControl>
-                        <div className="relative border-2 border-dashed border-border/60 hover:border-primary/50 bg-muted/20 hover:bg-muted/40 transition-colors rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer">
-                          <CloudUpload className="w-10 h-10 text-muted-foreground mb-3" />
-                          <p className="text-sm font-medium text-foreground mb-1">
-                            Haz clic para adjuntar el contrato
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Solo archivos <strong>PDF</strong>. Tamaño máximo 5MB.
-                          </p>
-                          <Input
-                            type="file"
-                            name={name}
-                            ref={ref}
-                            onBlur={onBlur}
-                            accept="application/pdf"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (!file) {
-                                onChange(undefined);
-                                return;
-                              }
-                              if (
-                                file.type !== "application/pdf" &&
-                                !file.name.toLowerCase().endsWith(".pdf")
-                              ) {
-                                toast.error("Solo se admiten documentos en formato PDF.");
-                                e.target.value = "";
-                                onChange(undefined);
-                                return;
-                              }
-                              const MAX_SIZE_BYTES = 5 * 1024 * 1024;
-                              if (file.size > MAX_SIZE_BYTES) {
-                                toast.error("El archivo supera el límite máximo de 5MB.");
-                                e.target.value = "";
-                                onChange(undefined);
-                                return;
-                              }
-                              toast.info(`Contrato "${file.name}" adjuntado correctamente.`);
-                              onChange(file);
-                            }}
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                          />
+                        <div>
+                          {/* Estado A: Procesando / Cargando el documento con barra de progreso */}
+                          {uploadProgress !== null && (
+                            <div className="p-6 bg-muted/20 border border-primary/30 rounded-xl flex flex-col items-center justify-center gap-3 transition-all duration-300">
+                              <div className="flex items-center gap-3.5 w-full max-w-md">
+                                <div className="p-2.5 bg-primary/10 rounded-lg text-primary shrink-0">
+                                  <Loader2 className="w-5 h-5 animate-spin" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between text-xs mb-1.5">
+                                    <span className="font-medium text-foreground truncate max-w-[220px]">
+                                      {pendingFileName}
+                                    </span>
+                                    <span className="text-primary font-mono font-semibold">{uploadProgress}%</span>
+                                  </div>
+                                  <div className="w-full bg-secondary/80 rounded-full h-2 overflow-hidden">
+                                    <div
+                                      className="bg-primary h-2 rounded-full transition-all duration-200 ease-out"
+                                      style={{ width: `${uploadProgress}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                              <p className="text-xs text-muted-foreground animate-pulse">
+                                Verificando y procesando documento PDF...
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Estado B: Documento cargado y adjuntado con éxito */}
+                          {uploadProgress === null && selectedFile && (
+                            <div className="group relative flex items-center justify-between p-4 bg-primary/5 hover:bg-primary/10 rounded-xl border border-primary/20 hover:border-primary/30 transition-all duration-200">
+                              <div className="flex items-center space-x-4 overflow-hidden">
+                                <div className="p-3 bg-primary/10 text-primary rounded-lg border border-primary/20 group-hover:scale-105 transition-transform">
+                                  <FileText className="w-6 h-6" />
+                                </div>
+                                <div className="truncate">
+                                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                    <p className="text-sm font-semibold leading-none truncate text-foreground">
+                                      {selectedFile.name}
+                                    </p>
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                                      <CheckCircle2 className="w-3 h-3" /> Listo para adjuntar
+                                    </span>
+                                  </div>
+                                  <p className="text-xs text-muted-foreground">
+                                    {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB &bull; Documento PDF
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-2 shrink-0">
+                                <div className="relative">
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    className="gap-1.5 cursor-pointer text-xs h-8"
+                                  >
+                                    <RefreshCw className="w-3.5 h-3.5" />
+                                    Cambiar
+                                  </Button>
+                                  <input
+                                    type="file"
+                                    accept="application/pdf"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      if (file) handleFileSelect(file, onChange);
+                                    }}
+                                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                  />
+                                </div>
+
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleFileSelect(undefined, onChange)}
+                                  className="text-destructive hover:text-destructive hover:bg-destructive/10 h-8 px-2.5"
+                                  title="Quitar archivo"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Estado C: Dropzone vacío para seleccionar archivo */}
+                          {uploadProgress === null && !selectedFile && (
+                            <div className="group relative border-2 border-dashed border-border/60 hover:border-primary/50 bg-muted/20 hover:bg-muted/40 transition-colors rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer">
+                              <CloudUpload className="w-10 h-10 text-muted-foreground group-hover:text-primary transition-colors mb-3" />
+                              <p className="text-sm font-medium text-foreground mb-1">
+                                Haz clic para adjuntar el contrato
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                Solo archivos <strong>PDF</strong>. Tamaño máximo 5MB.
+                              </p>
+                              <Input
+                                type="file"
+                                name={name}
+                                ref={ref}
+                                onBlur={onBlur}
+                                accept="application/pdf"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                    handleFileSelect(file, onChange);
+                                  }
+                                }}
+                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                              />
+                            </div>
+                          )}
                         </div>
                       </FormControl>
                       <FormMessage />

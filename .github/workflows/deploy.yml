@@ -1,83 +1,76 @@
-name: Deploy to Production (CentOS 7)
+name: Deploy Frontend NextJS to Linode
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main # O la rama que uses para producción (ej. develop o main)
+  workflow_dispatch: # Permite ejecutar el deploy manualmente desde la interfaz de GitHub
 
 jobs:
-  deploy:
-    name: Build & Deploy
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout del código
+      - name: Checkout del repositorio
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version: '20'
+          cache: 'npm'
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
-      - name: Generar .env.production
+      - name: Generar variables de entorno para producción
         run: |
           cat << 'EOF' > .env.production
           NODE_ENV=production
-          NEXT_PUBLIC_API_URL="https://backend.puntocode.com.py"
+          NEXT_PUBLIC_API_URL="${{ secrets.NEXT_PUBLIC_API_URL }}"
           AUTH_TRUST_HOST=true
-          AUTH_URL="https://vyma.puntocode.com.py"
-          NEXTAUTH_URL="https://vyma.puntocode.com.py"
+          AUTH_URL="${{ secrets.NEXTAUTH_URL }}"
+          NEXTAUTH_URL="${{ secrets.NEXTAUTH_URL }}"
           AUTH_SECRET="${{ secrets.AUTH_SECRET }}"
           SESSION_SECRET="${{ secrets.SESSION_SECRET }}"
           EOF
+          cp .env.production .env
 
-      - name: Compilar y empaquetar Next.js Standalone
+      - name: Compilar proyecto Next.js (Standalone)
         run: npm run build:pack
+        env:
+          NODE_ENV: production
+          NODE_OPTIONS: '--max_old_space_size=4096'
 
-      - name: Limpiar compilación anterior en el servidor CentOS
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            rm -rf /var/www/nodejs/vyma-admin/.next
+      - name: Preparar archivos para despliegue
+        run: |
+          mkdir -p deploy
+          # Copiar archivos generados por standalone (incluyendo node_modules liviano y .next)
+          cp -a .next/standalone/. deploy/
+          # Asegurar que public y .next/static estén en su ubicación para servir assets
+          cp -r public deploy/ 2>/dev/null || true
+          mkdir -p deploy/.next
+          cp -r .next/static deploy/.next/ 2>/dev/null || true
+          cp ecosystem.config.js deploy/
+          cp .env.production deploy/.env.production
+          cp .env.production deploy/.env
 
-      - name: Copiar archivos compilados al servidor CentOS (SCP)
-        uses: appleboy/scp-action@v0.1.7
+      - name: Desplegar hacia Linode vía rsync (Zero-Downtime)
+        uses: easingthemes/ssh-deploy@v5.1.0
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          source: ".next/standalone/*"
-          target: "/var/www/nodejs/vyma-admin"
-          strip_components: 2
-          overwrite: true
-
-      # Paso extra recomendado: Copiar .env.production para que Standalone lo lea
-      - name: Copiar archivo .env.production al servidor
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          source: ".env.production"
-          target: "/var/www/nodejs/vyma-admin"
-          overwrite: true
-
-      - name: Reiniciar aplicación en PM2 vía SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            cd /var/www/nodejs/vyma-admin
-            pm2 restart ecosystem.config.js --update-env || pm2 restart vyma-admin --update-env
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          ARGS: '-rlgoDz --delete --exclude="logs" --exclude=".env"'
+          SOURCE: 'deploy/'
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          REMOTE_PORT: ${{ secrets.SSH_PORT }}
+          TARGET: ${{ secrets.TARGET_DIR }}
+          SCRIPT_AFTER_REQUIRED: true
+          SCRIPT_AFTER: |
+            TARGET_PATH="${{ secrets.TARGET_DIR }}"
+            cd "$TARGET_PATH"
+            mkdir -p logs
+            # Si no existe .env en el servidor, asegurar copia desde .env.production
+            [ ! -f .env ] && cp .env.production .env 2>/dev/null || true
+            # Recargar PM2 sin downtime (cluster) o iniciar si es la primera vez
+            pm2 reload ecosystem.config.js --update-env || pm2 start ecosystem.config.js
