@@ -55,11 +55,8 @@ import { ReservationStatusBadge } from "./ReservationStatusBadge";
 import { AssignStaffDialog } from "./AssignStaffDialog";
 import { useReservations } from "../_hooks";
 import { deleteReservation } from "../_actions";
-import { formatCurrency } from "@/lib";
-import {
-  RESERVATION_STATUSES,
-  STATUS_LABELS,
-} from "../_types";
+import { formatCurrency, toStartOfDayIso, toEndOfDayIso } from "@/lib";
+import { RESERVATION_STATUSES, STATUS_LABELS } from "../_types";
 import type {
   PaginatedReservations,
   Reservation,
@@ -77,7 +74,7 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
 
   // Filters & Pagination State
   const [page, setPage] = React.useState(1);
-  const [limit] = React.useState(15);
+  const [limit, setLimit] = React.useState(10);
   const [status, setStatus] = React.useState<ReservationStatus | "ALL">("ALL");
   const [scheduledAtFrom, setScheduledAtFrom] = React.useState("");
   const [scheduledAtTo, setScheduledAtTo] = React.useState("");
@@ -95,15 +92,15 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
       page,
       limit,
       status: status === "ALL" ? undefined : status,
-      scheduledAtFrom: scheduledAtFrom ? new Date(scheduledAtFrom).toISOString() : undefined,
-      scheduledAtTo: scheduledAtTo ? new Date(scheduledAtTo).toISOString() : undefined,
+      scheduledAtFrom: toStartOfDayIso(scheduledAtFrom),
+      scheduledAtTo: toEndOfDayIso(scheduledAtTo),
     };
   }, [page, limit, status, scheduledAtFrom, scheduledAtTo]);
 
-  const { data } = useReservations(queryParams, initialData);
+  const { data, isFetching } = useReservations(queryParams, initialData);
 
   const reservations = data?.data || [];
-  const total = data?.total || 0;
+  const total = data?.meta?.total ?? data?.total ?? reservations.length;
 
   const handleResetFilters = () => {
     setStatus("ALL");
@@ -112,8 +109,7 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
     setPage(1);
   };
 
-  const hasActiveFilters =
-    status !== "ALL" || scheduledAtFrom !== "" || scheduledAtTo !== "";
+  const hasActiveFilters = status !== "ALL" || scheduledAtFrom !== "" || scheduledAtTo !== "";
 
   const handleDelete = () => {
     if (!selectedForDelete) return;
@@ -166,8 +162,9 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
             <span className="text-[11px] text-muted-foreground font-medium">Desde:</span>
             <Input
               type="date"
-              className="h-8 text-xs w-36"
+              className="h-8 text-xs w-36 cursor-pointer bg-background/50 focus:bg-background"
               value={scheduledAtFrom}
+              onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
               onChange={(e) => {
                 setScheduledAtFrom(e.target.value);
                 setPage(1);
@@ -180,14 +177,42 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
             <span className="text-[11px] text-muted-foreground font-medium">Hasta:</span>
             <Input
               type="date"
-              className="h-8 text-xs w-36"
+              className="h-8 text-xs w-36 cursor-pointer bg-background/50 focus:bg-background"
               value={scheduledAtTo}
+              onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
               onChange={(e) => {
                 setScheduledAtTo(e.target.value);
                 setPage(1);
               }}
             />
           </div>
+
+          {/* Selector de límite por página */}
+          <Select
+            value={String(limit)}
+            onValueChange={(val) => {
+              setLimit(Number(val));
+              setPage(1);
+            }}
+          >
+            <SelectTrigger className="h-8 text-xs w-28 bg-background/50">
+              <SelectValue placeholder="Límite" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="5" className="text-xs">
+                5 por pág.
+              </SelectItem>
+              <SelectItem value="10" className="text-xs">
+                10 por pág.
+              </SelectItem>
+              <SelectItem value="20" className="text-xs">
+                20 por pág.
+              </SelectItem>
+              <SelectItem value="50" className="text-xs">
+                50 por pág.
+              </SelectItem>
+            </SelectContent>
+          </Select>
 
           {hasActiveFilters && (
             <Button
@@ -204,8 +229,11 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
         </div>
 
         {/* Contador rápido */}
-        <div className="text-xs text-muted-foreground font-medium shrink-0 text-right pr-1">
-          Total: <span className="font-semibold font-mono text-foreground">{total}</span> reservas
+        <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium shrink-0 text-right pr-1">
+          {isFetching && <Loader2 className="h-3 w-3 animate-spin text-primary" />}
+          <span>
+            Total: <span className="font-semibold font-mono text-foreground">{total}</span> reservas
+          </span>
         </div>
       </div>
 
@@ -227,7 +255,9 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
             {reservations.length === 0 ? (
               <TableEmptyState
                 colSpan={7}
-                title={hasActiveFilters ? "Sin reservas encontradas" : "No hay reservas registradas"}
+                title={
+                  hasActiveFilters ? "Sin reservas encontradas" : "No hay reservas registradas"
+                }
                 description={
                   hasActiveFilters
                     ? "Ninguna reserva coincide con los filtros aplicados."
@@ -246,8 +276,7 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
                 const formattedDate = format(dateObj, "d MMM yyyy", { locale: es });
                 const formattedTime = format(dateObj, "HH:mm");
 
-                const isPriceOverridden =
-                  reservation.effectivePrice !== reservation.basePrice;
+                const isPriceOverridden = reservation.effectivePrice !== reservation.basePrice;
 
                 return (
                   <TableRow
@@ -315,10 +344,7 @@ export function ReservationsTable({ initialData }: ReservationsTableProps) {
                     </TableCell>
 
                     {/* Acciones */}
-                    <TableCell
-                      className="py-3 text-center"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <TableCell className="py-3 text-center" onClick={(e) => e.stopPropagation()}>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button

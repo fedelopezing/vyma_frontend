@@ -140,4 +140,20 @@ export function objectToFormData(
   return formData;
 }
 
+/**
+ * Convierte un valor de fecha (YYYY-MM-DD) al inicio del día en formato ISO (00:00:00).
+ */
+export function toStartOfDayIso(dateStr?: string | null): string | undefined {
+  if (!dateStr) return undefined;
+  return new Date(`${dateStr}T00:00:00`).toISOString();
+}
+
+/**
+ * Convierte un valor de fecha (YYYY-MM-DD) al final del día en formato ISO (23:59:59.999).
+ */
+export function toEndOfDayIso(dateStr?: string | null): string | undefined {
+  if (!dateStr) return undefined;
+  return new Date(`${dateStr}T23:59:59.999`).toISOString();
+}
+
 export { formatCurrency };

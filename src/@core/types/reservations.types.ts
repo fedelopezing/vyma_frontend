@@ -1,19 +1,9 @@
 export type ReservationStatus =
-  | 'DRAFT'
-  | 'CONFIRMED'
-  | 'EN_ROUTE'
-  | 'IN_PROGRESS'
-  | 'COMPLETED'
-  | 'RESCHEDULED'
-  | 'CANCELLED';
+  "DRAFT" | "CONFIRMED" | "EN_ROUTE" | "IN_PROGRESS" | "COMPLETED" | "RESCHEDULED" | "CANCELLED";
 
-export type StaffAssignmentRole = 'LEAD' | 'OPERATIVE';
+export type StaffAssignmentRole = "LEAD" | "OPERATIVE";
 
-export type PriceOverrideMotive =
-  | 'COMMERCIAL'
-  | 'URGENCY'
-  | 'LOGISTICS'
-  | 'ITEM_CONDITION';
+export type PriceOverrideMotive = "COMMERCIAL" | "URGENCY" | "LOGISTICS" | "ITEM_CONDITION";
 
 export interface AssignedStaffDto {
   staffMemberId: number;
@@ -37,7 +27,7 @@ export interface ReservationClientSummary {
   ruc: string;
 }
 
-export type ReservationLocationType = 'IN_HOUSE' | 'ESTABLISHMENT' | 'CUSTOM_ADDRESS';
+export type ReservationLocationType = "IN_HOUSE" | "ESTABLISHMENT" | "CUSTOM_ADDRESS";
 
 export interface CustomAddressDto {
   street: string;
@@ -102,9 +92,17 @@ export interface ReservationQueryParams {
 
 export interface PaginatedReservations {
   data: Reservation[];
-  total: number;
-  page: number;
-  limit: number;
+  meta?: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+    hasNextPage?: boolean;
+    hasPrevPage?: boolean;
+  };
+  total?: number;
+  page?: number;
+  limit?: number;
   totalPages?: number;
 }
 

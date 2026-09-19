@@ -3,13 +3,7 @@
 import * as React from "react";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  Users,
-  ShieldCheck,
-  Trash2,
-  AlertCircle,
-  Loader2,
-} from "lucide-react";
+import { Users, ShieldCheck, Trash2, AlertCircle, Loader2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -252,10 +246,7 @@ function AssignStaffFormContent({
                   <Select
                     value={assignment.assignmentRole}
                     onValueChange={(val) =>
-                      handleRoleChange(
-                        assignment.staffMemberId,
-                        val as StaffAssignmentRole,
-                      )
+                      handleRoleChange(assignment.staffMemberId, val as StaffAssignmentRole)
                     }
                     disabled={isPending}
                   >
@@ -289,20 +280,10 @@ function AssignStaffFormContent({
       </div>
 
       <DialogFooter className="gap-2 sm:gap-0 pt-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onClose}
-          disabled={isPending}
-        >
+        <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={isPending}>
           Cancelar
         </Button>
-        <Button
-          type="submit"
-          size="sm"
-          disabled={isPending || assignments.length === 0}
-        >
+        <Button type="submit" size="sm" disabled={isPending || assignments.length === 0}>
           {isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
           Confirmar Asignación
         </Button>

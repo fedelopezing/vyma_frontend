@@ -4,7 +4,19 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib";
 import type { PaginatedReservations, ReservationQueryParams } from "@/@core";
 
-export function useReservations(params: ReservationQueryParams = {}, initialData?: PaginatedReservations) {
+export function useReservations(
+  params: ReservationQueryParams = {},
+  initialData?: PaginatedReservations,
+) {
+  const isDefaultParams =
+    (!params.page || params.page === 1) &&
+    !params.status &&
+    !params.scheduledAtFrom &&
+    !params.scheduledAtTo &&
+    !params.clientId &&
+    !params.serviceId &&
+    !params.staffMemberId;
+
   return useQuery<PaginatedReservations>({
     queryKey: ["reservations", params],
     queryFn: async () => {
@@ -22,8 +34,8 @@ export function useReservations(params: ReservationQueryParams = {}, initialData
       const { data } = await api.get<PaginatedReservations>(`/reservations${queryString}`);
       return data;
     },
-    initialData,
+    initialData: isDefaultParams ? initialData : undefined,
     placeholderData: (prev) => prev,
-    staleTime: 15_000,
+    staleTime: 0,
   });
 }
