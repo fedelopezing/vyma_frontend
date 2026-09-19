@@ -37,10 +37,10 @@ export default async function EditStaffPage({ params }: PageProps) {
         Array.isArray(assignments) &&
         assignments.some((a: unknown) => {
           if (typeof a === "object" && a !== null) {
-            const assignObj = a as { staffMemberId?: number; id?: number };
-            return assignObj.staffMemberId === numId || assignObj.id === numId;
+            const assignObj = a as { staffMemberId?: number | string; id?: number | string };
+            return Number(assignObj.staffMemberId) === numId || Number(assignObj.id) === numId;
           }
-          return a === numId || a === String(numId);
+          return Number(a) === numId;
         });
       if (isAssigned) {
         initialEstablishmentId = est.id;
@@ -52,6 +52,15 @@ export default async function EditStaffPage({ params }: PageProps) {
   // Convert API data to form default values
   const defaultValues = {
     ...staffMember,
+    position:
+      typeof staffMember.position === "object" && staffMember.position !== null
+        ? staffMember.position.name
+        : staffMember.position || "",
+    positionId:
+      staffMember.positionId ??
+      (typeof staffMember.position === "object" && staffMember.position !== null
+        ? staffMember.position.id
+        : undefined),
     birthDate: staffMember.birthDate ? String(staffMember.birthDate).split("T")[0] : undefined,
     hireDate: staffMember.hireDate ? String(staffMember.hireDate).split("T")[0] : "",
     terminationDate: staffMember.terminationDate

@@ -25,7 +25,22 @@ export function SelectCompanyForm({ companies }: SelectCompanyFormProps) {
       {/* Header Section */}
       <header className="w-full mb-8 flex flex-col items-center text-center">
         <div className="h-14 mb-8 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
-          <Image src="/images/svgs/logo-alt.svg" alt="Vyma logo" width={150} height={64} priority />
+          <Image
+            src="/images/svgs/logo.svg"
+            alt="Vyma logo"
+            width={150}
+            height={64}
+            className="h-12 w-auto object-contain dark:hidden"
+            priority
+          />
+          <Image
+            src="/images/svgs/logo-alt.svg"
+            alt="Vyma logo"
+            width={150}
+            height={64}
+            className="h-12 w-auto object-contain hidden dark:block"
+            priority
+          />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground mb-2">
           Selecciona tu Organización

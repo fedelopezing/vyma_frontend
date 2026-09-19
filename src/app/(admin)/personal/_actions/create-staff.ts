@@ -14,28 +14,72 @@ export async function createStaff(data: StaffMemberFormData) {
   }
 
   const assignedEstId = validated.data.assignedEstablishmentId;
+  const cleanData = validated.data;
 
-  const cleanData = { ...validated.data };
-  delete cleanData.assignedLocation;
-  delete cleanData.assignedEstablishmentId;
-
-  const payload = {
-    ...cleanData,
-    phone: cleanData.phone?.trim() || null,
-    email: cleanData.email?.trim() || null,
-    birthDate: cleanData.birthDate?.trim() || null,
-    terminationDate: cleanData.terminationDate?.trim() || null,
-    bankName: cleanData.bankName?.trim() || null,
-    bankAccountNumber: cleanData.bankAccountNumber?.trim() || null,
-    address: cleanData.address ?? null,
+  // Construir payload limpio y estricto coincidente con CreateStaffMemberDto de backend Swagger
+  const payload: Record<string, unknown> = {
+    firstName: cleanData.firstName.trim(),
+    lastName: cleanData.lastName.trim(),
+    nationalId: cleanData.nationalId.trim(),
+    hireDate: cleanData.hireDate.split("T")[0],
+    gender: cleanData.gender,
+    contractType: cleanData.contractType,
+    paymentType: cleanData.paymentType,
+    baseSalary: Number(cleanData.baseSalary) || 0,
+    hasIpsCoverage: Boolean(cleanData.hasIpsCoverage),
   };
+
+  if (cleanData.positionId) {
+    payload.positionId = Number(cleanData.positionId);
+  }
+
+  if (cleanData.userId) {
+    payload.userId = Number(cleanData.userId);
+  }
+
+  if (cleanData.phone?.trim()) {
+    payload.phone = cleanData.phone.trim();
+  }
+
+  if (cleanData.email?.trim()) {
+    payload.email = cleanData.email.trim();
+  }
+
+  if (cleanData.birthDate?.trim()) {
+    payload.birthDate = cleanData.birthDate.split("T")[0];
+  }
+
+  if (cleanData.terminationDate?.trim()) {
+    payload.terminationDate = cleanData.terminationDate.split("T")[0];
+  }
+
+  if (
+    cleanData.hourlyRate !== undefined &&
+    cleanData.hourlyRate !== null &&
+    !isNaN(Number(cleanData.hourlyRate)) &&
+    Number(cleanData.hourlyRate) > 0
+  ) {
+    payload.hourlyRate = Number(cleanData.hourlyRate);
+  }
+
+  if (cleanData.bankName?.trim()) {
+    payload.bankName = cleanData.bankName.trim();
+  }
+
+  if (cleanData.bankAccountNumber?.trim()) {
+    payload.bankAccountNumber = cleanData.bankAccountNumber.trim();
+  }
+
+  if (cleanData.address) {
+    payload.address = cleanData.address;
+  }
 
   try {
     const res = await api.post("/staff", payload, { headers });
     const createdStaff = res.data;
 
     // Si se seleccionó una sucursal para asignar al nuevo colaborador
-    if (assignedEstId && createdStaff?.id) {
+    if (assignedEstId && assignedEstId !== "none" && createdStaff?.id) {
       try {
         const { data: ests } = await api.get<Array<{ id: string; clientId: string }>>(
           "/clients/establishments",
@@ -52,7 +96,7 @@ export async function createStaff(data: StaffMemberFormData) {
           await api.post(
             `/clients/${targetEst.clientId}/establishments/${assignedEstId}/staff`,
             {
-              staffMemberId: createdStaff.id,
+              staffMemberId: Number(createdStaff.id),
               startDate,
             },
             { headers },

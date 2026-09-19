@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   Settings,
   Building2,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 import { useBreadcrumb } from "@/contexts/breadcrumb-context";
@@ -32,6 +33,7 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
   Clientes: Building2,
   Dashboard: LayoutDashboard,
   Configuraciones: Settings,
+  Reservas: CalendarDays,
 };
 
 /**
@@ -56,8 +58,10 @@ export function ModuleBreadcrumb({ items: customItems, className }: ModuleBreadc
 
       if (seg === "personal") title = "Personal";
       if (seg === "clientes") title = "Clientes";
-      if (seg === "nuevo") title = "Nuevo";
-      if (seg === "edit") title = "Editar";
+      if (seg === "reservas") title = "Reservas";
+      if (seg === "nuevo" || seg === "nueva") title = "Nueva";
+      if (seg === "edit" || seg === "editar") title = "Editar";
+      if (seg === "reprogramar") title = "Reprogramar";
       if (seg === "dashboard") title = "Dashboard";
       if (seg === "configuraciones") title = "Configuraciones";
 

@@ -9,8 +9,8 @@ import {
   Banknote,
   Calendar,
   FileCheck2,
-  Layers,
   Trash2,
+  Users,
 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -160,7 +160,7 @@ export function ServiceDetailCard({ service }: ServiceDetailCardProps) {
       <Card className="border-border/50">
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Layers className="h-5 w-5 text-primary" />
+            <FileCheck2 className="h-5 w-5 text-primary" />
             Descripción
           </CardTitle>
         </CardHeader>
@@ -170,6 +170,35 @@ export function ServiceDetailCard({ service }: ServiceDetailCardProps) {
           </div>
         </CardContent>
       </Card>
+
+      {/* ── CARD 4: Puestos Requeridos ── */}
+      {service.requiredPositionIds && service.requiredPositionIds.length > 0 && (
+        <Card className="border-border/50">
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Users className="h-5 w-5 text-primary" />
+              Puestos Requeridos para la Cuadrilla
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted-foreground mb-3">
+              Solo colaboradores con los siguientes puestos serán elegibles al asignar cuadrilla
+              para reservas de este servicio.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {service.requiredPositionIds.map((posId) => (
+                <span
+                  key={posId}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20"
+                >
+                  <Users className="h-3 w-3" />
+                  Puesto #{posId}
+                </span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

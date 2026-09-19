@@ -10,6 +10,7 @@ import {
   Settings2,
   Users,
   Building2,
+  CalendarCheck2,
 } from "lucide-react";
 import type { MenuItemType } from "@/@core/types/menu-item.type";
 
@@ -34,6 +35,15 @@ export const BASE_NAV_ITEMS: MenuItemType[] = [
     title: "Dashboard",
     url: "/dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Reservas",
+    url: "/reservas",
+    icon: CalendarCheck2,
+    items: [
+      { title: "Gestión de Reservas", url: "/reservas" },
+      { title: "Nueva Reserva", url: "/reservas/nueva" },
+    ],
   },
 ];
 
@@ -105,7 +115,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     implemented: true,
     items: [
       { title: "Servicios", url: "/configuraciones/servicios" },
-      { title: "Profesionales", url: "/configuraciones/profesionales" },
+      { title: "Puestos / Cargos", url: "/configuraciones/puestos" },
     ],
   },
   [CompanyModule.STAFF]: {

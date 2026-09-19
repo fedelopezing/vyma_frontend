@@ -24,7 +24,7 @@ export function TablePagination({
   className = "",
 }: TablePaginationProps) {
   const totalPages = Math.ceil(total / limit) || 1;
-  if (totalPages <= 1) return null;
+  if (total <= 0) return null;
 
   const startCount = Math.min((page - 1) * limit + 1, total);
   const endCount = Math.min(page * limit, total);

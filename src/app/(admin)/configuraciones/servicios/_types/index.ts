@@ -10,6 +10,7 @@ export const CreateServiceSchema = z.object({
   price: z.coerce
     .number({ invalid_type_error: "El precio debe ser un número" })
     .nonnegative("El precio no puede ser negativo"),
+  requiredPositionIds: z.array(z.number().int().positive()).optional().nullable(),
 });
 
 export const UpdateServiceSchema = CreateServiceSchema.extend({

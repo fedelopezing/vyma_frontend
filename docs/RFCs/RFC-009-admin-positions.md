@@ -1,9 +1,9 @@
 # RFC-009: Admin — Módulo de Puestos y Cargos (Positions)
 
-**Fecha:** 2026-09-14
+**Fecha:** 2026-09-17
 **Autor:** Frontend Tech Lead
-**PRD:** [PRD-puestos-cargos.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/PRDs/PRD-puestos-cargos.md)
-**Estado:** Borrador
+**PRD:** [PRD-puestos-cargos.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/Backend/PRD-puestos-cargos.md)
+**Estado:** ✅ Aprobado — Contratos sincronizados desde `http://localhost:3100/api/v1/docs#/Positions`
 **Próximo paso:** `/develop-module`
 
 ---
@@ -378,56 +378,67 @@ export interface StaffMember {
 
 ## 11. Plan de Implementación
 
-### Tarea 1 — Contratos y Tipos
+### Tarea 1 — Contratos y Tipos ✅ COMPLETADO
 
-- [ ] `src/@core/types/positions.types.ts` — interfaces `Position`, `PositionQueryParams`
-- [ ] Exportar desde `src/@core/index.ts`
-- [ ] `src/app/(admin)/configuraciones/puestos/_types/index.ts` — Zod schemas + tipos inferidos
+- [x] `src/@core/types/positions.types.ts` — interfaces `Position`, `PositionQueryParams`, `CreatePositionDto`, `UpdatePositionDto`
+- [x] Exportar desde `src/@core/index.ts`
+- [x] `src/app/(admin)/configuraciones/puestos/_types/index.ts` — Zod schemas + tipos inferidos
 
-### Tarea 2 — Server Actions
+### Tarea 2 — Server Actions ✅ COMPLETADO
 
-- [ ] `_actions/get-positions.ts`
-- [ ] `_actions/create-position.ts`
-- [ ] `_actions/update-position.ts`
-- [ ] `_actions/delete-position.ts`
+- [x] `_actions/get-positions.ts`
+- [x] `_actions/get-position.ts`
+- [x] `_actions/create-position.ts`
+- [x] `_actions/update-position.ts`
+- [x] `_actions/delete-position.ts`
+- [x] `_actions/index.ts`
 
-### Tarea 3 — React Query Hooks
+### Tarea 3 — React Query Hooks ✅ COMPLETADO
 
-- [ ] `_hooks/use-positions.ts`
-- [ ] `_hooks/use-position.ts`
-- [ ] `src/app/(admin)/personal/_hooks/use-active-positions.ts`
+- [x] `_hooks/use-positions.ts`
+- [x] `_hooks/use-position.ts`
+- [x] `src/app/(admin)/personal/_hooks/use-active-positions.ts`
 
-### Tarea 4 — Componentes Client
+### Tarea 4 — Componentes Client ✅ COMPLETADO
 
-- [ ] `_components/PositionStatusBadge.tsx` — Badge visual ACTIVO / INACTIVO
-- [ ] `_components/PositionsTable.tsx` — Tabla: Nombre, Estado, Acciones
-- [ ] `_components/PositionForm.tsx` — Form RHF+Zod: `name`, `description`, `isActive` (switch — solo edición)
-- [ ] `_components/DeletePositionDialog.tsx` — Modal confirm + manejo especial 409
+- [x] `_components/PositionStatusBadge.tsx` — Badge visual ACTIVO / INACTIVO
+- [x] `_components/PositionsTable.tsx` — Tabla: Nombre, Estado, Acciones
+- [x] `_components/PositionForm.tsx` — Form RHF+Zod: `name`, `description`, `isActive` (switch — solo edición)
+- [x] `_components/DeletePositionDialog.tsx` — Modal confirm + manejo especial 409
 
-### Tarea 5 — Páginas RSC
+### Tarea 5 — Páginas RSC ✅ COMPLETADO
 
-- [ ] `layout.tsx` — breadcrumb "Configuraciones > Puestos"
-- [ ] `page.tsx` — server fetch inicial + `<PositionsTable />`
-- [ ] `loading.tsx` — skeleton de tabla
-- [ ] `error.tsx` — reset button
-- [ ] `nuevo/page.tsx` — wrapper `<PositionForm mode="create" />`
-- [ ] `[id]/editar/page.tsx` — server fetch + `<PositionForm mode="edit" />`
+- [x] `layout.tsx` — breadcrumb "Configuraciones > Puestos"
+- [x] `page.tsx` — server fetch inicial + `<PositionsTable />`
+- [x] `loading.tsx` — skeleton de tabla
+- [x] `error.tsx` — reset button
+- [x] `nuevo/page.tsx` — wrapper `<PositionForm mode="create" />`
+- [x] `[id]/editar/page.tsx` — server fetch + `<PositionForm mode="edit" />`
 
-### Tarea 6 — Integración con Staff
+### Tarea 6 — Integración con Staff ✅ COMPLETADO
 
-- [ ] Reemplazar `<Input name="position">` por `<Select>` en `PersonalForm.tsx` usando `useActivePositions()`
-- [ ] Actualizar `StaffMemberSchema` en `personal/_types/index.ts`: `positionId: z.number()`
+- [x] Reemplazar `<Input name="position">` por `<Select>` en `StaffForm.tsx` usando `useActivePositions()`
+- [x] Actualizar `StaffMemberSchema` en `personal/_types/index.ts`: `positionId: z.number()` y `position: z.string()`
 
-### Tarea 7 — Navegación
+### Tarea 7 — Navegación (Sidebar) ✅ COMPLETADO
 
-- [ ] Añadir ítem "Puestos / Cargos" al menú de configuraciones en el módulo registry
+- [x] Reemplazar ítem `"Profesionales" → /configuraciones/profesionales` por `"Puestos / Cargos" → /configuraciones/puestos` en [`modules-registry.ts`](file:///c:/Users/fedel/Next/vyma_frontend/src/@core/config/modules-registry.ts)
+
+```typescript
+// modules-registry.ts — CompanyModule.SERVICES.items
+items: [
+  { title: "Servicios", url: "/configuraciones/servicios" },
+  { title: "Puestos / Cargos", url: "/configuraciones/puestos" }, // ← reemplaza "Profesionales"
+],
+```
 
 ---
 
 ## 12. Verificación
 
-- [ ] GET `/positions` en Tenant nuevo → tabla muestra estado vacío con CTA "Crear primer cargo"
-- [ ] POST con nombre duplicado → toast 409 visible
-- [ ] DELETE con colaboradores asignados → dialog muestra alternativa de desactivar
-- [ ] Selector Staff solo muestra cargos `isActive: true`
-- [ ] La sección "Puestos" aparece en el menú de Configuraciones
+- [x] GET `/positions` en Tenant nuevo → tabla muestra estado vacío con CTA "Crear primer cargo"
+- [x] POST con nombre duplicado → toast 409 visible
+- [x] DELETE con colaboradores asignados → dialog muestra alternativa de desactivar
+- [x] Selector Staff solo muestra cargos `isActive: true`
+- [x] La sección "Puestos" aparece en el menú de Configuraciones
+- [x] TypeScript check y `npm run build` exitoso con 0 errores.

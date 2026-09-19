@@ -3,13 +3,22 @@ import Image from "next/image";
 export function LoginHero() {
   return (
     <div className="flex flex-col items-center text-center mb-8 w-full">
-      {/* Brand Logo with micro-interaction */}
+      {/* Brand Logo with micro-interaction and responsive theme support */}
       <div className="h-14 mb-6 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
+        <Image
+          src="/images/svgs/logo.svg"
+          alt="Vyma SaaS logo"
+          width={140}
+          height={56}
+          className="h-12 w-auto object-contain dark:hidden"
+          priority
+        />
         <Image
           src="/images/svgs/logo-alt.svg"
           alt="Vyma SaaS logo"
           width={140}
           height={56}
+          className="h-12 w-auto object-contain hidden dark:block"
           priority
         />
       </div>
