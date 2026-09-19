@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
@@ -82,7 +82,6 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
   const {
     control,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<RescheduleFormData>({
     resolver: zodResolver(RescheduleSchema),
@@ -91,7 +90,7 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
     },
   });
 
-  const watchedScheduledAt = watch("scheduledAt");
+  const watchedScheduledAt = useWatch({ control, name: "scheduledAt" });
 
   const calculatedStartIso = React.useMemo(() => {
     if (!watchedScheduledAt) return undefined;
@@ -132,15 +131,15 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
     return calculatedEndIso;
   }, [calculatedStartIso, isCustomEnd, customEndTime, calculatedEndIso]);
 
-  // Sincronizar campo customEndTime al cambiar el horario de inicio si no es custom
-  React.useEffect(() => {
-    if (calculatedEndIso && !isCustomEnd) {
-      const d = new Date(calculatedEndIso);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      setCustomEndTime(`${hh}:${mm}`);
-    }
-  }, [calculatedEndIso, isCustomEnd]);
+  const defaultEndTime = React.useMemo(() => {
+    if (!calculatedEndIso) return "";
+    const d = new Date(calculatedEndIso);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }, [calculatedEndIso]);
+
+  const displayEndTime = isCustomEnd && customEndTime ? customEndTime : defaultEndTime;
 
   // Duración efectiva en minutos
   const effectiveDurationMinutes = React.useMemo(() => {
@@ -168,12 +167,7 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
 
   const resetToEndDuration = () => {
     setIsCustomEnd(false);
-    if (calculatedEndIso) {
-      const d = new Date(calculatedEndIso);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      setCustomEndTime(`${hh}:${mm}`);
-    }
+    setCustomEndTime("");
   };
 
   const onSubmit = (data: RescheduleFormData) => {
@@ -358,7 +352,7 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
               <span className="text-[11px] font-medium text-muted-foreground">Ajustar fin:</span>
               <Input
                 type="time"
-                value={customEndTime}
+                value={displayEndTime}
                 onChange={(e) => {
                   setIsCustomEnd(true);
                   setCustomEndTime(e.target.value);

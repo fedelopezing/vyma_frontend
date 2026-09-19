@@ -97,27 +97,18 @@ export function CreateReservationWizard() {
   const [customPrice, setCustomPrice] = React.useState<number | "">("");
   const [isCustomPrice, setIsCustomPrice] = React.useState(false);
 
-  // Sincronizar precio base del servicio al cambiar la selección
-  const prevServiceIdRef = React.useRef<number | "">("");
-  React.useEffect(() => {
-    if (serviceId !== prevServiceIdRef.current) {
-      prevServiceIdRef.current = serviceId;
-      if (selectedService) {
-        setCustomPrice(Number(selectedService.price));
-        setIsCustomPrice(false);
-      } else {
-        setCustomPrice("");
-        setIsCustomPrice(false);
-      }
-    }
-  }, [serviceId, selectedService]);
+  const displayPrice = isCustomPrice
+    ? customPrice
+    : selectedService
+      ? Number(selectedService.price)
+      : "";
 
   const effectivePrice = React.useMemo(() => {
-    if (typeof customPrice === "number" && !isNaN(customPrice)) {
+    if (isCustomPrice && typeof customPrice === "number" && !isNaN(customPrice)) {
       return customPrice;
     }
     return Number(selectedService?.price || 0);
-  }, [customPrice, selectedService]);
+  }, [isCustomPrice, customPrice, selectedService]);
 
   const selectedClient = React.useMemo(() => {
     if (!clientId || !clientsData?.data) return null;
@@ -197,15 +188,15 @@ export function CreateReservationWizard() {
     return calculatedEndIso;
   }, [calculatedStartIso, isCustomEnd, customEndTime, calculatedEndIso]);
 
-  // Sincronizar campo customEndTime al cambiar el horario de inicio o servicio
-  React.useEffect(() => {
-    if (calculatedEndIso && !isCustomEnd) {
-      const d = new Date(calculatedEndIso);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      setCustomEndTime(`${hh}:${mm}`);
-    }
-  }, [calculatedEndIso, isCustomEnd]);
+  const defaultEndTime = React.useMemo(() => {
+    if (!calculatedEndIso) return "";
+    const d = new Date(calculatedEndIso);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }, [calculatedEndIso]);
+
+  const displayEndTime = isCustomEnd && customEndTime ? customEndTime : defaultEndTime;
 
   // Duración efectiva en minutos
   const effectiveDurationMinutes = React.useMemo(() => {
@@ -225,18 +216,12 @@ export function CreateReservationWizard() {
   const {
     data: availableStaff,
     isLoading: loadingAvailable,
-    refetch: refetchAvailability,
     isFetching: fetchingAvailability,
   } = useAvailability({
     serviceId: typeof serviceId === "number" ? serviceId : undefined,
     startAt: calculatedStartIso,
     endAt: actualEndIso,
   });
-
-  // Limpiar staff asignado al cambiar de servicio
-  React.useEffect(() => {
-    setSelectedStaff([]);
-  }, [serviceId]);
 
   // Location Validation
   const isLocationValid = React.useMemo(() => {
@@ -352,12 +337,7 @@ export function CreateReservationWizard() {
 
   const resetToEndDuration = () => {
     setIsCustomEnd(false);
-    if (calculatedEndIso) {
-      const d = new Date(calculatedEndIso);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      setCustomEndTime(`${hh}:${mm}`);
-    }
+    setCustomEndTime("");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -482,7 +462,12 @@ export function CreateReservationWizard() {
               <SearchableSelect
                 options={serviceOptions}
                 value={serviceId || null}
-                onChange={(val) => setServiceId(val ? Number(val) : "")}
+                onChange={(val) => {
+                  setServiceId(val ? Number(val) : "");
+                  setSelectedStaff([]);
+                  setCustomPrice("");
+                  setIsCustomPrice(false);
+                }}
                 placeholder="Buscar y seleccionar servicio del catálogo..."
                 searchPlaceholder="Buscar servicio por nombre, duración o precio..."
                 emptyMessage="No se encontraron servicios que coincidan con la búsqueda."
@@ -529,7 +514,7 @@ export function CreateReservationWizard() {
                         type="number"
                         min={0}
                         step="1000"
-                        value={customPrice}
+                        value={displayPrice}
                         onChange={(e) => {
                           const val = e.target.value === "" ? "" : Number(e.target.value);
                           setCustomPrice(val);
@@ -545,7 +530,7 @@ export function CreateReservationWizard() {
                         variant="ghost"
                         size="sm"
                         onClick={() => {
-                          setCustomPrice(Number(selectedService.price));
+                          setCustomPrice("");
                           setIsCustomPrice(false);
                         }}
                         title="Restablecer precio oficial del catálogo"
@@ -984,7 +969,7 @@ export function CreateReservationWizard() {
                     </span>
                     <Input
                       type="time"
-                      value={customEndTime}
+                      value={displayEndTime}
                       onChange={(e) => {
                         setIsCustomEnd(true);
                         setCustomEndTime(e.target.value);

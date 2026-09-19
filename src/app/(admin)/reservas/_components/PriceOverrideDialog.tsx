@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
@@ -59,7 +59,6 @@ export function PriceOverrideDialog({
     register,
     handleSubmit,
     setValue,
-    watch,
     reset,
     formState: { errors },
   } = useForm<PriceOverrideFormData>({
@@ -81,7 +80,7 @@ export function PriceOverrideDialog({
     }
   }, [open, currentPrice, reset]);
 
-  const selectedMotive = watch("motive");
+  const selectedMotive = useWatch({ control, name: "motive" });
 
   const onSubmit = (data: PriceOverrideFormData) => {
     startTransition(async () => {

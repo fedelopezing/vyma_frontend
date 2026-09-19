@@ -13,7 +13,7 @@ export interface SearchableSelectOption<T = string | number> {
   subLabel?: string;
   badge?: string;
   icon?: React.ReactNode;
-  metadata?: any;
+  metadata?: unknown;
 }
 
 export interface SearchableSelectProps<T = string | number> {
@@ -48,6 +48,7 @@ export function SearchableSelect<T extends string | number = string | number>({
   const [open, setOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const listboxId = React.useId();
 
   const selectedOption = React.useMemo(() => {
     if (value === undefined || value === null || value === "") return null;
@@ -67,17 +68,23 @@ export function SearchableSelect<T extends string | number = string | number>({
 
   React.useEffect(() => {
     if (open) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         inputRef.current?.focus();
       }, 50);
-    } else {
-      setSearch("");
+      return () => clearTimeout(timer);
     }
   }, [open]);
 
+  const handleOpenChange = (newOpen: boolean) => {
+    setOpen(newOpen);
+    if (!newOpen) {
+      setSearch("");
+    }
+  };
+
   const handleSelect = (option: SearchableSelectOption<T>) => {
     onChange(option.value, option);
-    setOpen(false);
+    handleOpenChange(false);
   };
 
   const handleClear = (e: React.MouseEvent) => {
@@ -86,12 +93,14 @@ export function SearchableSelect<T extends string | number = string | number>({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild disabled={disabled}>
         <button
           type="button"
           role="combobox"
           aria-expanded={open}
+          aria-controls={open ? listboxId : undefined}
+          aria-haspopup="listbox"
           className={cn(
             "group flex h-10 w-full items-center justify-between rounded-xl border border-input bg-card/60 px-3 py-2 text-xs transition-all duration-200 outline-none select-none",
             "hover:border-primary/40 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary",
@@ -181,7 +190,7 @@ export function SearchableSelect<T extends string | number = string | number>({
         </div>
 
         {/* Options list */}
-        <div className="max-h-60 overflow-y-auto space-y-1 pr-1">
+        <div id={listboxId} role="listbox" className="max-h-60 overflow-y-auto space-y-1 pr-1">
           {isLoading ? (
             <div className="flex items-center justify-center py-6 text-xs text-muted-foreground gap-2">
               <Loader2 className="h-4 w-4 animate-spin text-primary" />
