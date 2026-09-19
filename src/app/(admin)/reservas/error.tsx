@@ -23,7 +23,8 @@ export default function ReservasError({
       <div className="space-y-2">
         <h2 className="text-xl font-bold tracking-tight">Error en Módulo de Reservas</h2>
         <p className="text-sm text-muted-foreground max-w-md mx-auto">
-          Ocurrió un inconveniente al cargar las reservas o recursos operativos. Por favor, intenta de nuevo.
+          Ocurrió un inconveniente al cargar las reservas o recursos operativos. Por favor, intenta
+          de nuevo.
         </p>
       </div>
       <Button variant="outline" onClick={reset} className="mt-4">

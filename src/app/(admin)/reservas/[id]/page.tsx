@@ -16,7 +16,6 @@ import {
   Home,
   Hash,
   Tag,
-  ChevronRight,
   AlertCircle,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -27,11 +26,7 @@ import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib";
 
 import { getReservation } from "../_actions/get-reservation";
-import {
-  ReservationStatusBadge,
-  StatusTransitionPanel,
-  PriceAuditTimeline,
-} from "../_components";
+import { ReservationStatusBadge, StatusTransitionPanel, PriceAuditTimeline } from "../_components";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -84,9 +79,7 @@ interface ReservationDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: ReservationDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ReservationDetailPageProps): Promise<Metadata> {
   const { id } = await params;
   const reservation = await getReservation(id);
 
@@ -101,9 +94,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ReservationDetailPage({
-  params,
-}: ReservationDetailPageProps) {
+export default async function ReservationDetailPage({ params }: ReservationDetailPageProps) {
   const { id } = await params;
   const reservation = await getReservation(id);
 
@@ -141,8 +132,7 @@ export default async function ReservationDetailPage({
     }
   })();
 
-  const isPriceOverridden =
-    reservation.effectivePrice !== reservation.basePrice;
+  const isPriceOverridden = reservation.effectivePrice !== reservation.basePrice;
 
   const locType = reservation.locationType ?? "IN_HOUSE";
   const locConfig = LOCATION_TYPE_CONFIG[locType] ?? LOCATION_TYPE_CONFIG.IN_HOUSE;
@@ -211,7 +201,6 @@ export default async function ReservationDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Column (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
-
           {/* ── Card 1: Ficha Operativa & Comercial ─────────────────────── */}
           <div className="rounded-xl border border-border/60 bg-card shadow-xs overflow-hidden">
             <div className="flex items-center gap-2 px-5 py-3 border-b border-border/40 bg-muted/20">
@@ -230,9 +219,7 @@ export default async function ReservationDetailPage({
                     <Wrench className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium text-muted-foreground">
-                      Servicio
-                    </p>
+                    <p className="text-[11px] font-medium text-muted-foreground">Servicio</p>
                     <p
                       className="font-semibold text-foreground text-sm leading-tight truncate mt-0.5"
                       title={reservation.service?.name}
@@ -252,9 +239,7 @@ export default async function ReservationDetailPage({
                     <Calendar className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium text-muted-foreground">
-                      Programación
-                    </p>
+                    <p className="text-[11px] font-medium text-muted-foreground">Programación</p>
                     <p className="font-semibold text-foreground text-xs sm:text-sm leading-tight capitalize truncate mt-0.5">
                       {scheduledDate}
                     </p>
@@ -336,9 +321,7 @@ export default async function ReservationDetailPage({
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-medium text-muted-foreground">
-                        Ubicación
-                      </p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Ubicación</p>
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium border ${locConfig.color}`}
                       >
@@ -351,9 +334,7 @@ export default async function ReservationDetailPage({
                         {address}
                       </p>
                     ) : (
-                      <p className="text-xs text-muted-foreground">
-                        Atención en sede central
-                      </p>
+                      <p className="text-xs text-muted-foreground">Atención en sede central</p>
                     )}
 
                     {locType === "CUSTOM_ADDRESS" && reservation.customAddress?.lat && (
@@ -373,9 +354,7 @@ export default async function ReservationDetailPage({
             <div className="flex items-center justify-between px-5 py-3 border-b border-border/40 bg-muted/20">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-primary" />
-                <h2 className="text-sm font-semibold text-foreground">
-                  Equipo Asignado
-                </h2>
+                <h2 className="text-sm font-semibold text-foreground">Equipo Asignado</h2>
               </div>
               <span className="text-xs font-normal text-muted-foreground">
                 {reservation.staffAssignments?.length || 0} colaborador
@@ -384,8 +363,7 @@ export default async function ReservationDetailPage({
             </div>
 
             <div className="p-4">
-              {!reservation.staffAssignments ||
-              reservation.staffAssignments.length === 0 ? (
+              {!reservation.staffAssignments || reservation.staffAssignments.length === 0 ? (
                 <div className="flex items-center gap-3 p-3.5 rounded-lg border border-dashed border-border/70 bg-muted/10 text-muted-foreground text-xs">
                   <AlertCircle className="h-4 w-4 text-muted-foreground shrink-0" />
                   <span>
@@ -462,9 +440,7 @@ export default async function ReservationDetailPage({
             <div className="rounded-xl border border-border/60 bg-card shadow-xs overflow-hidden">
               <div className="flex items-center gap-2 px-5 py-3 border-b border-border/40 bg-muted/20">
                 <FileText className="h-4 w-4 text-primary" />
-                <h2 className="text-sm font-semibold text-foreground">
-                  Especificaciones Técnicas
-                </h2>
+                <h2 className="text-sm font-semibold text-foreground">Especificaciones Técnicas</h2>
               </div>
 
               <div className="p-4">
@@ -474,11 +450,7 @@ export default async function ReservationDetailPage({
                       key={key}
                       className={`flex items-start gap-3 px-4 py-2.5 text-xs ${
                         idx % 2 === 0 ? "bg-muted/20" : "bg-transparent"
-                      } ${
-                        idx < technicalSpecs.length - 1
-                          ? "border-b border-border/30"
-                          : ""
-                      }`}
+                      } ${idx < technicalSpecs.length - 1 ? "border-b border-border/30" : ""}`}
                     >
                       <div className="flex items-center gap-1.5 w-36 shrink-0">
                         <Tag className="h-3 w-3 text-muted-foreground shrink-0" />
@@ -506,16 +478,11 @@ export default async function ReservationDetailPage({
           <div className="rounded-xl border border-border/60 bg-card shadow-xs overflow-hidden">
             <div className="flex items-center gap-2 px-5 py-3 border-b border-border/40 bg-muted/20">
               <History className="h-4 w-4 text-primary" />
-              <h2 className="text-sm font-semibold text-foreground">
-                Historial de Tarifas
-              </h2>
+              <h2 className="text-sm font-semibold text-foreground">Historial de Tarifas</h2>
             </div>
 
             <div className="p-4">
-              <PriceAuditTimeline
-                reservationId={reservation.id}
-                currency={reservation.currency}
-              />
+              <PriceAuditTimeline reservationId={reservation.id} currency={reservation.currency} />
             </div>
           </div>
         </div>

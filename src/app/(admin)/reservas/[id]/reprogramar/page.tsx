@@ -8,9 +8,7 @@ interface ReprogramarPageProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: ReprogramarPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ReprogramarPageProps): Promise<Metadata> {
   const { id } = await params;
   const reservation = await getReservation(id);
 
@@ -47,7 +45,8 @@ export default async function ReprogramarPage({ params }: ReprogramarPageProps) 
           Reprogramar Horario de Reserva
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Actualiza la fecha y hora asignadas validando la disponibilidad de la cuadrilla y evitando solapamientos.
+          Actualiza la fecha y hora asignadas validando la disponibilidad de la cuadrilla y evitando
+          solapamientos.
         </p>
       </div>
 

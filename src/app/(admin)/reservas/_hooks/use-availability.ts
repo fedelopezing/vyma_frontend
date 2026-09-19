@@ -6,10 +6,7 @@ import type { StaffMember, QueryAvailabilityDto } from "@/@core";
 
 export function useAvailability(params: Partial<QueryAvailabilityDto>) {
   const isEnabled = Boolean(
-    params.serviceId &&
-      params.serviceId > 0 &&
-      params.startAt &&
-      params.endAt,
+    params.serviceId && params.serviceId > 0 && params.startAt && params.endAt,
   );
 
   return useQuery<StaffMember[]>({
@@ -23,7 +20,9 @@ export function useAvailability(params: Partial<QueryAvailabilityDto>) {
       if (params.excludeReservationId) {
         searchParams.set("excludeReservationId", params.excludeReservationId);
       }
-      const { data } = await api.get<StaffMember[]>(`/reservations/availability?${searchParams.toString()}`);
+      const { data } = await api.get<StaffMember[]>(
+        `/reservations/availability?${searchParams.toString()}`,
+      );
       return data || [];
     },
     enabled: isEnabled,

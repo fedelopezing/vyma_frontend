@@ -151,9 +151,7 @@ export function AvailabilityPicker({
     const q = nameSearch.trim().toLowerCase();
     if (!q) return staffList;
     return staffList.filter(
-      (s) =>
-        s.firstName?.toLowerCase().includes(q) ||
-        s.lastName?.toLowerCase().includes(q),
+      (s) => s.firstName?.toLowerCase().includes(q) || s.lastName?.toLowerCase().includes(q),
     );
   }, [staffList, nameSearch]);
 
@@ -192,9 +190,7 @@ export function AvailabilityPicker({
           disabled={isLoading || isFetching}
           title="Actualizar disponibilidad"
         >
-          <RefreshCw
-            className={`h-3 w-3 ${isLoading || isFetching ? "animate-spin" : ""}`}
-          />
+          <RefreshCw className={`h-3 w-3 ${isLoading || isFetching ? "animate-spin" : ""}`} />
         </Button>
       </div>
 
@@ -220,7 +216,8 @@ export function AvailabilityPicker({
             <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-2.5 text-xs text-amber-700 dark:text-amber-300 flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <span>
-                El líder actual de la reserva no está disponible en este horario. Debes seleccionar un nuevo líder de la lista.
+                El líder actual de la reserva no está disponible en este horario. Debes seleccionar
+                un nuevo líder de la lista.
               </span>
             </div>
           )}
@@ -249,8 +246,7 @@ export function AvailabilityPicker({
             <span>
               {nameSearch
                 ? `${filteredStaff.length} de ${staffList.length} colaborador${staffList.length === 1 ? "" : "es"}:`
-                : `${staffList.length} colaborador${staffList.length === 1 ? "" : "es"} elegible${staffList.length === 1 ? "" : "s"}:`
-              }
+                : `${staffList.length} colaborador${staffList.length === 1 ? "" : "es"} elegible${staffList.length === 1 ? "" : "s"}:`}
             </span>
             {onStaffChange && (
               <span className="font-medium text-foreground">
@@ -360,4 +356,3 @@ export function AvailabilityPicker({
     </div>
   );
 }
-

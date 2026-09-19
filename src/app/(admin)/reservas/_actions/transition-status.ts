@@ -21,11 +21,9 @@ export async function transitionReservationStatus(
 
   try {
     const headers = await getAuthHeaders();
-    const res = await api.patch<Reservation>(
-      `/reservations/${id}/status`,
-      validated.data,
-      { headers },
-    );
+    const res = await api.patch<Reservation>(`/reservations/${id}/status`, validated.data, {
+      headers,
+    });
     revalidatePath("/reservas");
     revalidatePath(`/reservas/${id}`);
     return { success: true, data: res.data };

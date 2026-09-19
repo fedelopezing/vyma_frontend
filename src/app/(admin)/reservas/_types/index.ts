@@ -37,7 +37,10 @@ export const STATUS_LABELS: Record<ReservationStatus, string> = {
   CANCELLED: "Cancelada",
 };
 
-export const STATUS_BADGE_CLASSES: Record<ReservationStatus, { bg: string; text: string; border: string; dot: string }> = {
+export const STATUS_BADGE_CLASSES: Record<
+  ReservationStatus,
+  { bg: string; text: string; border: string; dot: string }
+> = {
   DRAFT: {
     bg: "bg-muted/60",
     text: "text-muted-foreground",
@@ -106,7 +109,10 @@ export const VALID_FSM_TRANSITIONS: Record<ReservationStatus, ReservationStatus[
 
 export const LOCATION_TYPES = ["IN_HOUSE", "ESTABLISHMENT", "CUSTOM_ADDRESS"] as const;
 
-export const LOCATION_TYPE_LABELS: Record<(typeof LOCATION_TYPES)[number], { title: string; subtitle: string; short: string }> = {
+export const LOCATION_TYPE_LABELS: Record<
+  (typeof LOCATION_TYPES)[number],
+  { title: string; subtitle: string; short: string }
+> = {
   IN_HOUSE: {
     title: "En Nuestro Local (In-House)",
     subtitle: "El servicio se realiza en nuestras instalaciones / spa",
@@ -137,9 +143,11 @@ export const CreateReservationSchema = z
   .object({
     serviceId: z.coerce.number().int().positive("El servicio es obligatorio"),
     clientId: z.string().uuid("Selecciona un cliente válido"),
-    locationType: z.enum(LOCATION_TYPES, {
-      required_error: "El tipo de ubicación es obligatorio",
-    }).default("IN_HOUSE"),
+    locationType: z
+      .enum(LOCATION_TYPES, {
+        required_error: "El tipo de ubicación es obligatorio",
+      })
+      .default("IN_HOUSE"),
     establishmentId: z
       .string()
       .uuid("Establecimiento inválido")

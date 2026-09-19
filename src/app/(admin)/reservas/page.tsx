@@ -18,11 +18,7 @@ export default async function ReservasPage() {
 
   return (
     <div className="space-y-6">
-      <BreadcrumbSetter
-        items={[
-          { title: "Reservas", url: "/reservas" },
-        ]}
-      />
+      <BreadcrumbSetter items={[{ title: "Reservas", url: "/reservas" }]} />
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -32,7 +28,8 @@ export default async function ReservasPage() {
             </h1>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
-            Gestiona la programación de servicios, asignación de cuadrillas de trabajo y auditoría de tarifas en tiempo real.
+            Gestiona la programación de servicios, asignación de cuadrillas de trabajo y auditoría
+            de tarifas en tiempo real.
           </p>
         </div>
 

@@ -313,11 +313,17 @@ export function RescheduleForm({ reservation }: RescheduleFormProps) {
                 </span>
                 <p className="text-xs text-muted-foreground mt-0.5" suppressHydrationWarning>
                   De{" "}
-                  <span className="font-mono font-semibold text-foreground" suppressHydrationWarning>
+                  <span
+                    className="font-mono font-semibold text-foreground"
+                    suppressHydrationWarning
+                  >
                     {format(new Date(calculatedStartIso), "HH:mm")} hs
                   </span>{" "}
                   a{" "}
-                  <span className="font-mono font-semibold text-foreground" suppressHydrationWarning>
+                  <span
+                    className="font-mono font-semibold text-foreground"
+                    suppressHydrationWarning
+                  >
                     {format(new Date(actualEndIso), "HH:mm")} hs
                   </span>{" "}
                   ({effectiveDurationMinutes} minutos totales)

@@ -210,7 +210,9 @@ export function CreateReservationWizard() {
   // Duración efectiva en minutos
   const effectiveDurationMinutes = React.useMemo(() => {
     if (!calculatedStartIso || !actualEndIso) return durationMinutes;
-    const diff = Math.round((new Date(actualEndIso).getTime() - new Date(calculatedStartIso).getTime()) / 60000);
+    const diff = Math.round(
+      (new Date(actualEndIso).getTime() - new Date(calculatedStartIso).getTime()) / 60000,
+    );
     return diff > 0 ? diff : durationMinutes;
   }, [calculatedStartIso, actualEndIso, durationMinutes]);
 
@@ -255,7 +257,8 @@ export function CreateReservationWizard() {
   }, [selectedStaff]);
 
   const isPriceValid =
-    customPrice === "" || (typeof customPrice === "number" && !isNaN(customPrice) && customPrice >= 0);
+    customPrice === "" ||
+    (typeof customPrice === "number" && !isNaN(customPrice) && customPrice >= 0);
 
   // Form Validation
   const isFormValid = Boolean(
@@ -268,7 +271,7 @@ export function CreateReservationWizard() {
     scheduledAt.length > 0 &&
     isEndAfterStart &&
     hasValidStaffLead &&
-    isPriceValid
+    isPriceValid,
   );
 
   const validationHint = React.useMemo(() => {
@@ -292,7 +295,18 @@ export function CreateReservationWizard() {
     if (!isEndAfterStart) return "El horario de fin debe ser posterior a la hora de inicio.";
     if (!hasValidStaffLead) return "Al menos un colaborador debe tener rol de Líder (LEAD).";
     return null;
-  }, [serviceId, customPrice, clientId, locationType, establishmentId, customStreet, customCity, scheduledAt, isEndAfterStart, hasValidStaffLead]);
+  }, [
+    serviceId,
+    customPrice,
+    clientId,
+    locationType,
+    establishmentId,
+    customStreet,
+    customCity,
+    scheduledAt,
+    isEndAfterStart,
+    hasValidStaffLead,
+  ]);
 
   // Handlers para cuadrilla de colaboradores
   const toggleStaffSelection = (staff: StaffMember) => {
@@ -321,7 +335,7 @@ export function CreateReservationWizard() {
 
   const changeStaffRole = (staffMemberId: number, newRole: StaffAssignmentRole) => {
     setSelectedStaff((prev) =>
-      prev.map((s) => (s.staffMemberId === staffMemberId ? { ...s, assignmentRole: newRole } : s))
+      prev.map((s) => (s.staffMemberId === staffMemberId ? { ...s, assignmentRole: newRole } : s)),
     );
   };
 
@@ -448,7 +462,11 @@ export function CreateReservationWizard() {
                 </CardTitle>
                 {selectedService && (
                   <Badge
-                    variant={isCustomPrice && customPrice !== Number(selectedService.price) ? "default" : "secondary"}
+                    variant={
+                      isCustomPrice && customPrice !== Number(selectedService.price)
+                        ? "default"
+                        : "secondary"
+                    }
                     className="text-xs font-mono"
                   >
                     {formatCurrency(effectivePrice)}
@@ -456,7 +474,8 @@ export function CreateReservationWizard() {
                 )}
               </div>
               <CardDescription className="text-xs">
-                Selecciona la prestación del catálogo con búsqueda instantánea para fijar la tarifa base y duración.
+                Selecciona la prestación del catálogo con búsqueda instantánea para fijar la tarifa
+                base y duración.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -478,14 +497,18 @@ export function CreateReservationWizard() {
                       <Wrench className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-foreground truncate">{selectedService.name}</p>
+                      <p className="font-semibold text-foreground truncate">
+                        {selectedService.name}
+                      </p>
                       <p className="text-[11px] text-muted-foreground flex items-center gap-1.5 mt-0.5 flex-wrap">
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" /> Duración base: {selectedService.durationMinutes} minutos
+                          <Clock className="h-3 w-3" /> Duración base:{" "}
+                          {selectedService.durationMinutes} minutos
                         </span>
                         {isCustomPrice && customPrice !== Number(selectedService.price) && (
                           <span className="text-amber-600 dark:text-amber-400 font-medium">
-                            • Tarifa editada (Catálogo: {formatCurrency(Number(selectedService.price))})
+                            • Tarifa editada (Catálogo:{" "}
+                            {formatCurrency(Number(selectedService.price))})
                           </span>
                         )}
                       </p>
@@ -546,7 +569,8 @@ export function CreateReservationWizard() {
                 2. Cliente y Modalidad de Ubicación <span className="text-destructive">*</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Asigna el titular de la reserva y define la modalidad de prestación (en local central, sucursal o domicilio).
+                Asigna el titular de la reserva y define la modalidad de prestación (en local
+                central, sucursal o domicilio).
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -613,7 +637,9 @@ export function CreateReservationWizard() {
                       {locationType === "IN_HOUSE" ? (
                         <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
                       ) : (
-                        <span className="text-[10px] text-muted-foreground/70 font-mono">Defecto</span>
+                        <span className="text-[10px] text-muted-foreground/70 font-mono">
+                          Defecto
+                        </span>
                       )}
                     </div>
                     <p className="text-xs font-semibold text-foreground">En Nuestro Local</p>
@@ -703,7 +729,8 @@ export function CreateReservationWizard() {
                         Atención en Nuestras Instalaciones
                       </span>
                       <span className="text-[11px] text-muted-foreground">
-                        No requiere carga de dirección ni desplazamiento logístico. Ideal para servicios en spa, estética o consultorios centrales.
+                        No requiere carga de dirección ni desplazamiento logístico. Ideal para
+                        servicios en spa, estética o consultorios centrales.
                       </span>
                     </div>
                   </div>
@@ -712,10 +739,14 @@ export function CreateReservationWizard() {
                 {/* Detalle contextual: ESTABLISHMENT */}
                 {locationType === "ESTABLISHMENT" && (
                   <div className="space-y-2 p-3.5 rounded-xl bg-muted/20 border border-border/60">
-                    <Label htmlFor="establishmentSelect" className="text-xs font-medium flex items-center justify-between">
+                    <Label
+                      htmlFor="establishmentSelect"
+                      className="text-xs font-medium flex items-center justify-between"
+                    >
                       <span className="flex items-center gap-1.5">
                         <Building2 className="h-3.5 w-3.5 text-primary" />
-                        Selecciona la Sucursal / Sede del Cliente <span className="text-destructive">*</span>
+                        Selecciona la Sucursal / Sede del Cliente{" "}
+                        <span className="text-destructive">*</span>
                       </span>
                       {establishments && establishments.length > 0 && (
                         <Badge variant="outline" className="text-[10px] font-mono">
@@ -727,7 +758,9 @@ export function CreateReservationWizard() {
                     {!clientId ? (
                       <div className="text-xs text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-lg flex items-center gap-2">
                         <AlertCircle className="h-4 w-4 shrink-0" />
-                        <span>Primero selecciona un cliente arriba para listar sus sucursales.</span>
+                        <span>
+                          Primero selecciona un cliente arriba para listar sus sucursales.
+                        </span>
                       </div>
                     ) : loadingEstablishments ? (
                       <div className="flex items-center justify-center py-4 text-muted-foreground text-xs gap-2">
@@ -735,11 +768,11 @@ export function CreateReservationWizard() {
                         Cargando sucursales del cliente...
                       </div>
                     ) : establishments && establishments.length > 0 ? (
-                      <Select
-                        value={establishmentId || ""}
-                        onValueChange={setEstablishmentId}
-                      >
-                        <SelectTrigger id="establishmentSelect" className="text-xs h-9 bg-background">
+                      <Select value={establishmentId || ""} onValueChange={setEstablishmentId}>
+                        <SelectTrigger
+                          id="establishmentSelect"
+                          className="text-xs h-9 bg-background"
+                        >
                           <SelectValue placeholder="Elige la sucursal donde se realizará el servicio..." />
                         </SelectTrigger>
                         <SelectContent>
@@ -755,9 +788,12 @@ export function CreateReservationWizard() {
                       </Select>
                     ) : (
                       <div className="text-xs text-muted-foreground bg-muted/40 border border-dashed rounded-lg p-3 space-y-1 text-center">
-                        <p className="font-medium text-foreground">Este cliente no tiene sucursales registradas.</p>
+                        <p className="font-medium text-foreground">
+                          Este cliente no tiene sucursales registradas.
+                        </p>
                         <p className="text-[11px]">
-                          Puedes usar <strong>&quot;Dirección a Medida&quot;</strong> para ingresar la locación puntual de atención.
+                          Puedes usar <strong>&quot;Dirección a Medida&quot;</strong> para ingresar
+                          la locación puntual de atención.
                         </p>
                       </div>
                     )}
@@ -769,7 +805,9 @@ export function CreateReservationWizard() {
                   <div className="space-y-3 p-3.5 rounded-xl bg-muted/20 border border-border/60">
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-primary" />
-                      <span className="text-xs font-semibold text-foreground">Datos de la Dirección Personalizada</span>
+                      <span className="text-xs font-semibold text-foreground">
+                        Datos de la Dirección Personalizada
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
@@ -879,7 +917,8 @@ export function CreateReservationWizard() {
                 3. Fecha y Horario de Atención <span className="text-destructive">*</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Selecciona la fecha y hora de inicio (hasta las 20:00+ hs). El horario de fin se calcula automáticamente y puede ajustarse.
+                Selecciona la fecha y hora de inicio (hasta las 20:00+ hs). El horario de fin se
+                calcula automáticamente y puede ajustarse.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -916,7 +955,10 @@ export function CreateReservationWizard() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="border-primary/30 text-primary font-mono text-xs">
+                      <Badge
+                        variant="outline"
+                        className="border-primary/30 text-primary font-mono text-xs"
+                      >
                         {effectiveDurationMinutes} MIN
                       </Badge>
                       {isCustomEnd && (
@@ -937,7 +979,9 @@ export function CreateReservationWizard() {
 
                   {/* Controles de modificación de fin */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="text-[11px] font-medium text-muted-foreground">Ajustar fin:</span>
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      Ajustar fin:
+                    </span>
                     <Input
                       type="time"
                       value={customEndTime}
@@ -1006,7 +1050,8 @@ export function CreateReservationWizard() {
                 )}
               </div>
               <CardDescription className="text-xs">
-                Selecciona quiénes cubrirán el servicio. Se muestran exclusivamente colaboradores activos sin solapamiento y con cobertura en este horario.
+                Selecciona quiénes cubrirán el servicio. Se muestran exclusivamente colaboradores
+                activos sin solapamiento y con cobertura en este horario.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -1014,10 +1059,12 @@ export function CreateReservationWizard() {
                 <div className="rounded-xl border border-dashed border-border/70 p-6 text-center bg-muted/20">
                   <Clock className="h-6 w-6 text-muted-foreground/50 mx-auto mb-1.5" />
                   <p className="text-xs font-medium text-muted-foreground">
-                    Define el servicio y la ventana horaria arriba para verificar colaboradores disponibles.
+                    Define el servicio y la ventana horaria arriba para verificar colaboradores
+                    disponibles.
                   </p>
                   <p className="text-[11px] text-muted-foreground/60 mt-0.5">
-                    El sistema filtrará automáticamente los miembros libres sin superposición horaria.
+                    El sistema filtrará automáticamente los miembros libres sin superposición
+                    horaria.
                   </p>
                 </div>
               ) : loadingAvailable || fetchingAvailability ? (
@@ -1029,16 +1076,23 @@ export function CreateReservationWizard() {
                 <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 text-xs text-amber-600 dark:text-amber-400 flex items-start gap-2.5">
                   <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold">Sin colaboradores libres en esta ventana horaria</p>
+                    <p className="font-semibold">
+                      Sin colaboradores libres en esta ventana horaria
+                    </p>
                     <p className="text-[11px] opacity-85 mt-0.5">
-                      No se encontraron colaboradores disponibles sin solapamientos para este horario. Puedes guardar la reserva en borrador y asignar personal posteriormente.
+                      No se encontraron colaboradores disponibles sin solapamientos para este
+                      horario. Puedes guardar la reserva en borrador y asignar personal
+                      posteriormente.
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span>{availableStaff.length} colaborador{availableStaff.length > 1 ? "es" : ""} disponible{availableStaff.length > 1 ? "s" : ""}:</span>
+                    <span>
+                      {availableStaff.length} colaborador{availableStaff.length > 1 ? "es" : ""}{" "}
+                      disponible{availableStaff.length > 1 ? "s" : ""}:
+                    </span>
                     <span className="text-[10.5px]">Haz clic para sumar a la cuadrilla</span>
                   </div>
 
@@ -1105,7 +1159,9 @@ export function CreateReservationWizard() {
                           {/* Selector de rol cuando está seleccionado */}
                           {isSelected && currentItem && (
                             <div className="pt-2 border-t border-primary/20 flex items-center justify-between gap-2">
-                              <span className="text-[10px] font-medium text-muted-foreground">Rol:</span>
+                              <span className="text-[10px] font-medium text-muted-foreground">
+                                Rol:
+                              </span>
                               <div className="flex items-center gap-1">
                                 <button
                                   type="button"
@@ -1149,7 +1205,9 @@ export function CreateReservationWizard() {
                   {!hasValidStaffLead && selectedStaff.length > 0 && (
                     <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 p-2 text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                      <span>Al menos un colaborador debe tener rol de Líder (LEAD) para la reserva.</span>
+                      <span>
+                        Al menos un colaborador debe tener rol de Líder (LEAD) para la reserva.
+                      </span>
                     </div>
                   )}
                 </div>
@@ -1166,7 +1224,8 @@ export function CreateReservationWizard() {
                 <span className="text-muted-foreground font-normal text-xs">(Opcional)</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Instrucciones particulares para la cuadrilla operativa, accesos especiales o requerimientos técnicos.
+                Instrucciones particulares para la cuadrilla operativa, accesos especiales o
+                requerimientos técnicos.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -1192,7 +1251,10 @@ export function CreateReservationWizard() {
                   Ficha de Reserva
                 </h3>
               </div>
-              <Badge variant="outline" className="text-[10px] bg-background font-mono border-primary/30 text-primary">
+              <Badge
+                variant="outline"
+                className="text-[10px] bg-background font-mono border-primary/30 text-primary"
+              >
                 ESTADO: BORRADOR
               </Badge>
             </div>
@@ -1245,9 +1307,7 @@ export function CreateReservationWizard() {
                     </p>
                   </div>
                 ) : (
-                  <p className="text-xs italic text-muted-foreground/70 mt-0.5">
-                    No seleccionado
-                  </p>
+                  <p className="text-xs italic text-muted-foreground/70 mt-0.5">No seleccionado</p>
                 )}
               </div>
 
@@ -1258,17 +1318,26 @@ export function CreateReservationWizard() {
                     Modalidad & Ubicación
                   </span>
                   {locationType === "IN_HOUSE" && (
-                    <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/30">
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] bg-primary/10 text-primary border-primary/30"
+                    >
                       IN-HOUSE
                     </Badge>
                   )}
                   {locationType === "ESTABLISHMENT" && (
-                    <Badge variant="outline" className="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30">
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30"
+                    >
                       SEDE CLIENTE
                     </Badge>
                   )}
                   {locationType === "CUSTOM_ADDRESS" && (
-                    <Badge variant="outline" className="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30">
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
+                    >
                       A MEDIDA
                     </Badge>
                   )}
@@ -1309,7 +1378,9 @@ export function CreateReservationWizard() {
                         <div className="space-y-0.5 text-xs text-foreground">
                           <p className="font-medium flex items-center gap-1.5">
                             <MapPin className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                            <span className="truncate">{customStreet || "Calle sin especificar"}</span>
+                            <span className="truncate">
+                              {customStreet || "Calle sin especificar"}
+                            </span>
                           </p>
                           {customCity && (
                             <p className="text-[11px] text-muted-foreground pl-5">
@@ -1372,7 +1443,9 @@ export function CreateReservationWizard() {
                         className="flex items-center justify-between text-xs p-1.5 rounded-lg bg-muted/40 border border-border/40"
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-medium text-foreground truncate">{staff.fullName}</span>
+                          <span className="font-medium text-foreground truncate">
+                            {staff.fullName}
+                          </span>
                           {staff.hasIps && (
                             <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           )}
@@ -1404,11 +1477,13 @@ export function CreateReservationWizard() {
                     <span className="text-xs font-medium text-muted-foreground block">
                       Total Estimado:
                     </span>
-                    {isCustomPrice && selectedService && customPrice !== Number(selectedService.price) && (
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono block font-medium">
-                        Tarifa modificada
-                      </span>
-                    )}
+                    {isCustomPrice &&
+                      selectedService &&
+                      customPrice !== Number(selectedService.price) && (
+                        <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono block font-medium">
+                          Tarifa modificada
+                        </span>
+                      )}
                   </div>
                   <span className="text-base font-bold font-mono text-foreground">
                     {formatCurrency(effectivePrice)}

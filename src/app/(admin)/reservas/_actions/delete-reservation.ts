@@ -4,9 +4,7 @@ import { revalidatePath } from "next/cache";
 import { api, getAuthHeaders, handleActionError } from "@/lib";
 import type { ActionResult } from "@/@core";
 
-export async function deleteReservation(
-  id: string,
-): Promise<ActionResult<{ success: boolean }>> {
+export async function deleteReservation(id: string): Promise<ActionResult<{ success: boolean }>> {
   try {
     const headers = await getAuthHeaders();
     await api.delete(`/reservations/${id}`, { headers });

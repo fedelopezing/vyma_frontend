@@ -29,10 +29,7 @@ export function ReservationStatusBadge({
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border select-none transition-all duration-200 ease-in-out ${config.bg} ${config.text} ${config.border} ${className}`}
     >
       {showDot && (
-        <span
-          className={`h-1.5 w-1.5 rounded-full ${config.dot} shrink-0`}
-          aria-hidden="true"
-        />
+        <span className={`h-1.5 w-1.5 rounded-full ${config.dot} shrink-0`} aria-hidden="true" />
       )}
       <span>{label}</span>
     </span>

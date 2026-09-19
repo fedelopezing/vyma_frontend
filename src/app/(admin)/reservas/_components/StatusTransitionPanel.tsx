@@ -36,10 +36,7 @@ interface StatusTransitionPanelProps {
   onUpdated?: () => void;
 }
 
-export function StatusTransitionPanel({
-  reservation,
-  onUpdated,
-}: StatusTransitionPanelProps) {
+export function StatusTransitionPanel({ reservation, onUpdated }: StatusTransitionPanelProps) {
   const queryClient = useQueryClient();
   const [isPending, startTransition] = React.useTransition();
 
@@ -130,7 +127,8 @@ export function StatusTransitionPanel({
 
           {isTerminal ? (
             <p className="text-xs text-muted-foreground italic py-1">
-              Esta reserva se encuentra en estado terminal. No admite transiciones adicionales de estado.
+              Esta reserva se encuentra en estado terminal. No admite transiciones adicionales de
+              estado.
             </p>
           ) : (
             <div className="flex flex-col gap-2">
