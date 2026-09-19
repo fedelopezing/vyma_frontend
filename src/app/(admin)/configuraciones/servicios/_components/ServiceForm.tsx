@@ -336,10 +336,10 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
                     Para que se usa este campo?
                   </p>
                   <p className="text-[11px] leading-relaxed text-blue-700/80 dark:text-blue-300/80">
-                    Al programar una reserva de este servicio, el sistema filtrara automaticamente y
-                    mostrara <strong>unicamente</strong> los colaboradores que tengan los puestos
-                    aqui configurados. Si no se agrega ningun puesto, cualquier colaborador activo
-                    con cobertura IPS vigente podra ser elegido para la cuadrilla.
+                    Al programar una reserva de este servicio, el sistema filtrará automáticamente y
+                    mostrará <strong>únicamente</strong> los colaboradores que tengan los puestos
+                    aquí configurados. Si no se agrega ningún puesto, cualquier colaborador activo
+                    podrá ser elegido para la cuadrilla.
                   </p>
                 </div>
               </div>
@@ -449,8 +449,7 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
                   </div>
                 ) : (
                   <p className="text-[11px] text-muted-foreground/70 pt-0.5">
-                    Sin restriccion de puesto, cualquier colaborador activo con cobertura IPS puede
-                    ser asignado.
+                    Sin restricción de puesto, cualquier colaborador activo puede ser asignado.
                   </p>
                 )}
               </div>
