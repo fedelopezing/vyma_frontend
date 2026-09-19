@@ -118,7 +118,10 @@ export function SearchableSelect<T extends string | number = string | number>({
                   )}
                 </div>
                 {selectedOption.badge && (
-                  <Badge variant="secondary" className="shrink-0 text-[10px] font-mono px-1.5 py-0.5">
+                  <Badge
+                    variant="secondary"
+                    className="shrink-0 text-[10px] font-mono px-1.5 py-0.5"
+                  >
                     {selectedOption.badge}
                   </Badge>
                 )}
@@ -185,9 +188,7 @@ export function SearchableSelect<T extends string | number = string | number>({
               Cargando opciones...
             </div>
           ) : filteredOptions.length === 0 ? (
-            <div className="py-6 text-center text-xs text-muted-foreground">
-              {emptyMessage}
-            </div>
+            <div className="py-6 text-center text-xs text-muted-foreground">{emptyMessage}</div>
           ) : (
             filteredOptions.map((option) => {
               const isSelected = String(option.value) === String(value);
@@ -218,12 +219,22 @@ export function SearchableSelect<T extends string | number = string | number>({
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     {option.icon && (
-                      <div className={cn("shrink-0", isSelected ? "text-primary" : "text-muted-foreground")}>
+                      <div
+                        className={cn(
+                          "shrink-0",
+                          isSelected ? "text-primary" : "text-muted-foreground",
+                        )}
+                      >
                         {option.icon}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className={cn("truncate", isSelected ? "font-semibold text-primary" : "text-foreground")}>
+                      <p
+                        className={cn(
+                          "truncate",
+                          isSelected ? "font-semibold text-primary" : "text-foreground",
+                        )}
+                      >
                         {option.label}
                       </p>
                       {option.subLabel && (

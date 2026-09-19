@@ -99,17 +99,15 @@ export async function updateStaff(id: number, data: StaffMemberFormData) {
         }
       }
 
-      const validNewEstId =
-        assignedEstId && assignedEstId !== "none" ? assignedEstId : null;
+      const validNewEstId = assignedEstId && assignedEstId !== "none" ? assignedEstId : null;
 
       // 1. Si tenía asignaciones en otras sedes que ya no corresponden, desasignar
       for (const curr of currentAssignments) {
         if (curr.estId !== validNewEstId) {
           try {
-            await api.delete(
-              `/clients/${curr.clientId}/establishments/${curr.estId}/staff/${id}`,
-              { headers },
-            );
+            await api.delete(`/clients/${curr.clientId}/establishments/${curr.estId}/staff/${id}`, {
+              headers,
+            });
             revalidatePath(`/clientes/${curr.clientId}/establecimientos/${curr.estId}`);
           } catch (unassignErr) {
             console.error("Error al desasignar de sucursal previa:", unassignErr);

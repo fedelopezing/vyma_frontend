@@ -135,7 +135,7 @@ export function DateTimePicker({
               className={cn(
                 "h-10 w-full justify-start text-left font-normal text-xs sm:text-sm px-3 border-border/70 hover:border-primary/40 transition-colors",
                 !selectedDate && "text-muted-foreground",
-                selectedDate && "text-foreground font-medium border-primary/30 bg-primary/5"
+                selectedDate && "text-foreground font-medium border-primary/30 bg-primary/5",
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4 text-primary shrink-0" />
@@ -242,7 +242,7 @@ export function DateTimePicker({
                     "focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25 font-bold"
-                      : "bg-background/80 hover:bg-muted border border-border/60 text-foreground hover:border-primary/30"
+                      : "bg-background/80 hover:bg-muted border border-border/60 text-foreground hover:border-primary/30",
                   )}
                 >
                   {slot}

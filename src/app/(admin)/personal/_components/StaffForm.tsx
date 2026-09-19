@@ -401,9 +401,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                     );
                     const selectedValue = matchingPosition ? matchingPosition.name : field.value;
                     const isHistoric =
-                      Boolean(staffId) &&
-                      Boolean(field.value) &&
-                      !matchingPosition;
+                      Boolean(staffId) && Boolean(field.value) && !matchingPosition;
 
                     return (
                       <FormItem>

@@ -182,7 +182,8 @@ export function ServiceDetailCard({ service }: ServiceDetailCardProps) {
           </CardHeader>
           <CardContent>
             <p className="text-xs text-muted-foreground mb-3">
-              Solo colaboradores con los siguientes puestos serán elegibles al asignar cuadrilla para reservas de este servicio.
+              Solo colaboradores con los siguientes puestos serán elegibles al asignar cuadrilla
+              para reservas de este servicio.
             </p>
             <div className="flex flex-wrap gap-2">
               {service.requiredPositionIds.map((posId) => (

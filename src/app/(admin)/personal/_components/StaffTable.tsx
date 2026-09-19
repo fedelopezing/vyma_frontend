@@ -67,8 +67,7 @@ export function StaffTable() {
       ).staffAssignments;
       if (Array.isArray(assignments)) {
         for (const a of assignments) {
-          const rawId =
-            typeof a === "object" && a !== null ? (a.staffMemberId ?? a.id) : a;
+          const rawId = typeof a === "object" && a !== null ? (a.staffMemberId ?? a.id) : a;
           const staffMemberId = Number(rawId);
           if (staffMemberId && !isNaN(staffMemberId)) {
             map.set(staffMemberId, {
@@ -263,7 +262,9 @@ export function StaffTable() {
                           >
                             {capitalize(`${staff.firstName} ${staff.lastName}`)}
                           </Link>
-                          <span className="text-xs text-muted-foreground">{staff.email || "-"}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {staff.email || "-"}
+                          </span>
                         </div>
                       </div>
                     </TableCell>
@@ -290,7 +291,9 @@ export function StaffTable() {
                           <span className="truncate">{assignedEst.name}</span>
                         </Link>
                       ) : staff.assignedLocation ? (
-                        <span className="text-muted-foreground text-xs">{staff.assignedLocation}</span>
+                        <span className="text-muted-foreground text-xs">
+                          {staff.assignedLocation}
+                        </span>
                       ) : (
                         <span className="text-muted-foreground/50 text-xs">Sin asignar</span>
                       )}

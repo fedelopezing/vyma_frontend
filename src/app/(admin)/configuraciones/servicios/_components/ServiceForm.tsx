@@ -84,9 +84,7 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
     p.name.toLowerCase().includes(positionSearchQuery.toLowerCase()),
   );
 
-  const selectedPositions = allPositions.filter((p) =>
-    selectedPositionIds.includes(Number(p.id)),
-  );
+  const selectedPositions = allPositions.filter((p) => selectedPositionIds.includes(Number(p.id)));
 
   const togglePosition = (id: number) => {
     setSelectedPositionIds((prev) =>
@@ -114,8 +112,7 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
   const onSubmit = (values: FormValues) => {
     startTransition(async () => {
       try {
-        const positionsPayload =
-          selectedPositionIds.length > 0 ? selectedPositionIds : undefined;
+        const positionsPayload = selectedPositionIds.length > 0 ? selectedPositionIds : undefined;
 
         if (isEditing && serviceId) {
           const updatePayload: UpdateServiceFormData = {
@@ -335,12 +332,14 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
               <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-3 flex items-start gap-2.5">
                 <Info className="h-4 w-4 shrink-0 mt-0.5 text-blue-500" />
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">Para que se usa este campo?</p>
+                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">
+                    Para que se usa este campo?
+                  </p>
                   <p className="text-[11px] leading-relaxed text-blue-700/80 dark:text-blue-300/80">
-                    Al programar una reserva de este servicio, el sistema filtrara
-                    automaticamente y mostrara <strong>unicamente</strong> los colaboradores que
-                    tengan los puestos aqui configurados. Si no se agrega ningun puesto, cualquier
-                    colaborador activo con cobertura IPS vigente podra ser elegido para la cuadrilla.
+                    Al programar una reserva de este servicio, el sistema filtrara automaticamente y
+                    mostrara <strong>unicamente</strong> los colaboradores que tengan los puestos
+                    aqui configurados. Si no se agrega ningun puesto, cualquier colaborador activo
+                    con cobertura IPS vigente podra ser elegido para la cuadrilla.
                   </p>
                 </div>
               </div>
@@ -353,16 +352,28 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
                       className={cn(
                         "flex h-10 w-full items-center justify-between rounded-xl border border-input bg-background/50 px-3 py-2 text-xs transition-all duration-200 outline-none select-none",
                         "hover:border-primary/40 hover:bg-background",
-                        positionPickerOpen && "border-primary/50 ring-2 ring-primary/20 bg-background",
+                        positionPickerOpen &&
+                          "border-primary/50 ring-2 ring-primary/20 bg-background",
                         isPending && "cursor-not-allowed opacity-50",
                       )}
                     >
-                      <span className={selectedPositionIds.length > 0 ? "text-foreground font-medium" : "text-muted-foreground"}>
+                      <span
+                        className={
+                          selectedPositionIds.length > 0
+                            ? "text-foreground font-medium"
+                            : "text-muted-foreground"
+                        }
+                      >
                         {selectedPositionIds.length > 0
                           ? `${selectedPositionIds.length} puesto${selectedPositionIds.length > 1 ? "s" : ""} seleccionado${selectedPositionIds.length > 1 ? "s" : ""}`
                           : "Agregar puestos requeridos para este servicio..."}
                       </span>
-                      <ChevronDown className={cn("h-3.5 w-3.5 text-muted-foreground/70 transition-transform", positionPickerOpen && "rotate-180")} />
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 text-muted-foreground/70 transition-transform",
+                          positionPickerOpen && "rotate-180",
+                        )}
+                      />
                     </button>
                   </PopoverTrigger>
                   <PopoverContent
@@ -438,7 +449,8 @@ export function ServiceForm({ initialData, serviceId }: ServiceFormProps) {
                   </div>
                 ) : (
                   <p className="text-[11px] text-muted-foreground/70 pt-0.5">
-                    Sin restriccion de puesto, cualquier colaborador activo con cobertura IPS puede ser asignado.
+                    Sin restriccion de puesto, cualquier colaborador activo con cobertura IPS puede
+                    ser asignado.
                   </p>
                 )}
               </div>

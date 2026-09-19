@@ -210,10 +210,7 @@ export function PositionsTable({ initialPositions }: PositionsTableProps) {
                         </Button>
                       </Link>
 
-                      <DeletePositionDialog
-                        positionId={position.id}
-                        positionName={position.name}
-                      />
+                      <DeletePositionDialog positionId={position.id} positionName={position.name} />
                     </div>
                   </TableCell>
                 </TableRow>
