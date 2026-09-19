@@ -41,7 +41,10 @@ import {
   Building2,
 } from "lucide-react";
 import { useAllEstablishments } from "../../clientes/_hooks/use-all-establishments";
+import { useActivePositions } from "../_hooks/use-active-positions";
 import { BankSelect } from "./BankSelect";
+import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Props {
   defaultValues?: Partial<StaffMemberFormData>;
@@ -51,6 +54,7 @@ interface Props {
 export function StaffForm({ defaultValues, staffId }: Props) {
   const router = useRouter();
   const { data: establishments, isLoading: isLoadingEstablishments } = useAllEstablishments();
+  const { data: positions = [], isLoading: isLoadingPositions } = useActivePositions();
 
   const form = useForm<StaffMemberFormData>({
     resolver: zodResolver(StaffMemberSchema),
@@ -63,7 +67,8 @@ export function StaffForm({ defaultValues, staffId }: Props) {
       email: "",
       address: undefined,
       birthDate: "",
-      position: "Personal de Limpieza",
+      position: defaultValues?.position ?? "",
+      positionId: defaultValues?.positionId ?? undefined,
       contractType: ContractType.FULL_TIME,
       hireDate: "",
       assignedLocation: "",
@@ -80,8 +85,19 @@ export function StaffForm({ defaultValues, staffId }: Props) {
 
   const onSubmit = useCallback(
     async (data: StaffMemberFormData) => {
+      let positionId = data.positionId;
+      if (!positionId && data.position && positions.length > 0) {
+        const found = positions.find(
+          (p) => p.name.trim().toLowerCase() === data.position?.trim().toLowerCase(),
+        );
+        if (found) {
+          positionId = found.id;
+        }
+      }
+
       const payload: StaffMemberFormData = {
         ...data,
+        positionId,
         phone: data.phone?.trim() || undefined,
         email: data.email?.trim() || undefined,
         address: data.address ?? undefined,
@@ -105,7 +121,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
         toast.error(errorMsg);
       }
     },
-    [staffId, router],
+    [staffId, router, positions],
   );
 
   const onInvalid = useCallback((errors: FieldErrors<StaffMemberFormData>) => {
@@ -379,21 +395,74 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                 <FormField
                   control={form.control}
                   name="position"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm font-medium">
-                        Cargo / Puesto <span className="text-destructive font-bold">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          value={field.value ?? ""}
-                          placeholder="Ej: Personal de Limpieza"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
+                  render={({ field }) => {
+                    const matchingPosition = positions.find(
+                      (p) => p.name.trim().toLowerCase() === field.value?.trim().toLowerCase(),
+                    );
+                    const selectedValue = matchingPosition ? matchingPosition.name : field.value;
+                    const isHistoric =
+                      Boolean(staffId) &&
+                      Boolean(field.value) &&
+                      !matchingPosition;
+
+                    return (
+                      <FormItem>
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-sm font-medium">
+                            Cargo / Puesto <span className="text-destructive font-bold">*</span>
+                          </FormLabel>
+                          <Link
+                            href="/configuraciones/puestos/nuevo"
+                            target="_blank"
+                            className="text-xs text-primary hover:underline font-normal"
+                          >
+                            + Crear cargo
+                          </Link>
+                        </div>
+                        {isLoadingPositions ? (
+                          <Skeleton className="h-10 w-full" />
+                        ) : positions && positions.length > 0 ? (
+                          <Select
+                            onValueChange={(val) => {
+                              field.onChange(val);
+                              const selected = positions.find((p) => p.name === val);
+                              if (selected) {
+                                form.setValue("positionId", selected.id);
+                              }
+                            }}
+                            value={selectedValue || undefined}
+                          >
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Selecciona un cargo..." />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {positions.map((pos) => (
+                                <SelectItem key={pos.id} value={pos.name}>
+                                  {pos.name}
+                                </SelectItem>
+                              ))}
+                              {isHistoric && field.value && (
+                                <SelectItem value={field.value}>
+                                  {field.value} (Histórico / Inactivo)
+                                </SelectItem>
+                              )}
+                            </SelectContent>
+                          </Select>
+                        ) : (
+                          <FormControl>
+                            <Input
+                              {...field}
+                              value={field.value ?? ""}
+                              placeholder="Ej: Personal de Limpieza"
+                            />
+                          </FormControl>
+                        )}
+                        <FormMessage />
+                      </FormItem>
+                    );
+                  }}
                 />
                 <FormField
                   control={form.control}
@@ -455,7 +524,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                             (Opcional)
                           </span>
                         </FormLabel>
-                        {field.value && (
+                        {field.value && field.value !== "none" && (
                           <button
                             type="button"
                             onClick={() => {
@@ -488,7 +557,7 @@ export function StaffForm({ defaultValues, staffId }: Props) {
                         disabled={isLoadingEstablishments}
                       >
                         <FormControl>
-                          <SelectTrigger className="h-10 text-sm">
+                          <SelectTrigger className="min-h-10 h-auto py-2 text-sm text-left">
                             <SelectValue
                               placeholder={
                                 isLoadingEstablishments

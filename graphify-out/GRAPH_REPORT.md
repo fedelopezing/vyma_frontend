@@ -1,40 +1,40 @@
-# Graph Report - vyma_frontend  (2026-09-16)
+# Graph Report - vyma_frontend  (2026-09-19)
 
 ## Corpus Check
-- 462 files · ~226,390 words
+- 526 files · ~252,973 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 73 file(s) not represented in the graph (top: .csv 51, .bak 12, (none) 4)
 
 ## Summary
-- 4304 nodes · 7086 edges · 309 communities (257 shown, 42 thin omitted)
+- 4554 nodes · 8059 edges · 307 communities (255 shown, 42 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `de8acef5`
+- Built from commit: `d72a480a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- dropdown-menu.tsx
-- axios.ts
+- RichTextEditor.tsx
+- auth.ts
 - cip/core.py
 - gray
 - dependencies
 - Tailwind CSS Utility Reference
 - slide_search_core.py
 - module-breadcrumb.tsx
-- sidebar.tsx
-- ClientForm.tsx
-- lucide-react
-- lib/index.ts
+- auth.actions.ts
+- StaffForm.tsx
+- button.tsx
+- @core/index.ts
 - spacing
 - design_system.py
 - RFC 013: Módulo de Clientes, Establecimientos y Contratos B2B
 - Brand Guidelines v1.0
-- ServiceDetailCard.tsx
+- RFC-011: Admin — Módulo de Agendamiento y Reservas (Reservations)
 - package.json
-- StaffAssignmentList.tsx
+- SelectCompanyForm.tsx
 - html-token-validator.py
 - TestTailwindConfigGenerator
 - DesignSystemGenerator
@@ -43,8 +43,8 @@
 - logo/core.py
 - scripts/core.py
 - cn
-- handleActionError
-- StaffDetailCard.tsx
+- clientes/_types/index.ts
+- auth.types.ts
 - BankCode
 - TailwindConfigGenerator
 - Canvas Design System
@@ -57,24 +57,24 @@
 - components.json
 - icon/generate.py
 - BM25
-- breadcrumb.tsx
+- CreateReservationWizard.tsx
 - fontSize
 - TestShadcnInstaller
-- breadcrumb-setter.tsx
+- getClientById
 - RFC-009: Admin — Módulo de Puestos y Cargos (Positions)
-- select.tsx
+- activate/page.tsx
 - extract-colors.cjs
 - validate-asset.cjs
 - test_tailwind_config_gen.py
 - design-tokens-starter.json
-- react
+- StaffDocumentList.tsx
 - Form & Input Components
 - validate-tokens.cjs
 - card
 - .check_shadcn_config
 - .generate_config_string
 - personal/[id]/edit/page.tsx
-- NewsTable.tsx
+- Button
 - Tailwind CSS Responsive Design
 - RFC-021-places-unified-address-contract.md
 - inject-brand-context.cjs
@@ -84,7 +84,7 @@
 - ShadcnInstaller
 - patch
 - Typography Specifications
-- 7. React Query Hooks
+- next-auth.d.ts
 - Logo Usage Rules
 - CompanyModule
 - generate-tokens.cjs
@@ -106,18 +106,18 @@
 - detect_domain
 - _select_palette_for_mode
 - scripts
-- sm
+- lucide-react
 - $type
 - radius
 - lg
 - validate_data.py
-- 6. Esquema de Base de Datos
+- StaffDetailCard.tsx
 - slide-token-validator.py
 - padding-y
-- xl
+- OsmMap.tsx
 - RFC-010: Admin — Módulo de Servicios (Services)
-- none
-- [estId]/edit/page.tsx
+- axios.ts
+- [contractId]/edit/page.tsx
 - Asset Approval Checklist
 - test_sync_brand_to_tokens.py
 - destructive
@@ -215,7 +215,7 @@
 - 🛠️ Implementación de un CRUD Estándar: "Servicios"
 - 📊 Resumen Ejecutivo: Módulo de Clientes (`ClientsModule`)
 - PRD-02: Sistema de Noticias y Publicaciones (Ecosistema Completo) - Cámara de Comercio Paraguayo-Suiza (CCPS)
-- create-service.ts
+- BusinessForm
 - 📋 Instrucciones para el Agente
 - Primitive Tokens
 - 📋 Instrucciones para el Agente
@@ -233,8 +233,8 @@
 - RFC 013: Módulo de Clientes, Establecimientos y Contratos B2B
 - Definition of Done (DoD) - Módulo de Noticias y Publicaciones (RFC-001 / PRD-02)
 - Definition of Done (DoD) - Módulo Clientes y Empresas (RFC-004)
-- dashboard/page.tsx
-- editar/page.tsx
+- 7. React Query Hooks
+- servicios/[id]/editar/page.tsx
 - 1. Directrices de Implementación
 - Brand
 - Slide Strategies
@@ -248,7 +248,7 @@
 - Slide Strategies
 - 1. Color Palette
 - RFC 001: Sistema de Noticias y Publicaciones (Backoffice Admin)
-- 3. Contrato de API Consumido
+- create-position.ts
 - Agent Rules: Frontend Tech Lead (Vyma Admin — Next.js)
 - Workflow: Sincronización de Contratos (El "Bridge" Backend-Frontend)
 - RFC 012: Módulo de Gestión de Personal (Legajo de Personal de Limpieza - MVP y Roadmap)
@@ -266,7 +266,7 @@
 - Resumen Ejecutivo: Módulo de Noticias (News)
 - Resumen Ejecutivo: Módulo de Roles y Permisos
 - 6. Server Actions (Ejemplos Clave)
-- BusinessForm
+- 6. Esquema de Base de Datos
 - Slides Reference
 - HTML Slide Template
 - Detection Rules
@@ -275,58 +275,56 @@
 - RFC: Adaptación Multi-Tenant del Company Switcher (RFC-001)
 - 4. Diseño UI/UX — Art Direction
 - getAuthHeaders
-- 9. Fragmentos de Componentes Clave
+- button-theme.tsx
 - Slides
 - Resumen Ejecutivo: Módulo de Usuarios (Users)
 - 5. API Endpoints
-- 8. Páginas RSC (Next.js 15 — Async Params)
+- 3. Contrato de API Consumido
 - 12. Plan de Implementación por Capas
-- use-news-form.ts
+- react-toastify
 - Brand Guidelines Template
 - 6. Server Actions
-- OsmMap.tsx
+- 9. Fragmentos de Componentes Clave
 - 8. Modificaciones a `ClientForm.tsx`
-- RichTextEditor.tsx
+- dashboard/page.tsx
 - 5. Contratos de API y Tipos
-- @core/index.ts
+- 8. Páginas RSC (Next.js 15 — Async Params)
 - README.md
 - art-director/SKILL.md
 - brand-architect/SKILL.md
 - creative-assets/SKILL.md
-- 16
-- 1
-- 3
-- 8
+- sm
 - slide-strategist/SKILL.md
 - ui-craft-engineer/SKILL.md
 - 9. Fragmentos de Componentes Clave
-- translate-news.ts
-- @radix-ui/react-collapsible
+- breadcrumb-setter.tsx
+- xl
 - rules/graphify.md
 - slides-create.md
 - create.md
 - workflows/graphify.md
-- (admin)/layout.tsx
-- SelectCompanyForm.tsx
-- StaffStatusDialog.tsx
-- next-auth.d.ts
-- button-theme.tsx
-- [repId]/edit/page.tsx
-- useSidebar
-- tailwind.config.ts
-- servicios/page.tsx
+- none
+- login/page.tsx
+- react
+- 16
+- 1
+- 3
+- Definition of Done (DoD) - Módulo de Puestos y Cargos (RFC-009)
+- 8
+- reservas/[id]/page.tsx
+- Definition of Done (DoD) - Módulo de Agendamiento y Reservas (RFC-011)
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 175 edges
-2. `lucide-react` - 96 edges
-3. `react` - 91 edges
-4. `getAuthHeaders()` - 79 edges
-5. `Button` - 66 edges
-6. `api` - 61 edges
-7. `TailwindConfigGenerator` - 58 edges
-8. `handleActionError()` - 50 edges
-9. `TestTailwindConfigGenerator` - 35 edges
-10. `@tanstack/react-query` - 35 edges
+1. `cn()` - 183 edges
+2. `lucide-react` - 114 edges
+3. `react` - 111 edges
+4. `getAuthHeaders()` - 109 edges
+5. `api` - 84 edges
+6. `Button` - 81 edges
+7. `handleActionError()` - 68 edges
+8. `TailwindConfigGenerator` - 58 edges
+9. `@tanstack/react-query` - 49 edges
+10. `TestTailwindConfigGenerator` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `TestTokenizer` --uses--> `BM25`  [INFERRED]
@@ -337,21 +335,21 @@
   .agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → .agents/skills/ui-styling/scripts/tailwind_config_gen.py
 - `TestTailwindConfigGenerator` --uses--> `TailwindConfigGenerator`  [INFERRED]
   .agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → .agents/skills/ui-styling/scripts/tailwind_config_gen.py
-- `AdminLayout()` --calls--> `capitalize()`  [EXTRACTED]
-  src/app/(admin)/layout.tsx → src/lib/utils.ts
+- `SelectCompanyFormProps` --references--> `CompanyOption`  [EXTRACTED]
+  src/app/(public)/select-company/_components/SelectCompanyForm.tsx → src/@core/types/auth.types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (309 total, 42 thin omitted)
+## Communities (307 total, 42 thin omitted)
 
-### Community 0 - "dropdown-menu.tsx"
-Cohesion: 0.18
-Nodes (16): @tanstack/react-table, UserNavProps, LogoutButton(), DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioItem (+8 more)
+### Community 0 - "RichTextEditor.tsx"
+Cohesion: 0.28
+Nodes (7): @radix-ui/react-toggle, @tiptap/react, @tiptap/starter-kit, RichTextEditor(), RichTextEditorProps, Toggle, toggleVariants
 
-### Community 1 - "axios.ts"
-Cohesion: 0.09
-Nodes (18): next-auth, authConfig, handleJwtToken(), refreshAccessToken(), ROUTES, LoginResponse, { auth, signIn, signOut, handlers }, AuthHeaders (+10 more)
+### Community 1 - "auth.ts"
+Cohesion: 0.17
+Nodes (10): next-auth, authConfig, handleJwtToken(), refreshAccessToken(), ROUTES, LoginResponse, { auth, signIn, signOut, handlers }, { auth } (+2 more)
 
 ### Community 2 - "cip/core.py"
 Cohesion: 0.06
@@ -374,24 +372,24 @@ Cohesion: 0.08
 Nodes (38): format_context(), format_result(), main(), Format a single search result for display, Slide Search CLI - Search slide design databases for strategies, layouts, copy,…, Format contextual recommendations for display., BM25, calculate_pattern_break() (+30 more)
 
 ### Community 7 - "module-breadcrumb.tsx"
-Cohesion: 0.15
-Nodes (5): metadata, BreadcrumbItemOverride, ModuleBreadcrumb(), ModuleBreadcrumbProps, SECTION_ICONS
+Cohesion: 0.06
+Nodes (21): metadata, geistMono, geistSans, metadata, Providers(), HeaderBreadcrumb(), Breadcrumb, BreadcrumbEllipsis() (+13 more)
 
-### Community 8 - "sidebar.tsx"
-Cohesion: 0.11
-Nodes (25): @radix-ui/react-tooltip, isSubItemActive(), NavCollapsible(), SubItem, SidebarContext, SidebarFooter, SidebarGroup, SidebarGroupAction (+17 more)
+### Community 8 - "auth.actions.ts"
+Cohesion: 0.27
+Nodes (8): useActivateForm(), useLoginForm(), activateAccount(), authenticate(), ActivateAccountSchema, ActivateFormData, LoginFormData, LoginSchema
 
-### Community 9 - "ClientForm.tsx"
-Cohesion: 0.12
-Nodes (37): react-hook-form, QuickClientSheetProps, FormSchema, FormValues, ServiceFormProps, Props, ActivateFormProps, ActivateHero() (+29 more)
+### Community 9 - "StaffForm.tsx"
+Cohesion: 0.09
+Nodes (48): react-hook-form, zod, ClientFormErrorSummary(), ClientFormErrorSummaryProps, QuickClientSheetProps, FormSchema, FormValues, PositionFormProps (+40 more)
 
-### Community 10 - "lucide-react"
-Cohesion: 0.17
-Nodes (9): lucide-react, ClientFormErrorSummary(), ClientFormErrorSummaryProps, StateWrapper(), BtnAdd(), DataTable(), InputSearch(), InputSearchProps (+1 more)
+### Community 10 - "button.tsx"
+Cohesion: 0.07
+Nodes (18): EstablishmentForm(), metadata, PageProps, metadata, PageProps, StateWrapper(), BtnAdd(), ButtonProps (+10 more)
 
-### Community 11 - "lib/index.ts"
-Cohesion: 0.10
-Nodes (15): axios, @tanstack/react-query, ClientDetailCardProps, ServiceDetailCardProps, ServicesTableProps, Props, ServicesView(), getServices() (+7 more)
+### Community 11 - "@core/index.ts"
+Cohesion: 0.08
+Nodes (26): axios, @tanstack/react-query, PositionsTableProps, usePosition(), usePositions(), ServicesTableProps, Props, getAvailableStaff() (+18 more)
 
 ### Community 12 - "spacing"
 Cohesion: 0.09
@@ -409,17 +407,17 @@ Nodes (38): 10. Decisiones Técnicas Clave, 11. Checklist de Conformidad (CONSTI
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
-### Community 16 - "ServiceDetailCard.tsx"
-Cohesion: 0.24
-Nodes (8): DeleteServiceDialog(), ServiceDetailCard(), ServicesTable(), ServiceStatusBadge(), ServiceStatusBadgeProps, useServices(), ServiceTable(), formatCurrency()
+### Community 16 - "RFC-011: Admin — Módulo de Agendamiento y Reservas (Reservations)"
+Cohesion: 0.07
+Nodes (28): 1. Contexto y Objetivos, 2.1 Endpoints, 2.2 DTOs del Backend (fuente de verdad — Swagger), 2.3 Response Principal (`ReservationResponseDto`), 2.4 Máquina de Estados, 2.5 Códigos de Error Relevantes, 2. Contrato de la API (Sincronizado desde Swagger), 3.1 Tipos Globales (+20 more)
 
 ### Community 17 - "package.json"
 Cohesion: 0.06
-Nodes (34): name, private, version, clsx, date-fns, eslint, eslint-config-next, @eslint/eslintrc (+26 more)
+Nodes (35): name, private, version, clsx, eslint, eslint-config-next, @eslint/eslintrc, @hookform/resolvers (+27 more)
 
-### Community 18 - "StaffAssignmentList.tsx"
-Cohesion: 0.11
-Nodes (50): AllEstablishmentsTable(), FilterType, ClientDetailCard(), ClientTable(), ClientTypeBadge(), typeConfig, ContractList(), DeleteClientDialog() (+42 more)
+### Community 18 - "SelectCompanyForm.tsx"
+Cohesion: 0.29
+Nodes (7): SelectCompanyForm(), SelectCompanyFormProps, useSelectCompany(), metadata, logout(), setAuthCache(), getAvatarStyles()
 
 ### Community 19 - "html-token-validator.py"
 Cohesion: 0.12
@@ -439,7 +437,7 @@ Nodes (35): Banner Design (Built-in), Banner: Design Rules, Banner: Quick Size R
 
 ### Community 23 - "clients.types.ts"
 Cohesion: 0.07
-Nodes (29): AccessSchedule, AssignStaffDto, ClientContract, ClientContractType, ABONO_FIJO, BOLSA_HORAS, EVENTO_ADICIONAL, ClientQueryParams (+21 more)
+Nodes (30): ClientDetailCardProps, EstablishmentMapPreviewProps, ActionError, ActionSuccess, PaginatedResponse, AccessSchedule, AssignStaffDto, Client (+22 more)
 
 ### Community 24 - "logo/core.py"
 Cohesion: 0.10
@@ -450,16 +448,16 @@ Cohesion: 0.11
 Nodes (20): _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), Load CSV and return list of dicts, with mtime-based caching., Fitted BM25 index for this file+columns, with mtime-based caching., Core search function using BM25. Returns (results, bm25_or_none)., Nearest known vocabulary terms for a query that returned 0 hits, so the caller… (+12 more)
 
 ### Community 26 - "cn"
-Cohesion: 0.06
-Nodes (48): class-variance-authority, @radix-ui/react-dialog, @radix-ui/react-label, ContractStatusBadge(), statusConfig, NewsTableRow(), StatusToggleBadge(), NewsPage() (+40 more)
+Cohesion: 0.03
+Nodes (79): class-variance-authority, date-fns, @radix-ui/react-accordion, @radix-ui/react-dialog, @radix-ui/react-radio-group, @radix-ui/react-slider, @radix-ui/react-tabs, ContractStatusBadge() (+71 more)
 
-### Community 27 - "handleActionError"
-Cohesion: 0.10
-Nodes (37): assignStaff(), createClient(), createContract(), createEstablishment(), createRepresentative(), deleteRepresentative(), updateClient(), updateContract() (+29 more)
+### Community 27 - "clientes/_types/index.ts"
+Cohesion: 0.07
+Nodes (42): assignStaff(), createClient(), createEstablishment(), createRepresentative(), getRepresentativeById(), updateClient(), updateEstablishment(), updateRepresentative() (+34 more)
 
-### Community 28 - "StaffDetailCard.tsx"
-Cohesion: 0.12
-Nodes (21): useAllEstablishments(), DeleteStaffDialog(), StaffDetailCard(), StaffDocumentList(), StaffDocumentUploadModal(), StaffForm(), StaffStatusBadge(), statusConfig (+13 more)
+### Community 28 - "auth.types.ts"
+Cohesion: 0.25
+Nodes (6): Auth, AuthRequiresSelection, AuthSuccess, AuthTokens, RefreshResponse, SelectCompanySchema
 
 ### Community 29 - "BankCode"
 Cohesion: 0.11
@@ -509,9 +507,9 @@ Nodes (16): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(
 Cohesion: 0.15
 Nodes (9): BM25, _normalize(), Apply synonym substitution before tokenizing., BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes. (+1 more)
 
-### Community 41 - "breadcrumb.tsx"
-Cohesion: 0.11
-Nodes (17): @radix-ui/react-slot, geistMono, geistSans, metadata, Providers(), HeaderBreadcrumb(), Breadcrumb, BreadcrumbEllipsis() (+9 more)
+### Community 41 - "CreateReservationWizard.tsx"
+Cohesion: 0.05
+Nodes (62): useClients(), useEstablishments(), useActiveServices(), assignStaff(), createReservation(), getReservationAudit(), getReservations(), priceOverride() (+54 more)
 
 ### Community 42 - "fontSize"
 Cohesion: 0.12
@@ -521,17 +519,17 @@ Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
 Cohesion: 0.12
 Nodes (9): Test ShadcnInstaller class., Test adding all components without config., Test adding all components in dry run mode., Test listing installed components when none exist., Test listing installed components when they exist., Test initialization with custom project root., Test checking for existing shadcn config., Test getting installed components without config. (+1 more)
 
-### Community 44 - "breadcrumb-setter.tsx"
-Cohesion: 0.11
-Nodes (18): getClientById(), ClientForm(), EditarClientePage(), generateMetadata(), PageProps, DetalleSedePage(), metadata, NuevaSedePage() (+10 more)
+### Community 44 - "getClientById"
+Cohesion: 0.19
+Nodes (10): getClientById(), ClientForm(), EditarClientePage(), generateMetadata(), PageProps, NuevaSedePage(), ClientDetailPage(), generateMetadata() (+2 more)
 
 ### Community 45 - "RFC-009: Admin — Módulo de Puestos y Cargos (Positions)"
 Cohesion: 0.06
 Nodes (33): 10. Accesos y Permisos, 11. Plan de Implementación, 12. Verificación, 1. Contexto y Objetivos, 2. Contrato de la API (Sincronizado desde Swagger), 3. Estructura de Archivos del Módulo, 4. Tipos TypeScript y Esquemas Zod, 4A. Tipos Globales — `src/@core/types/positions.types.ts` (+25 more)
 
-### Community 46 - "select.tsx"
-Cohesion: 0.12
-Nodes (17): CATEGORY_OPTIONS, NewsFiltersBarProps, STATUS_OPTIONS, NewsQueryParams, BankSelect(), BankSelectProps, DateInput, DateInputProps (+9 more)
+### Community 46 - "activate/page.tsx"
+Cohesion: 0.40
+Nodes (3): ActivateForm(), metadata, PageProps
 
 ### Community 47 - "extract-colors.cjs"
 Cohesion: 0.22
@@ -549,9 +547,9 @@ Nodes (10): main(), Tailwind CSS Configuration Generator Generate tailwind.confi
 Cohesion: 0.15
 Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
-### Community 51 - "react"
-Cohesion: 0.14
-Nodes (25): react, react-toastify, Props, DeleteContractDialog(), Props, DeleteEstablishmentDialog(), Props, DeleteRepresentativeDialog() (+17 more)
+### Community 51 - "StaffDocumentList.tsx"
+Cohesion: 0.29
+Nodes (8): deleteStaffDocument(), uploadStaffDocument(), Props, StaffDocumentList(), StaffDocumentUploadModal(), CATEGORY_LABELS, DOCUMENT_CATEGORIES, StaffDocument
 
 ### Community 52 - "Form & Input Components"
 Cohesion: 0.06
@@ -574,12 +572,12 @@ Cohesion: 0.20
 Nodes (6): Generate configuration file content. Returns: Configuration file as string, Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config. Validates each plugin name against a strict…, Add indentation to JSON string., Write configuration to file. Returns: Tuple of (success, message)
 
 ### Community 57 - "personal/[id]/edit/page.tsx"
-Cohesion: 0.27
+Cohesion: 0.30
 Nodes (9): getAllEstablishments(), getStaffMemberById(), EditStaffPage(), metadata, PageProps, generateMetadata(), PageProps, StaffMemberPage() (+1 more)
 
-### Community 58 - "NewsTable.tsx"
-Cohesion: 0.11
-Nodes (13): metadata, metadata, NewsFiltersBar(), NewsTable(), useNews(), metadata, DeleteConfirmDialog(), TableEmptyState() (+5 more)
+### Community 58 - "Button"
+Cohesion: 0.14
+Nodes (34): FilterType, EstablishmentTypeBadge(), EstablishmentTypeBadgeProps, CATEGORY_OPTIONS, NewsFiltersBar(), STATUS_OPTIONS, NewsTable(), NewsTableRow() (+26 more)
 
 ### Community 59 - "Tailwind CSS Responsive Design"
 Cohesion: 0.06
@@ -617,9 +615,9 @@ Nodes (6): Test adding components with overwrite flag., Test successful componen
 Cohesion: 0.06
 Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common Font Pairings, Contrast Requirements, CSS Implementation, Editorial (+22 more)
 
-### Community 68 - "7. React Query Hooks"
-Cohesion: 0.29
-Nodes (7): 7. React Query Hooks, `_hooks/use-client.ts`, `_hooks/use-clients.ts`, `_hooks/use-contracts.ts`, `_hooks/use-establishment-staff.ts`, `_hooks/use-establishments.ts`, `_hooks/use-representatives.ts`
+### Community 68 - "next-auth.d.ts"
+Cohesion: 0.39
+Nodes (8): CompanySwitcherProps, CompanyOption, User, @auth/core/jwt, JWT, next-auth, Session, User
 
 ### Community 69 - "Logo Usage Rules"
 Cohesion: 0.07
@@ -646,8 +644,8 @@ Cohesion: 0.18
 Nodes (11): devDependencies, eslint, eslint-config-next, @eslint/eslintrc, postcss, prettier, tailwindcss, @types/node (+3 more)
 
 ### Community 75 - "personal/_types/index.ts"
-Cohesion: 0.08
-Nodes (26): EstablishmentFormProps, EstablishmentMapPreviewProps, updateStaffStatus(), Props, AddressSchema, UpdateStaffStatusFormData, UpdateStaffStatusSchema, UploadStaffDocumentFormData (+18 more)
+Cohesion: 0.10
+Nodes (19): updateStaffStatus(), AddressSchema, UpdateStaffStatusFormData, UpdateStaffStatusSchema, UploadStaffDocumentFormData, UploadStaffDocumentSchema, ContractType, CASUAL (+11 more)
 
 ### Community 76 - "RFC-023: Asignación de Servicios a Contratos (Admin)"
 Cohesion: 0.12
@@ -675,7 +673,7 @@ Nodes (5): _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or N
 
 ### Community 82 - "next"
 Cohesion: 0.11
-Nodes (10): nextConfig, next, metadata, PageProps, ProfessionalsView(), metadata, ActivateForm(), metadata (+2 more)
+Nodes (14): nextConfig, next, metadata, metadata, metadata, PositionsPage(), getServices(), metadata (+6 more)
 
 ### Community 83 - "lookup-taxpayer.ts"
 Cohesion: 0.24
@@ -705,9 +703,9 @@ Nodes (3): Pick the highest-ranked palette matching the resolved mode. Only the 
 Cohesion: 0.22
 Nodes (9): scripts, build, build:pack, dev, format, format:check, lint, start (+1 more)
 
-### Community 90 - "sm"
-Cohesion: 0.60
-Nodes (5): sm, sm, sm, $type, $value
+### Community 90 - "lucide-react"
+Cohesion: 0.06
+Nodes (53): lucide-react, @radix-ui/react-slot, @tanstack/react-table, AdminLayout(), CompanySwitcher(), UserNav(), UserNavProps, LogoutButton() (+45 more)
 
 ### Community 91 - "$type"
 Cohesion: 0.60
@@ -725,9 +723,9 @@ Nodes (5): lg, $type, $value, lg, lg
 Cohesion: 0.60
 Nodes (4): _check_file(), main(), Data integrity guardrail for ui-ux-pro-max. Stdlib-only, no pytest dependency,…, _read_rows()
 
-### Community 95 - "6. Esquema de Base de Datos"
-Cohesion: 0.33
-Nodes (6): 6.1 Tabla: `clients`, 6.2 Tabla: `client_representatives`, 6.3 Tabla: `establishments`, 6.4 Tabla: `contracts`, 6.5 Tabla Pivot: `staff_establishment_assignments` (N:M Staff ↔ Establishment), 6. Esquema de Base de Datos
+### Community 95 - "StaffDetailCard.tsx"
+Cohesion: 0.07
+Nodes (46): AllEstablishmentsTable(), ClientDetailCard(), ClientTable(), ClientTypeBadge(), typeConfig, ContractList(), DeleteClientDialog(), EstablishmentList() (+38 more)
 
 ### Community 96 - "slide-token-validator.py"
 Cohesion: 0.50
@@ -737,21 +735,21 @@ Nodes (3): main(), Slide Token Validator (Legacy Wrapper) Now delegates to html-
 Cohesion: 0.67
 Nodes (4): padding-y, padding-y, $type, $value
 
-### Community 98 - "xl"
-Cohesion: 0.67
-Nodes (4): xl, xl, $type, $value
+### Community 98 - "OsmMap.tsx"
+Cohesion: 0.20
+Nodes (7): leaflet, react-leaflet, OsmMap, OsmMap, createVymaPin(), OsmMap(), OsmMapProps
 
 ### Community 99 - "RFC-010: Admin — Módulo de Servicios (Services)"
 Cohesion: 0.07
 Nodes (26): 10. Verificación Posterior, 1. Contexto y Objetivos, 2. Contrato de la API (Sincronizado desde Swagger), 3. Estructura de Archivos del Módulo, 4. Tipos TypeScript y Esquemas Zod, 4A. Tipos Globales — `src/@core/types/services.types.ts` (Ya sincronizado), 4B. Schemas Zod Locales — `_types/index.ts`, 5. Server Actions (+18 more)
 
-### Community 100 - "none"
-Cohesion: 0.67
-Nodes (4): $type, $value, none, none
+### Community 100 - "axios.ts"
+Cohesion: 0.28
+Nodes (7): axios, clearAuthCache(), failedQueue, InternalAxiosRequestConfig, onResponseError(), processQueue(), publicRoutes
 
-### Community 101 - "[estId]/edit/page.tsx"
-Cohesion: 0.14
-Nodes (16): getContractById(), getEstablishmentById(), ContractForm(), EstablishmentForm(), useActiveServices(), EditarContratoPage(), metadata, PageProps (+8 more)
+### Community 101 - "[contractId]/edit/page.tsx"
+Cohesion: 0.24
+Nodes (8): getEstablishmentById(), EditarContratoPage(), metadata, PageProps, metadata, NuevoContratoPage(), PageProps, EditarSedePage()
 
 ### Community 102 - "Asset Approval Checklist"
 Cohesion: 0.08
@@ -1017,9 +1015,9 @@ Nodes (12): 1. Contratos Comerciales (`Contract`), 1. Propósito y Alcance del M
 Cohesion: 0.15
 Nodes (12): 1. Visión General (Overview), 2. Alcance Funcional (Scope), 3. Reglas de Negocio (Business Rules), 4. Requerimientos No Funcionales (NFR), 5. Criterios de Aceptación (User Stories), A. Portal Web Público (Astro + React Islands) - _Este Proyecto_, B. Aplicación Web Admin (Next.js) - _Proyecto Admin_, C. Servicio Backend & Base de Datos (NestJS + PostgreSQL) - _Proyecto Backend_ (+4 more)
 
-### Community 206 - "create-service.ts"
-Cohesion: 0.31
-Nodes (7): createService(), updateService(), ServiceForm(), CreateServiceFormData, CreateServiceSchema, UpdateServiceFormData, UpdateServiceSchema
+### Community 206 - "BusinessForm"
+Cohesion: 0.25
+Nodes (8): BusinessForm, CONDOMINIO, EIRL, SA, SIMPLE, SRL, SUCESION, SUCURSAL_EXT
 
 ### Community 207 - "📋 Instrucciones para el Agente"
 Cohesion: 0.17
@@ -1089,11 +1087,11 @@ Nodes (10): 1. Navegación y Acceso, 2. Listado Principal de Noticias (`/news`),
 Cohesion: 0.18
 Nodes (10): 1. Navegación y Acceso, 2. Gestión de Clientes (Ruta Principal `/clientes`), 3. Detalle del Cliente (`/clientes/[id]`), 4. Gestión de Representantes (Tab "Representantes"), 5. Gestión de Establecimientos / Sedes (Tab "Establecimientos"), 6.1 Gestión de Contratos, 6.2 Asignación de Personal, 6. Dashboard del Establecimiento (`/clientes/[id]/establecimientos/[estId]`) (+2 more)
 
-### Community 224 - "dashboard/page.tsx"
-Cohesion: 0.28
-Nodes (5): DashboardView(), metadata, BreadcrumbItem, PageHeader(), PageHeaderProps
+### Community 224 - "7. React Query Hooks"
+Cohesion: 0.29
+Nodes (7): 7. React Query Hooks, `_hooks/use-client.ts`, `_hooks/use-clients.ts`, `_hooks/use-contracts.ts`, `_hooks/use-establishment-staff.ts`, `_hooks/use-establishments.ts`, `_hooks/use-representatives.ts`
 
-### Community 225 - "editar/page.tsx"
+### Community 225 - "servicios/[id]/editar/page.tsx"
 Cohesion: 0.32
 Nodes (9): getServiceById(), EditarServicioPage(), generateMetadata(), PageProps, generateMetadata(), PageProps, ServiceDetailPage(), getEditServiceMetadata() (+1 more)
 
@@ -1149,9 +1147,9 @@ Nodes (9): 1. Color Palette, 2. Token Architecture (3 Layers), 3. Typography & S
 Cohesion: 0.20
 Nodes (9): 1. Contexto y Alcance, 2. Decisiones Técnicas y Stack, 3. Propuesta de Arquitectura: Rutas y Renderizado, 4. Árbol de Jerarquía de Componentes, 5. Estructura de Interfaces (TypeScript) y Props, 6. Estrategia de Fetching y Gestión de Estado, Manejo de Formularios y Zod, Mutaciones con React Query (+1 more)
 
-### Community 239 - "3. Contrato de API Consumido"
-Cohesion: 0.40
-Nodes (5): 3. Contrato de API Consumido, Endpoint, Query Params, Respuesta exitosa — `found: true`, Respuesta fallback — `found: false`
+### Community 239 - "create-position.ts"
+Cohesion: 0.13
+Nodes (16): createPosition(), deletePosition(), getPosition(), getPositions(), updatePosition(), PositionForm(), EditarPuestoPage(), EditarPuestoPageProps (+8 more)
 
 ### Community 240 - "Agent Rules: Frontend Tech Lead (Vyma Admin — Next.js)"
 Cohesion: 0.22
@@ -1221,9 +1219,9 @@ Nodes (7): 1. Propósito de Negocio, 2. Relación de Entidades, 3. Endpoints del
 Cohesion: 0.25
 Nodes (8): 6. Server Actions (Ejemplos Clave), `_actions/assign-staff.ts`, `_actions/create-client.ts`, `_actions/create-contract.ts`, `_actions/create-establishment.ts`, `_actions/create-representative.ts`, `_actions/delete-client.ts`, `_actions/update-client.ts`
 
-### Community 257 - "BusinessForm"
-Cohesion: 0.25
-Nodes (8): BusinessForm, CONDOMINIO, EIRL, SA, SIMPLE, SRL, SUCESION, SUCURSAL_EXT
+### Community 257 - "6. Esquema de Base de Datos"
+Cohesion: 0.33
+Nodes (6): 6.1 Tabla: `clients`, 6.2 Tabla: `client_representatives`, 6.3 Tabla: `establishments`, 6.4 Tabla: `contracts`, 6.5 Tabla Pivot: `staff_establishment_assignments` (N:M Staff ↔ Establishment), 6. Esquema de Base de Datos
 
 ### Community 258 - "Slides Reference"
 Cohesion: 0.29
@@ -1254,12 +1252,8 @@ Cohesion: 0.29
 Nodes (7): 4.1. Sistema de Diseño, 4.2. Pantalla 1 — Listado `/personal`, 4.3. Pantalla 2 — Formulario `/personal/nuevo` y `/personal/[id]/edit`, 4.4. Pantalla 3 — Detalle `/personal/[id]`, 4.5. Micro-interacciones (ui-craft-engineer), 4.6. Instalación de Componentes Shadcn/UI, 4. Diseño UI/UX — Art Direction
 
 ### Community 265 - "getAuthHeaders"
-Cohesion: 0.10
-Nodes (19): deleteClient(), deleteContract(), deleteEstablishment(), unassignStaff(), deleteService(), deleteNews(), toggleNewsStatus(), uploadMedia() (+11 more)
-
-### Community 266 - "9. Fragmentos de Componentes Clave"
-Cohesion: 0.50
-Nodes (4): 9. Fragmentos de Componentes Clave, `ClientTypeBadge.tsx`, `ContractStatusBadge.tsx`, `DeleteClientDialog.tsx`
+Cohesion: 0.08
+Nodes (33): createContract(), deleteClient(), deleteContract(), deleteEstablishment(), deleteRepresentative(), getContractById(), unassignStaff(), updateContract() (+25 more)
 
 ### Community 267 - "Slides"
 Cohesion: 0.33
@@ -1273,17 +1267,17 @@ Nodes (5): 1. Propósito de Negocio, 2. Flujo de Entrada (Endpoints y API), 3. L
 Cohesion: 0.33
 Nodes (6): 5.1 Clientes (`/api/v1/clients`), 5.2 Representantes (`/api/v1/clients/:clientId/representatives`), 5.3 Establecimientos (`/api/v1/clients/:clientId/establishments`), 5.4 Contratos (`/api/v1/clients/:clientId/establishments/:establishmentId/contracts`), 5.5 Asignación N:M Staff ↔ Establecimiento, 5. API Endpoints
 
-### Community 270 - "8. Páginas RSC (Next.js 15 — Async Params)"
-Cohesion: 0.67
-Nodes (3): 8. Páginas RSC (Next.js 15 — Async Params), `[id]/page.tsx` — Detalle con `generateMetadata`, `page.tsx` — Listado
+### Community 270 - "3. Contrato de API Consumido"
+Cohesion: 0.40
+Nodes (5): 3. Contrato de API Consumido, Endpoint, Query Params, Respuesta exitosa — `found: true`, Respuesta fallback — `found: false`
 
 ### Community 271 - "12. Plan de Implementación por Capas"
 Cohesion: 0.33
 Nodes (6): 12. Plan de Implementación por Capas, Capa 1 — Contratos y Tipos, Capa 2 — Server Actions, Capa 3 — React Query Hooks, Capa 4 — Componentes Client, Capa 5 — Páginas RSC
 
-### Community 272 - "use-news-form.ts"
-Cohesion: 0.08
-Nodes (39): createNews(), updateNews(), NewsFormProps, NewsStatsBanner(), NewsStatsBannerProps, NewsTableProps, NewsTableRowProps, StatusToggleBadgeProps (+31 more)
+### Community 272 - "react-toastify"
+Cohesion: 0.05
+Nodes (67): react-toastify, Props, DeleteContractDialog(), Props, DeleteEstablishmentDialog(), Props, DeleteRepresentativeDialog(), Props (+59 more)
 
 ### Community 273 - "Brand Guidelines Template"
 Cohesion: 0.40
@@ -1293,105 +1287,101 @@ Nodes (4): Brand Guidelines Template, Document Structure, Extractable Fields, Us
 Cohesion: 0.40
 Nodes (5): 6. Server Actions, `_actions/create-staff.ts`, `_actions/delete-staff.ts`, `_actions/update-staff-status.ts`, `_actions/update-staff.ts`
 
-### Community 276 - "OsmMap.tsx"
-Cohesion: 0.20
-Nodes (7): leaflet, react-leaflet, OsmMap, OsmMap, createVymaPin(), OsmMap(), OsmMapProps
+### Community 276 - "9. Fragmentos de Componentes Clave"
+Cohesion: 0.50
+Nodes (4): 9. Fragmentos de Componentes Clave, `ClientTypeBadge.tsx`, `ContractStatusBadge.tsx`, `DeleteClientDialog.tsx`
 
 ### Community 277 - "8. Modificaciones a `ClientForm.tsx`"
 Cohesion: 0.40
 Nodes (5): 8.1. Nuevos imports, 8.2. Estado debounce + hook, 8.3. Efecto de autocompletado, 8.4. Badge de estado DNIT junto al campo RUC, 8. Modificaciones a `ClientForm.tsx`
 
-### Community 278 - "RichTextEditor.tsx"
+### Community 278 - "dashboard/page.tsx"
 Cohesion: 0.28
-Nodes (7): @radix-ui/react-toggle, @tiptap/react, @tiptap/starter-kit, RichTextEditor(), RichTextEditorProps, Toggle, toggleVariants
+Nodes (5): DashboardView(), metadata, BreadcrumbItem, PageHeader(), PageHeaderProps
 
 ### Community 279 - "5. Contratos de API y Tipos"
 Cohesion: 0.50
 Nodes (4): 5.1. Tipos globales — `src/@core/types/staff.types.ts`, 5.2. Zod Schemas — `src/app/(admin)/personal/_types/index.ts`, 5.3. Endpoints Consumidos, 5. Contratos de API y Tipos
 
-### Community 280 - "@core/index.ts"
-Cohesion: 0.11
-Nodes (22): zod, useActivateForm(), useLoginForm(), getProfessionals(), activateAccount(), authenticate(), ActivateAccountSchema, ActivateFormData (+14 more)
+### Community 280 - "8. Páginas RSC (Next.js 15 — Async Params)"
+Cohesion: 0.67
+Nodes (3): 8. Páginas RSC (Next.js 15 — Async Params), `[id]/page.tsx` — Detalle con `generateMetadata`, `page.tsx` — Listado
 
 ### Community 281 - "README.md"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 285 - "16"
-Cohesion: 0.67
-Nodes (3): $type, $value, 16
-
-### Community 286 - "1"
-Cohesion: 0.67
-Nodes (3): $type, $value, 1
-
-### Community 287 - "3"
-Cohesion: 0.67
-Nodes (3): $type, $value, 3
-
-### Community 288 - "8"
-Cohesion: 0.67
-Nodes (3): $type, $value, 8
+### Community 288 - "sm"
+Cohesion: 0.60
+Nodes (5): sm, sm, sm, $type, $value
 
 ### Community 291 - "9. Fragmentos de Componentes Clave"
 Cohesion: 0.67
 Nodes (3): 9. Fragmentos de Componentes Clave, `DeleteStaffDialog.tsx`, `StaffStatusBadge.tsx`
 
-### Community 292 - "translate-news.ts"
-Cohesion: 0.43
-Nodes (5): translateNews(), TRANSLATION_PROMPT(), TranslateActionResult, TranslateNewsPayload, TranslateNewsResult
+### Community 292 - "breadcrumb-setter.tsx"
+Cohesion: 0.11
+Nodes (11): metadata, PageProps, ProfessionalsView(), metadata, metadata, metadata, metadata, metadata (+3 more)
 
-### Community 300 - "(admin)/layout.tsx"
-Cohesion: 0.14
-Nodes (13): AdminLayout(), UserNav(), SessionGuardian(), AppSidebar(), NavMain(), SidebarContent, SidebarHeader, SidebarInset (+5 more)
-
-### Community 301 - "SelectCompanyForm.tsx"
-Cohesion: 0.27
-Nodes (7): SelectCompanyForm(), useSelectCompany(), metadata, CompanySwitcher(), AuthSuccess, setAuthCache(), getAvatarStyles()
-
-### Community 302 - "StaffStatusDialog.tsx"
-Cohesion: 0.18
-Nodes (15): Props, StaffStatusDialog(), statusLabels, DeleteConfirmDialogProps, DialogContent, DialogDescription, DialogFooter(), DialogHeader() (+7 more)
-
-### Community 303 - "next-auth.d.ts"
-Cohesion: 0.33
-Nodes (9): SelectCompanyFormProps, CompanySwitcherProps, CompanyOption, User, @auth/core/jwt, JWT, next-auth, Session (+1 more)
-
-### Community 305 - "[repId]/edit/page.tsx"
-Cohesion: 0.38
-Nodes (5): getRepresentativeById(), EditarRepresentantePage(), metadata, PageProps, ClientRepresentative
-
-### Community 306 - "useSidebar"
-Cohesion: 0.33
-Nodes (6): NavProjects(), NavUser(), TeamSwitcher(), Sidebar, SidebarTrigger, useSidebar()
-
-### Community 307 - "tailwind.config.ts"
-Cohesion: 0.50
-Nodes (3): tailwindcss, tailwindcss-animate, @tailwindcss/typography
-
-### Community 308 - "servicios/page.tsx"
+### Community 293 - "xl"
 Cohesion: 0.67
-Nodes (3): getServices(), metadata, ServicesPage()
+Nodes (4): xl, xl, $type, $value
+
+### Community 300 - "none"
+Cohesion: 0.67
+Nodes (4): $type, $value, none, none
+
+### Community 302 - "react"
+Cohesion: 0.09
+Nodes (39): react, ContractForm(), Props, statusLabels, AssignStaffDialog(), AssignStaffDialogProps, ContentProps, AvailabilityPicker() (+31 more)
+
+### Community 303 - "16"
+Cohesion: 0.67
+Nodes (3): $type, $value, 16
+
+### Community 304 - "1"
+Cohesion: 0.67
+Nodes (3): $type, $value, 1
+
+### Community 305 - "3"
+Cohesion: 0.67
+Nodes (3): $type, $value, 3
+
+### Community 307 - "Definition of Done (DoD) - Módulo de Puestos y Cargos (RFC-009)"
+Cohesion: 0.18
+Nodes (10): 1. Navegación y Estructura de Acceso, 2. Catálogo Principal de Puestos (`/configuraciones/puestos`), 3. Alta de Puesto / Cargo (`/configuraciones/puestos/nuevo`), 4. Edición de Puesto / Cargo (`/configuraciones/puestos/[id]/editar`), 5. Prevención de Duplicados (Regla UNIQUE Tenant / 409 Conflict), 6. Eliminación Segura e Integridad Referencial (`DeletePositionDialog`), 7. Integración con el Módulo de Personal (Staff), 8. Calidad de Código, Accesibilidad y UI/UX (+2 more)
+
+### Community 309 - "8"
+Cohesion: 0.67
+Nodes (3): $type, $value, 8
+
+### Community 311 - "reservas/[id]/page.tsx"
+Cohesion: 0.23
+Nodes (12): getReservation(), StatusTransitionPanel(), formatRef(), generateMetadata(), humanizeKey(), LOCATION_TYPE_CONFIG, renderSpecValue(), ReservationDetailPage() (+4 more)
+
+### Community 314 - "Definition of Done (DoD) - Módulo de Agendamiento y Reservas (RFC-011)"
+Cohesion: 0.29
+Nodes (6): 1. Navegación y Estructura de Acceso, 2. Catálogo Principal de Reservas (`/reservas`), 3. Wizard de Creación de Reserva (`/reservas/nueva`), 4. Detalle de Reserva y Acciones Operativas (`/reservas/[id]`), 5. Control de Errores y Calidad Técnica, Definition of Done (DoD) - Módulo de Agendamiento y Reservas (RFC-011)
 
 ## Knowledge Gaps
-- **2075 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+2070 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2498 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2149 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+2144 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2584 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `lucide-react` connect `lucide-react` to `dropdown-menu.tsx`, `module-breadcrumb.tsx`, `sidebar.tsx`, `ClientForm.tsx`, `getAuthHeaders`, `ServiceDetailCard.tsx`, `package.json`, `StaffAssignmentList.tsx`, `use-news-form.ts`, `OsmMap.tsx`, `RichTextEditor.tsx`, `cn`, `StaffDetailCard.tsx`, `breadcrumb.tsx`, `breadcrumb-setter.tsx`, `(admin)/layout.tsx`, `select.tsx`, `SelectCompanyForm.tsx`, `StaffStatusDialog.tsx`, `react`, `NewsTable.tsx`, `lookup-taxpayer.ts`, `dashboard/page.tsx`, `[estId]/edit/page.tsx`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `dropdown-menu.tsx`, `[estId]/edit/page.tsx`, `sidebar.tsx`, `ClientForm.tsx`, `breadcrumb.tsx`, `breadcrumb-setter.tsx`, `(admin)/layout.tsx`, `select.tsx`, `StaffStatusDialog.tsx`, `ServiceDetailCard.tsx`, `StaffAssignmentList.tsx`, `react`, `OsmMap.tsx`, `useSidebar`, `RichTextEditor.tsx`, `StaffDetailCard.tsx`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `dropdown-menu.tsx`, `module-breadcrumb.tsx`, `sidebar.tsx`, `ClientForm.tsx`, `lucide-react`, `use-news-form.ts`, `package.json`, `StaffAssignmentList.tsx`, `OsmMap.tsx`, `RichTextEditor.tsx`, `@core/index.ts`, `cn`, `handleActionError`, `StaffDetailCard.tsx`, `breadcrumb.tsx`, `(admin)/layout.tsx`, `SelectCompanyForm.tsx`, `select.tsx`, `StaffStatusDialog.tsx`, `breadcrumb-setter.tsx`, `button-theme.tsx`, `servicios/page.tsx`, `NewsTable.tsx`?**
+- **Why does `react` connect `react` to `RichTextEditor.tsx`, `module-breadcrumb.tsx`, `auth.actions.ts`, `StaffForm.tsx`, `button.tsx`, `button-theme.tsx`, `react-toastify`, `package.json`, `SelectCompanyForm.tsx`, `cn`, `clientes/_types/index.ts`, `breadcrumb-setter.tsx`, `CreateReservationWizard.tsx`, `StaffDocumentList.tsx`, `Button`, `next`, `lucide-react`, `StaffDetailCard.tsx`, `OsmMap.tsx`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `lucide-react` to `RichTextEditor.tsx`, `module-breadcrumb.tsx`, `StaffForm.tsx`, `button.tsx`, `getAuthHeaders`, `react-toastify`, `package.json`, `SelectCompanyForm.tsx`, `dashboard/page.tsx`, `cn`, `clientes/_types/index.ts`, `CreateReservationWizard.tsx`, `react`, `StaffDocumentList.tsx`, `reservas/[id]/page.tsx`, `Button`, `next`, `lookup-taxpayer.ts`, `StaffDetailCard.tsx`, `OsmMap.tsx`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `RichTextEditor.tsx`, `OsmMap.tsx`, `lucide-react`, `module-breadcrumb.tsx`, `StaffForm.tsx`, `button.tsx`, `getClientById`, `react`, `react-toastify`, `Button`, `StaffDetailCard.tsx`?**
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **What connects `fs`, `path`, `fs` to the rest of the system?**
-  _2075 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `axios.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09113300492610837 - nodes in this community are weakly interconnected._
+  _2149 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `cip/core.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06079664570230608 - nodes in this community are weakly interconnected._
 - **Should `gray` be split into smaller, more focused modules?**
   _Cohesion score 0.05370101596516691 - nodes in this community are weakly interconnected._
+- **Should `dependencies` be split into smaller, more focused modules?**
+  _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._

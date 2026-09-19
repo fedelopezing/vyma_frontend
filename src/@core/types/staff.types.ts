@@ -1,5 +1,6 @@
 import type { PaginatedResponse } from "./api-response.types";
 import type { AddressDto } from "./places.types";
+import type { Position } from "./positions.types";
 
 export enum StaffStatus {
   ACTIVE = "ACTIVE",
@@ -48,7 +49,8 @@ export interface StaffMember {
   gender: StaffGender;
   birthDate: string | null;
   // Datos laborales
-  position: string;
+  position?: Position | string | null;
+  positionId?: number | null;
   contractType: ContractType;
   status: StaffStatus;
   hireDate: string;
@@ -73,7 +75,10 @@ export type PaginatedStaffResponse = PaginatedResponse<StaffMember>;
 export interface StaffQueryParams {
   page?: number;
   limit?: number;
+  companyId?: number;
   search?: string;
   status?: StaffStatus;
+  positionId?: number;
+  position?: string;
   assignedLocation?: string;
 }

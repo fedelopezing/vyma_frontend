@@ -39,9 +39,10 @@ import {
 
 interface Props {
   staffMember: StaffMember;
+  assignedEstablishment?: { id: string; name: string; clientId: string } | null;
 }
 
-export function StaffDetailCard({ staffMember }: Props) {
+export function StaffDetailCard({ staffMember, assignedEstablishment }: Props) {
   const fullName = capitalize(`${staffMember.firstName} ${staffMember.lastName}`);
 
   const addressObj =
@@ -87,7 +88,9 @@ export function StaffDetailCard({ staffMember }: Props) {
                     variant="outline"
                     className="text-xs font-semibold bg-primary/5 text-primary border-primary/20"
                   >
-                    {staffMember.position}
+                    {typeof staffMember.position === "object" && staffMember.position !== null
+                      ? staffMember.position.name
+                      : staffMember.position || "Sin cargo asignado"}
                   </Badge>
                 </div>
 
@@ -252,12 +255,38 @@ export function StaffDetailCard({ staffMember }: Props) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-sm bg-muted/20 border border-border/40 rounded-xl p-4">
             <div>
               <p className="text-xs text-muted-foreground mb-0.5">Cargo / Puesto</p>
               <p className="font-semibold text-foreground text-xs sm:text-sm">
-                {staffMember.position}
+                {typeof staffMember.position === "object" && staffMember.position !== null
+                  ? staffMember.position.name
+                  : staffMember.position || "—"}
               </p>
+              {typeof staffMember.position === "object" && staffMember.position?.description && (
+                <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
+                  {staffMember.position.description}
+                </p>
+              )}
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Sucursal Asignada</p>
+              {assignedEstablishment ? (
+                <Link
+                  href={`/clientes/${assignedEstablishment.clientId}/establecimientos/${assignedEstablishment.id}`}
+                  className="font-semibold text-primary hover:underline text-xs sm:text-sm flex items-center gap-1.5"
+                  title={assignedEstablishment.name}
+                >
+                  <Building className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{assignedEstablishment.name}</span>
+                </Link>
+              ) : staffMember.assignedLocation ? (
+                <p className="font-semibold text-foreground text-xs sm:text-sm">
+                  {staffMember.assignedLocation}
+                </p>
+              ) : (
+                <p className="text-muted-foreground text-xs sm:text-sm">Sin sede asignada</p>
+              )}
             </div>
             <div>
               <p className="text-xs text-muted-foreground mb-0.5">Tipo de Contrato</p>

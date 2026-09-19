@@ -18,12 +18,14 @@ export * from "@/@core/types/api-response.types";
 export * from "@/@core/types/taxpayer.types";
 export * from "@/@core/types/places.types";
 export * from "@/@core/types/banks.types";
-export * from "@/@core/types/positions.types";
+export * from "@/@core/types/positions.types"; // Position, CreatePositionDto, UpdatePositionDto, PositionQueryParams
+export * from "@/@core/types/reservations.types";
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";
 export { getServices } from "./actions/admin/config/services.actions";
 export { getProfessionals } from "./actions/admin/config/professionals.actions";
+export { getPositions } from "./actions/admin/config/positions.actions";
 
 // config
 // export {authConfig} from './config/auth.config';

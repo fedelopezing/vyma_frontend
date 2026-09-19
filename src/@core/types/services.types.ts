@@ -5,6 +5,7 @@ export type Service = {
   durationMinutes: number;
   price: number;
   isActive: boolean;
+  requiredPositionIds: number[] | null;
   createdAt: string;
   updatedAt: string;
 };

@@ -41,7 +41,8 @@ export const StaffMemberSchema = z.object({
   gender: z.nativeEnum(StaffGender).default(StaffGender.OTHER),
   birthDate: z.string().nullable().optional(),
   // Datos laborales
-  position: z.string().min(1).max(100).default("Personal de Limpieza"),
+  position: z.string().min(1, "El cargo es obligatorio").max(100),
+  positionId: z.number().nullable().optional(),
   contractType: z.nativeEnum(ContractType).default(ContractType.FULL_TIME),
   hireDate: z.string().min(1, "La fecha de ingreso es obligatoria"),
   terminationDate: z.string().nullable().optional(),

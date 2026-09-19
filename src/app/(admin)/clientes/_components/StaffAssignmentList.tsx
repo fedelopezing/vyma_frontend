@@ -154,12 +154,20 @@ export function StaffAssignmentList({
               />
             </SelectTrigger>
             <SelectContent>
-              {availableStaff.map((staff) => (
-                <SelectItem key={staff.id} value={staff.id.toString()}>
-                  {capitalize(`${staff.firstName} ${staff.lastName}`)} ({staff.position}) - CI:{" "}
-                  {formatNationalId(staff.nationalId)}
-                </SelectItem>
-              ))}
+              {availableStaff.map((staff) => {
+                const positionName =
+                  typeof staff.position === "object" && staff.position !== null
+                    ? staff.position.name
+                    : staff.position;
+
+                return (
+                  <SelectItem key={staff.id} value={staff.id.toString()}>
+                    {capitalize(`${staff.firstName} ${staff.lastName}`)}
+                    {positionName ? ` (${positionName})` : ""} - CI:{" "}
+                    {formatNationalId(staff.nationalId)}
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
         </div>
