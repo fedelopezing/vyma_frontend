@@ -165,7 +165,7 @@ export function AvailabilityPicker({
           Selecciona fecha y hora de inicio para consultar disponibilidad
         </p>
         <p className="text-[11px] text-muted-foreground/60 mt-0.5">
-          El sistema filtrará automáticamente los colaboradores activos con cobertura IPS.
+          El sistema filtrará automáticamente los colaboradores activos disponibles.
         </p>
       </div>
     );
@@ -205,8 +205,8 @@ export function AvailabilityPicker({
           <div>
             <p className="font-medium">Sin personal elegible en este horario</p>
             <p className="text-[11px] opacity-80 mt-0.5">
-              No se encontraron colaboradores disponibles sin solapamientos y con cobertura IPS
-              vigente para la ventana seleccionada. Elige otro horario para poder asignar un equipo.
+              No se encontraron colaboradores disponibles sin solapamientos para la ventana
+              seleccionada. Elige otro horario para poder asignar un equipo.
             </p>
           </div>
         </div>
