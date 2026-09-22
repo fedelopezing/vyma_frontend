@@ -1,6 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { logout } from "@/@core/actions/auth/auth.actions";
 import type { AuthSuccess } from "@/@core/types/auth.types";
@@ -10,6 +10,7 @@ export function useSelectCompany() {
   const router = useRouter();
   const { update } = useSession();
   const [isLoggingOut, startLogoutTransition] = useTransition();
+  const queryClient = useQueryClient();
 
   const selectCompanyMutation = useMutation({
     mutationFn: async (companyUuid: string): Promise<AuthSuccess> => {
@@ -37,6 +38,9 @@ export function useSelectCompany() {
         companyUuid: companyUuid,
         user: data.user,
       });
+
+      // Clear all react-query cache to prevent cross-company data leakage
+      queryClient.clear();
 
       router.push("/dashboard");
       router.refresh(); // Ensure RSC state is re-evaluated
