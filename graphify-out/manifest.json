@@ -312,9 +312,9 @@
     "semantic_hash": "5963b3368d7fda83ad7ad95dc32f3669"
   },
   "src/@core/index.ts": {
-    "mtime": 1789652412.7975974,
-    "seen": 1789653045.396237,
-    "ast_hash": "16a9e46fbe4bbc5985aa1bbe598704a9",
+    "mtime": 1791204372.8204315,
+    "seen": 1791206560.8819885,
+    "ast_hash": "0f163f9cf7e42e5f0ea07442b0d4c236",
     "semantic_hash": ""
   },
   "src/@core/types/ai.types.ts": {
@@ -3363,6 +3363,102 @@
     "mtime": 1791202323.9741108,
     "seen": 1791203002.052482,
     "ast_hash": "377764159a450369999f16f813527af7",
+    "semantic_hash": ""
+  },
+  "src/@core/types/tenant-config.types.ts": {
+    "mtime": 1791205530.1473677,
+    "seen": 1791206560.8820083,
+    "ast_hash": "def5047565ec554b49c605a49b0640e0",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/document-expiry.spec.ts": {
+    "mtime": 1791206004.1021118,
+    "seen": 1791206560.8820975,
+    "ast_hash": "eb9c96b0f4c22f678cc7896eea77339b",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/document-expiry.ts": {
+    "mtime": 1791205996.1887085,
+    "seen": 1791206560.8820987,
+    "ast_hash": "76bdcebe48482fae66704aecac83176c",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/validate-ruc.spec.ts": {
+    "mtime": 1791205986.8051713,
+    "seen": 1791206560.8820996,
+    "ast_hash": "ee4c39b8309fd2e13a707b9483c1dff5",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/validate-ruc.ts": {
+    "mtime": 1791205977.422718,
+    "seen": 1791206560.8821008,
+    "ast_hash": "f186388470c054455cbf0fa0541151ce",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/employer-registration.schema.ts": {
+    "mtime": 1791206031.0250485,
+    "seen": 1791206560.8821015,
+    "ast_hash": "d9bd4c6291f3ae39333ddb639c952c61",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/index.ts": {
+    "mtime": 1791206056.7702096,
+    "seen": 1791206560.8821027,
+    "ast_hash": "1abc6708a0af34b588d714fa28c90233",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/legal-document.schema.ts": {
+    "mtime": 1791206050.5542943,
+    "seen": 1791206560.8821034,
+    "ast_hash": "fb1b292ceea7c99f229ce1c92e0d3a24",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/legal-profile.schema.ts": {
+    "mtime": 1791206011.1266766,
+    "seen": 1791206560.8821046,
+    "ast_hash": "3ef094fb129fa0c78250c522fa8c21fb",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/legal-representative.schema.ts": {
+    "mtime": 1791206019.645326,
+    "seen": 1791206560.8821054,
+    "ast_hash": "87f5e6fbc152bff02d664e6bedee8863",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/payroll-parameter.schema.ts": {
+    "mtime": 1791206039.2914639,
+    "seen": 1791206560.882106,
+    "ast_hash": "516e7f9b6a6215b1b27969d2d2a7a560",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_schemas/tenant-config.schemas.spec.ts": {
+    "mtime": 1791206164.00578,
+    "seen": 1791206560.8821068,
+    "ast_hash": "4d0ede79d5b31bfed9fc15a92841002a",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_types/index.ts": {
+    "mtime": 1791206075.715023,
+    "seen": 1791206560.882108,
+    "ast_hash": "1f710be61872b61492a21e4280a9032f",
+    "semantic_hash": ""
+  },
+  "docs/Backend/PRD-tenant-config.md": {
+    "mtime": 1790950281.5170357,
+    "seen": 1791206560.8825562,
+    "ast_hash": "f031f2fe4780ac5c470d583aba3da6e2",
+    "semantic_hash": ""
+  },
+  "docs/Backend/RFC-028-tenant-config.md": {
+    "mtime": 1790950281.518852,
+    "seen": 1791206560.8825657,
+    "ast_hash": "9505ac7875c89319fe83d70b70f1a170",
+    "semantic_hash": ""
+  },
+  "docs/RFCs/RFC-029-admin-tenant-config.md": {
+    "mtime": 1791206088.9649608,
+    "seen": 1791206560.8826053,
+    "ast_hash": "39bd5003ee45cc43a2e257e709927faa",
     "semantic_hash": ""
   }
 }

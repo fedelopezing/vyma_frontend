@@ -20,6 +20,7 @@ export * from "@/@core/types/places.types";
 export * from "@/@core/types/banks.types";
 export * from "@/@core/types/positions.types"; // Position, CreatePositionDto, UpdatePositionDto, PositionQueryParams
 export * from "@/@core/types/reservations.types";
+export * from "@/@core/types/tenant-config.types"; // LegalProfile, LegalRepresentative, EmployerRegistration, PayrollParameter, LegalDocument + DTOs
 
 // actions
 export { authenticate, logout } from "./actions/auth/auth.actions";
