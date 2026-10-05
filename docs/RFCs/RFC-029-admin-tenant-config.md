@@ -147,23 +147,23 @@ Todas devuelven un tipo de resultado discriminado (`{ success: true; data } | { 
 - 🚦 Gate: `harness:test:changed`, `harness:audit` ✅
 
 ### Capa 3 — Server Actions
-- [ ] 3.1 Helper de fetch con `x-company-id` (reutilizar `lib/auth-headers.ts`)
-- [ ] 3.2 Actions de lectura (perfil, registro, representantes, documentos, parámetros)
-- [ ] 3.3 Actions de escritura (save/create/update/delete) con mapeo de errores 400/403/409/422
-- [ ] 3.4 Specs de actions (mock fetch)
-- 🚦 Gate: `harness:test:changed`, `harness:lint:changed`, `harness:audit`
+- [x] 3.1 Helper de fetch con `x-company-id` (reutilizar `lib/auth-headers.ts`)
+- [x] 3.2 Actions de lectura (perfil, registro, representantes, documentos, parámetros)
+- [x] 3.3 Actions de escritura (save/create/update/delete) con mapeo de errores 400/403/409/422
+- [x] 3.4 Specs de actions (mock fetch)
+- 🚦 Gate: `harness:test:changed`, `harness:lint:changed`, `harness:audit` ✅
 
 ### Capa 4 — Hooks
-- [ ] 4.1 `usePayrollParameters` con filtros y paginación
-- 🚦 Gate: `harness:typecheck`, `harness:test:changed`
+- [x] 4.1 `usePayrollParameters` con filtros y paginación + spec
+- 🚦 Gate: `harness:typecheck`, `harness:test:changed` ✅
 
 ### Capa 5 — Componentes hoja
-- [ ] 5.1 `RucInput`, `LegalProfileForm`, `EmployerRegistrationForm`
-- [ ] 5.2 `RepresentativesList` + `RepresentativeDrawer`
-- [ ] 5.3 `PayrollParametersTable` + `PayrollParameterDialog`
-- [ ] 5.4 `LegalDocumentsTable` + `LegalDocumentDialog` + `ExpiryAlertBanner`
-- [ ] 5.5 `EmpresaTabs`, `ModuleDisabledState`
-- 🚦 Gate: `harness:audit`, `harness:lint:changed`
+- [x] 5.1 `RucInput`, `LegalProfileForm`, `EmployerRegistrationForm`
+- [x] 5.2 `RepresentativesList` + `RepresentativeDrawer`
+- [x] 5.3 `PayrollParametersTable` + `PayrollParameterDialog`
+- [x] 5.4 `LegalDocumentsTable` + `LegalDocumentDialog` + `ExpiryAlertBanner`
+- [x] 5.5 `EmpresaTabs`, `ModuleDisabledState`
+- 🚦 Gate: `harness:audit`, `harness:lint:changed` ✅
 
 ### Capa 6 — Página y navegación
 - [ ] 6.1 `page.tsx` (RSC, `Promise.all`), `loading.tsx`, `error.tsx`
