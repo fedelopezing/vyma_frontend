@@ -252,9 +252,9 @@
     "semantic_hash": "4744fae83a05aeff91e2949dec706759"
   },
   "package.json": {
-    "mtime": 1789648013.234325,
-    "seen": 1789653045.3962224,
-    "ast_hash": "23870b4c8eece9da97d07168db487889",
+    "mtime": 1791202870.4800987,
+    "seen": 1791203002.0505607,
+    "ast_hash": "fea70bfb1018475f02a85d0b2a8cf63f",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -264,10 +264,10 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1781187489.5814273,
-    "seen": 1789395845.97423,
-    "ast_hash": "f85c366a36ad6f17ed0c40dc977c1461",
-    "semantic_hash": "f85c366a36ad6f17ed0c40dc977c1461"
+    "mtime": 1791201539.9067068,
+    "seen": 1791203002.050582,
+    "ast_hash": "57f5aa10ad56115dc5d48e27fa846f91",
+    "semantic_hash": ""
   },
   "src/@core/actions/admin/config/professionals.actions.ts": {
     "mtime": 1785529495.0377307,
@@ -1896,9 +1896,9 @@
     "semantic_hash": ""
   },
   ".agents/rules/frontend-developer.md": {
-    "mtime": 1781187489.5556471,
-    "seen": 1789561515.2168272,
-    "ast_hash": "216809d550fa5af04acb33f89f689388",
+    "mtime": 1791202262.2407472,
+    "seen": 1791203002.0519044,
+    "ast_hash": "a5fa58d2f32aa4964d621c6f5652ed1f",
     "semantic_hash": ""
   },
   ".agents/rules/frontend-tech-lead.md": {
@@ -2490,9 +2490,9 @@
     "semantic_hash": ""
   },
   "GEMINI.md": {
-    "mtime": 1789648013.053841,
-    "seen": 1789653045.3967516,
-    "ast_hash": "0fd493c7333325d92af034af623e0910",
+    "mtime": 1791202342.075869,
+    "seen": 1791203002.052284,
+    "ast_hash": "88f2e0122d427fae7eb5f7100c0c2921",
     "semantic_hash": ""
   },
   "README.md": {
@@ -3243,6 +3243,126 @@
     "mtime": 1789839369.959886,
     "seen": 1790100519.1719594,
     "ast_hash": "58a5b671030841197450b39555137431",
+    "semantic_hash": ""
+  },
+  "scripts/harness/constitution-audit.ts": {
+    "mtime": 1791202206.0106452,
+    "seen": 1791203002.0505688,
+    "ast_hash": "869ed4fdbb5d1cbd37cd5e081acc2d1b",
+    "semantic_hash": ""
+  },
+  "scripts/harness/harness-verify.ts": {
+    "mtime": 1791202876.4537194,
+    "seen": 1791203002.0505724,
+    "ast_hash": "0bb881aedf7d03aea28f0444890b889a",
+    "semantic_hash": ""
+  },
+  "scripts/harness/lint-changed.ts": {
+    "mtime": 1791202215.8739724,
+    "seen": 1791203002.0505753,
+    "ast_hash": "059072e3f40ae6554effde996708b8fa",
+    "semantic_hash": ""
+  },
+  "scripts/harness/test-changed.ts": {
+    "mtime": 1791202224.0774953,
+    "seen": 1791203002.0505786,
+    "ast_hash": "157d57dbac558c45eecf98009ec83294",
+    "semantic_hash": ""
+  },
+  "src/lib/__tests__/utils.spec.ts": {
+    "mtime": 1791202758.5640464,
+    "seen": 1791203002.051852,
+    "ast_hash": "266b7087498d84321f02f2b06892c394",
+    "semantic_hash": ""
+  },
+  "vitest.config.ts": {
+    "mtime": 1791202178.0855043,
+    "seen": 1791203002.051891,
+    "ast_hash": "62b1aa0bfb22f5b60c9259c60bd2a335",
+    "semantic_hash": ""
+  },
+  "vitest.setup.ts": {
+    "mtime": 1791202182.187878,
+    "seen": 1791203002.0518935,
+    "ast_hash": "00e47f7b9836e8f731101981fa2bb2de",
+    "semantic_hash": ""
+  },
+  ".agents/rules/architect-tech-lead.md": {
+    "mtime": 1791202256.2289398,
+    "seen": 1791203002.0518956,
+    "ast_hash": "fd30d2afe617a032779a48e3c9ad4965",
+    "semantic_hash": ""
+  },
+  ".agents/rules/constitution-guardian.md": {
+    "mtime": 1791202281.9017735,
+    "seen": 1791203002.0518978,
+    "ast_hash": "1cc367292f1ad1c10ba2057d6e65d477",
+    "semantic_hash": ""
+  },
+  ".agents/rules/fix-bug.md": {
+    "mtime": 1791202287.3703911,
+    "seen": 1791203002.0519006,
+    "ast_hash": "d84a4a9e3b7f020e80f65c07d4f23ffd",
+    "semantic_hash": ""
+  },
+  ".agents/rules/ui-ux-designer.md": {
+    "mtime": 1791202272.8744557,
+    "seen": 1791203002.0519166,
+    "ast_hash": "bb96501588cf893fb79a4f6d6114484f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/interface-design/SKILL.md": {
+    "mtime": 1791201524.2353308,
+    "seen": 1791203002.0520735,
+    "ast_hash": "ab5f5810a9eaf54dba5d738575bb397a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/interface-design/agents/openai.yaml": {
+    "mtime": 1791201524.2353308,
+    "seen": 1791203002.0520773,
+    "ast_hash": "eaad4512526d728244e91d6c014f32c1",
+    "semantic_hash": ""
+  },
+  ".agents/workflows/improve-ui-ux.md": {
+    "mtime": 1791202295.433375,
+    "seen": 1791203002.0522583,
+    "ast_hash": "21b0844fd5544ba60fa88a8a837345a6",
+    "semantic_hash": ""
+  },
+  ".agents/workflows/refine-component.md": {
+    "mtime": 1791202301.713454,
+    "seen": 1791203002.052262,
+    "ast_hash": "9ac6228c4849d942c23a5577e2191fff",
+    "semantic_hash": ""
+  },
+  ".interface-design/system.md": {
+    "mtime": 1791202314.449839,
+    "seen": 1791203002.0522735,
+    "ast_hash": "7080d136641e75704809f8b25ce75f6d",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1791202239.1276314,
+    "seen": 1791203002.0522764,
+    "ast_hash": "19cdae474935741b5ca15468a3adfd84",
+    "semantic_hash": ""
+  },
+  "PIPELINE.md": {
+    "mtime": 1791202249.4929872,
+    "seen": 1791203002.0522869,
+    "ast_hash": "ec40f0d93646541bdb1247c7ab2fd9c0",
+    "semantic_hash": ""
+  },
+  "docs/prompts/feature-example-flow.md": {
+    "mtime": 1791202333.686208,
+    "seen": 1791203002.0524788,
+    "ast_hash": "8f42bdd9bb29ee117a255677e2220564",
+    "semantic_hash": ""
+  },
+  "docs/prompts/harness-guide.md": {
+    "mtime": 1791202323.9741108,
+    "seen": 1791203002.052482,
+    "ast_hash": "377764159a450369999f16f813527af7",
     "semantic_hash": ""
   }
 }
