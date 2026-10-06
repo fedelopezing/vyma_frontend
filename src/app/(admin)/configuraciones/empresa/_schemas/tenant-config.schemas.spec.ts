@@ -181,6 +181,55 @@ describe("Tenant Config Zod Schemas", () => {
       };
       expect(CreatePayrollParameterSchema.safeParse(negativo).success).toBe(false);
     });
+
+    it("valida correctamente parámetros con valueType explícito", () => {
+      // DAYS: requiere número entero
+      const diasOk = {
+        parameterType: "SMLV",
+        valueType: "DAYS",
+        value: 30,
+        effectiveDate: "2026-10-01",
+      };
+      expect(CreatePayrollParameterSchema.safeParse(diasOk).success).toBe(true);
+
+      const diasDecimal = {
+        parameterType: "SMLV",
+        valueType: "DAYS",
+        value: 30.5,
+        effectiveDate: "2026-10-01",
+      };
+      const resultDias = CreatePayrollParameterSchema.safeParse(diasDecimal);
+      expect(resultDias.success).toBe(false);
+      if (!resultDias.success) {
+        expect(resultDias.error.errors[0]?.message).toContain("entero positivo");
+      }
+
+      // HOURS: rango 0 a 24
+      const horasOk = {
+        parameterType: "LIMITE_HORAS_DIURNA",
+        valueType: "HOURS",
+        value: 8.5,
+        effectiveDate: "2026-10-01",
+      };
+      expect(CreatePayrollParameterSchema.safeParse(horasOk).success).toBe(true);
+
+      const horasExcedidas = {
+        parameterType: "LIMITE_HORAS_DIURNA",
+        valueType: "HOURS",
+        value: 25,
+        effectiveDate: "2026-10-01",
+      };
+      expect(CreatePayrollParameterSchema.safeParse(horasExcedidas).success).toBe(false);
+
+      // PERCENTAGE: rango 0 a 100
+      const porcentajeOk = {
+        parameterType: "TASA_IPS_OBRERO",
+        valueType: "PERCENTAGE",
+        value: 16.5,
+        effectiveDate: "2026-10-01",
+      };
+      expect(CreatePayrollParameterSchema.safeParse(porcentajeOk).success).toBe(true);
+    });
   });
 
   describe("LegalDocumentSchema", () => {

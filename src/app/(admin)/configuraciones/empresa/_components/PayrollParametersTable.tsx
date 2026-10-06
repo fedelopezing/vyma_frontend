@@ -201,7 +201,12 @@ export const PayrollParametersTable: React.FC<PayrollParametersTableProps> = ({
                         {PARAMETER_TYPE_LABELS[param.parameterType] || param.parameterType}
                       </TableCell>
                       <TableCell className="font-semibold font-mono tabular-nums text-sm text-foreground">
-                        {formatPayrollParameterValue(param.parameterType, param.value, param.currency)}
+                        {formatPayrollParameterValue(
+                          param.parameterType,
+                          param.value,
+                          param.currency,
+                          param.valueType,
+                        )}
                       </TableCell>
                       <TableCell className="text-xs">
                         <div className="flex items-center gap-2">

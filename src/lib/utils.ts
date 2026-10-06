@@ -68,10 +68,16 @@ export function capitalize(str?: string | null): string {
 
 /**
  * Formatea números enteros con separadores de miles para inputs en tiempo real (ej: 3000000 -> 3.000.000)
+ * Maneja de forma segura enteros, strings formateados y decimales de base de datos (ej: "3044000.0000").
  */
 export function formatNumberWithDots(val?: number | string | null): string {
   if (val === undefined || val === null || val === "") return "";
-  const clean = String(val).replace(/\D/g, "");
+  const str = String(val).trim();
+  if (/^\d+\.\d+$/.test(str)) {
+    const num = Math.round(Number(str));
+    return new Intl.NumberFormat("es-PY").format(num);
+  }
+  const clean = str.replace(/\D/g, "");
   if (!clean) return "";
   return new Intl.NumberFormat("es-PY").format(Number(clean));
 }

@@ -38,7 +38,14 @@ export async function getPayrollParameters(
       "/tenant-config/payroll-parameters",
       { headers, params },
     );
-    return { success: true, data: res.data };
+    const sanitizedData: PaginatedPayrollParametersResponse = {
+      ...res.data,
+      data: (res.data.data || []).map((item) => ({
+        ...item,
+        value: typeof item.value === "number" ? item.value : Number(item.value) || 0,
+      })),
+    };
+    return { success: true, data: sanitizedData };
   } catch (error) {
     return handleActionError(error, "Error al obtener parámetros de nómina");
   }
@@ -56,7 +63,11 @@ export async function getCurrentPayrollParameter(
       "/tenant-config/payroll-parameters/current",
       { headers, params: query },
     );
-    return { success: true, data: res.data };
+    const sanitized: PayrollParameter = {
+      ...res.data,
+      value: typeof res.data.value === "number" ? res.data.value : Number(res.data.value) || 0,
+    };
+    return { success: true, data: sanitized };
   } catch (error) {
     return handleActionError(error, "Error al consultar el parámetro vigente");
   }

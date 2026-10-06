@@ -7,3 +7,4 @@ export * from "./use-legal-document-form";
 export * from "./use-delete-action";
 export * from "./use-legal-profile-form";
 export * from "./use-employer-registration-form";
+export * from "./use-payroll-parameter-form";

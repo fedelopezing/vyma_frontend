@@ -8,6 +8,8 @@ export * from "./RepresentativeDialog";
 export * from "./RepresentativeDrawer";
 export * from "./RepresentativesList";
 export * from "./PayrollParameterDialog";
+export * from "./PayrollParameterDetailView";
+export * from "./PayrollParameterValueField";
 export * from "./PayrollParametersTable";
 export * from "./LegalDocumentDialog";
 export * from "./LegalDocumentsTable";

@@ -29,6 +29,14 @@ export type PayrollParameterType =
   | "LIMITE_HORAS_DIURNA"
   | "LIMITE_HORAS_NOCTURNA"
   | "LIMITE_HORAS_MIXTA";
+export type ParameterValueType = "CURRENCY" | "PERCENTAGE" | "HOURS" | "DAYS";
+export type TipoValorParametro = ParameterValueType;
+export const PARAMETER_VALUE_TYPES = [
+  "CURRENCY",
+  "PERCENTAGE",
+  "HOURS",
+  "DAYS",
+] as const;
 export type LegalDocumentType =
   | "CEDULA_TRIBUTARIA"
   | "CONSTANCIA_SET"
@@ -138,6 +146,7 @@ export interface PayrollParameter {
   companyId: number;
   parameterType: PayrollParameterType;
   value: number;
+  valueType?: ParameterValueType;
   currency: string;
   effectiveDate: string; // YYYY-MM-DD
   description: string | null;
@@ -148,6 +157,7 @@ export interface PayrollParameter {
 export interface CreatePayrollParameterDto {
   parameterType: PayrollParameterType;
   value: number; // >= 0
+  valueType?: ParameterValueType; // default "CURRENCY"
   currency?: string; // default "PYG"
   effectiveDate: string; // no puede ser pasada
   description?: string;

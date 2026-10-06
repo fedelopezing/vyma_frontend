@@ -2484,9 +2484,9 @@
     "semantic_hash": ""
   },
   "CONSTITUTION.md": {
-    "mtime": 1789648013.0532377,
-    "seen": 1789653045.39675,
-    "ast_hash": "ba4fcfe80aa62621f3bb3cdb2dd7d2c0",
+    "mtime": 1791318055.5006695,
+    "seen": 1791318562.7591987,
+    "ast_hash": "acb85195b73416a0752fdc254aa2bc7c",
     "semantic_hash": ""
   },
   "GEMINI.md": {
@@ -3222,9 +3222,9 @@
     "semantic_hash": ""
   },
   ".interface-design/system.md": {
-    "mtime": 1791211773.706106,
-    "seen": 1791213594.3605638,
-    "ast_hash": "11cd7eda83486122aa319bb30f19d012",
+    "mtime": 1791318190.4121208,
+    "seen": 1791318562.759196,
+    "ast_hash": "c4560603f1ad54320d97addb35c5a2be",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -3252,9 +3252,9 @@
     "semantic_hash": ""
   },
   "src/@core/types/tenant-config.types.ts": {
-    "mtime": 1791222026.1835375,
-    "seen": 1791222721.0713007,
-    "ast_hash": "2691f66b063abf7d5cdfefe3e7c4f997",
+    "mtime": 1791321905.004161,
+    "seen": 1791322566.2886033,
+    "ast_hash": "57df98ab123ac36b555dcb9f3dd3a891",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/document-expiry.spec.ts": {
@@ -3312,27 +3312,27 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/payroll-parameter.schema.ts": {
-    "mtime": 1791206039.2914639,
-    "seen": 1791206560.882106,
-    "ast_hash": "516e7f9b6a6215b1b27969d2d2a7a560",
+    "mtime": 1791322167.2160244,
+    "seen": 1791322566.2887917,
+    "ast_hash": "49e9062d7fd80449a82eeddb6eb68bcf",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/tenant-config.schemas.spec.ts": {
-    "mtime": 1791222128.3888874,
-    "seen": 1791222721.0714855,
-    "ast_hash": "25d0cb5f28d26e9274d8decdaeb1d7b2",
+    "mtime": 1791322185.0361805,
+    "seen": 1791322566.2887928,
+    "ast_hash": "479954c42132eef0d9bd76dfc2b7aa49",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_types/index.ts": {
-    "mtime": 1791206075.715023,
-    "seen": 1791206560.882108,
-    "ast_hash": "1f710be61872b61492a21e4280a9032f",
+    "mtime": 1791321922.36464,
+    "seen": 1791322566.2887938,
+    "ast_hash": "d8c5272ae8634622568d7dba285d8a36",
     "semantic_hash": ""
   },
   "docs/RFCs/RFC-029-admin-tenant-config.md": {
-    "mtime": 1791222577.4845266,
-    "seen": 1791222721.072272,
-    "ast_hash": "d9ca0ff03cce6d7ec53d5d35d35d0167",
+    "mtime": 1791322496.7816267,
+    "seen": 1791322566.2895145,
+    "ast_hash": "229a2b40d13266eab7db97fd1e48b79e",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/actions.spec.ts": {
@@ -3420,15 +3420,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDialog.tsx": {
-    "mtime": 1791312124.6083724,
-    "seen": 1791312541.3082154,
-    "ast_hash": "7f2a62faf93ff65b75d3edc37b5d9498",
+    "mtime": 1791322746.895673,
+    "seen": 1791322950.2831702,
+    "ast_hash": "b2154314e9b9eafc562e7428333d9166",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParametersTable.tsx": {
-    "mtime": 1791312176.3944216,
-    "seen": 1791312541.3082173,
-    "ast_hash": "1533e7bad0327ec355483307facb43c5",
+    "mtime": 1791322312.066791,
+    "seen": 1791322566.288726,
+    "ast_hash": "df7cea902ee5c0a4e7007740eda7d5b9",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RepresentativeDrawer.tsx": {
@@ -3456,15 +3456,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/index.ts": {
-    "mtime": 1791222348.448127,
-    "seen": 1791222721.0714304,
-    "ast_hash": "dc537d5303aec3f49135a58a36437f44",
+    "mtime": 1791322762.0429566,
+    "seen": 1791322950.2831814,
+    "ast_hash": "2460bcf9af3ac577c89262f09e74fd38",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/index.ts": {
-    "mtime": 1791211415.5375013,
-    "seen": 1791211771.2159548,
-    "ast_hash": "df6e366b824059ed6af293091134f4c8",
+    "mtime": 1791322689.9830334,
+    "seen": 1791322950.2831943,
+    "ast_hash": "0de26e7591f66e3d8d7165adccee1b1e",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-parameters.spec.ts": {
@@ -3528,9 +3528,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-formatters.ts": {
-    "mtime": 1791208320.4086256,
-    "seen": 1791208962.663558,
-    "ast_hash": "7c140e61d9802713121b060b71a49f1a",
+    "mtime": 1791321968.6659615,
+    "seen": 1791322566.2887766,
+    "ast_hash": "0d591502b8ee56f8dc425898908d088e",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/error.tsx": {
@@ -3729,6 +3729,48 @@
     "mtime": 1791312050.363746,
     "seen": 1791312541.309037,
     "ast_hash": "9370f0c338e6d69894aa27b03a5a3696",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.spec.ts": {
+    "mtime": 1791321998.3553421,
+    "seen": 1791322566.2887788,
+    "ast_hash": "4f79cc1067e6b5229ff6a5c834fe234f",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.ts": {
+    "mtime": 1791321952.2053275,
+    "seen": 1791322566.2887802,
+    "ast_hash": "86775432a4d997de6112a6ca8584106b",
+    "semantic_hash": ""
+  },
+  "docs/Backend/RFC-028-tenant-config.md": {
+    "mtime": 1791319002.6360176,
+    "seen": 1791322566.289454,
+    "ast_hash": "81fd84e927002601571806ca3a6fcc14",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDetailView.tsx": {
+    "mtime": 1791322705.283897,
+    "seen": 1791322950.2831666,
+    "ast_hash": "eb99d39d4064c26184ac4cf105d6a49f",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDialog.spec.tsx": {
+    "mtime": 1791322869.8114684,
+    "seen": 1791322950.2831688,
+    "ast_hash": "9aabc75d2fbd2770281319aac4eeb1f5",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterValueField.tsx": {
+    "mtime": 1791322778.7950108,
+    "seen": 1791322950.2831714,
+    "ast_hash": "eca999b78166605b15d304b270643cb8",
+    "semantic_hash": ""
+  },
+  "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-parameter-form.ts": {
+    "mtime": 1791322672.33007,
+    "seen": 1791322950.2832031,
+    "ast_hash": "f65101b051295ff99c1b978278d7113b",
     "semantic_hash": ""
   }
 }

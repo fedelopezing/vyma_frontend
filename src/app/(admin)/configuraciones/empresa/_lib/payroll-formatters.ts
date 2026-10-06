@@ -1,5 +1,7 @@
-import type { PayrollParameterType } from "@/@core";
-import { formatNumberWithDots } from "@/lib/utils";
+import type { PayrollParameterType, ParameterValueType } from "@/@core";
+import { formatPayrollValue } from "./payroll-value-format";
+
+export * from "./payroll-value-format";
 
 export const PARAMETER_TYPE_LABELS: Record<PayrollParameterType, string> = {
   SMLV: "Salario Mínimo (SMLV)",
@@ -10,19 +12,22 @@ export const PARAMETER_TYPE_LABELS: Record<PayrollParameterType, string> = {
   LIMITE_HORAS_MIXTA: "Límite Horas Mixta",
 };
 
+export const VALUE_TYPE_LABELS: Record<ParameterValueType, string> = {
+  CURRENCY: "Moneda / Importe",
+  PERCENTAGE: "Porcentaje (%)",
+  HOURS: "Horas (Jornada)",
+  DAYS: "Días",
+};
+
 /**
  * Formatea el valor numérico de un parámetro según su tipo (monetario, porcentaje o jornada).
+ * Mantiene compatibilidad regresiva y soporta valueType.
  */
 export function formatPayrollParameterValue(
   type: PayrollParameterType,
-  value: number,
+  value: number | string,
   currency = "PYG",
+  valueType?: ParameterValueType,
 ): string {
-  if (type === "TASA_IPS_OBRERO" || type === "TASA_IPS_PATRONAL") {
-    return `${value}%`;
-  }
-  if (type === "SMLV") {
-    return `${formatNumberWithDots(value)} ${currency}`;
-  }
-  return `${value} hs`;
+  return formatPayrollValue(value, valueType, currency, type);
 }

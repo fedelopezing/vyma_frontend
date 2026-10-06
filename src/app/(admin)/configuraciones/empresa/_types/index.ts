@@ -24,6 +24,8 @@ export type {
   MaritalStatus,
   IpsRiskCategory,
   PayrollParameterType,
+  ParameterValueType,
+  TipoValorParametro,
   LegalDocumentType,
   LegalProfile,
   CreateLegalProfileDto,

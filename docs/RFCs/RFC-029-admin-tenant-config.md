@@ -4,9 +4,10 @@
 **Autor:** Architect Tech Lead
 **PRD:** [PRD-tenant-config.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/Backend/PRD-tenant-config.md)
 **RFC Backend:** [RFC-028-tenant-config.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/Backend/RFC-028-tenant-config.md)
-**Estado:** ✅ Capas 0-8 implementadas · 🔄 **v2 — Adjuntos de Documentos Legales** (Capa 9) en borrador. Contratos base confirmados por backend (2026-10-05); el contrato de archivos proviene de RFC-028 (actualizado) y **debe validarse contra Swagger** antes de implementar.
-**Próximo paso:** Revisión del humano → `/develop-module` (solo Capa 9)
+**Estado:** ✅ Capas 0-10 implementadas (Capa 10: Tipo de valor dinámico en parámetros de nómina verificado con éxito).
+**Próximo paso:** Cierre o siguientes requerimientos.
 
+> **Changelog v3:** `RFC-028` backend incorpora `valueType` (`CURRENCY | PERCENTAGE | HOURS | DAYS`) en `payroll_parameters`. Este RFC añade la especialización de entradas y visualización dinámica según el tipo: moneda con formato de miles (`.`), porcentajes con decimales por coma (`,`), días enteros y horas con input tipo hora (`HH:MM`) transformado a decimal. Afecta: §1 (UX + contratos), §2 (componentes), §3 (schemas), §5 (Capa 10).
 > **Changelog v2:** `RFC-028` incorpora carga de archivos (PDF/JPG/PNG ≤ 5 MB, Cloudinary) en `legal-documents`. Este RFC añade la subida/reemplazo/eliminación/visualización del adjunto en la tab **Documentos**. Afecta: §1 (UX + contrato), §2 (componentes), §3 (schemas), §4 (actions), §5 (Capa 9), riesgos.
 
 ---
@@ -29,6 +30,7 @@ El Manager del tenant debe completar la **identidad legal y fiscal** de su empre
 | Ver / descargar adjunto (v2) | Columna "Adjunto" en la tabla (ícono + nombre + tamaño, abre en pestaña nueva) y botón "Abrir archivo" en el modo `view` del diálogo y en el menú `⋯`. Imágenes con preview vía `next/image`; PDF solo enlace (sin `<iframe>`) |
 | Reemplazar / quitar adjunto (v2) | En edición: archivo actual como *chip* con acciones **Reemplazar** y **Quitar**. Quitar es reversible hasta guardar (se envía `removeFile=true` solo al confirmar). Seleccionar un archivo nuevo anula `removeFile` |
 | Progreso / bloqueo (v2) | Mientras se sube: botón en estado `pending` + campo deshabilitado (sin barra de progreso real: Server Action no emite progreso). Toast de éxito/error; nunca `alert()` |
+| Formato según `valueType` en Parámetros (v3) | Según el `valueType` seleccionado (`CURRENCY`, `PERCENTAGE`, `DAYS`, `HOURS`):<br>- **CURRENCY**: input de texto con `inputMode="numeric"`, separador de miles con punto (`formatNumberWithDots`), sin decimales, clase `font-mono`.<br>- **PERCENTAGE**: input numérico permitiendo coma decimal (ej. `16,5`), rango 0-100%.<br>- **DAYS**: input para números enteros estrictos (sin puntos ni comas ni decimales).<br>- **HOURS**: input especializado de hora (`type="time"` o máscara `HH:MM`). En la mutación se convierte a número decimal de horas (ej. `08:30` → `8.5`) antes de enviar al backend numérico. |
 
 ### Contrato confirmado con backend ✅
 
@@ -36,7 +38,7 @@ El Manager del tenant debe completar la **identidad legal y fiscal** de su empre
 > 1. **Naming:** todo el contrato está en **inglés** (camelCase). El PRD y RFC-028 backend usan español (`tipoEmpresa`, `ruc`, `valor`…) pero están desactualizados; **manda el Swagger**.
 >    - Legal Profile: `companyType`, `legalName`, `tradeName`, `taxId`, `country`, `cadastralAccount`, `propertyNumber`.
 >    - Employer Registration: `ipsEmployerNumber`, `mtessReopNumber`, `riskCategory`.
->    - Payroll Parameters: `parameterType`, `value`, `currency`, `effectiveDate`.
+>    - Payroll Parameters: `parameterType`, `value`, `valueType` (`CURRENCY` | `PERCENTAGE` | `HOURS` | `DAYS`), `currency`, `effectiveDate`.
 >    - Legal Representatives: `identificationNumber`, `powerStartDate`, `powerEndDate`, etc.
 > 2. **Rutas:** la oficial es **`/tenant-config/employer-registrations`**. `/registro-patronal` es un alias transitorio a **deprecar**; no usarlo.
 > 3. **`GET /payroll-parameters/current`:** `tipo`+`asOf` y `type`+`targetDate` son equivalentes (fallback mutuo en el controller; los duplicados en Swagger son artefacto del plugin). Se usa **`tipo` + `asOf`**. El filtro del listado es `parameterType` (+ `dateFrom`, `dateTo`, `page`, `limit`).
@@ -85,8 +87,8 @@ empresa/
     ├── RepresentativesList.tsx         ('use client')
     ├── RepresentativeDrawer.tsx        ('use client')
     ├── EmployerRegistrationForm.tsx    ('use client')
-    ├── PayrollParametersTable.tsx      ('use client')
-    ├── PayrollParameterDialog.tsx      ('use client') "Nueva vigencia"
+    ├── PayrollParametersTable.tsx      ('use client') visualización formateada según `valueType` (v3)
+    ├── PayrollParameterDialog.tsx      ('use client') "Nueva vigencia" con input condicional según `valueType` (v3)
     ├── LegalDocumentsTable.tsx         ('use client') + columna "Adjunto" (v2)
     ├── LegalDocumentDialog.tsx         ('use client') + campo de archivo (v2)
     ├── LegalDocumentFileField.tsx      ('use client') input/dropzone: selección, validación, chip actual, Reemplazar/Quitar (v2)
@@ -124,7 +126,7 @@ Entidades y DTOs en `@core/types/tenant-config.types.ts`. Esquemas Zod en `_sche
 | `CreateLegalProfileSchema` | `legalName` ≤200 req.; `taxId` regex `^\d{6,8}-\d$` + `.refine(isValidRucDv)`; `country` 2-3 chars default `PY`; opcionales vacíos → `undefined`. `UpdateLegalProfileSchema = CreateLegalProfileSchema.partial()` |
 | `CreateLegalRepresentativeSchema` | `firstNames/lastNames` ≤100; `documentNumber` ≤50; email válido; `powerEndDate ≥ powerStartDate` (`.refine`) |
 | `CreateEmployerRegistrationSchema` | Campos ≤50; `riskCategory` enum; al menos un campo requerido en UI |
-| `CreatePayrollParameterSchema` | `value ≥ 0`; `effectiveDate ≥ hoy` (`.refine`); tasas IPS en rango 0-100 (a confirmar unidad: % vs fracción) |
+| `CreatePayrollParameterSchema` | `value ≥ 0`; `effectiveDate ≥ hoy` (`.refine`); `valueType` enum (`CURRENCY`, `PERCENTAGE`, `HOURS`, `DAYS`). Refinamientos según `valueType`: para `PERCENTAGE` `0 ≤ value ≤ 100`; para `DAYS` valor entero estrictamente (`.int()`); para `HOURS` valor numérico equivalente a horas válidas (o transformación desde string `HH:MM`) |
 | `CreateLegalDocumentSchema` / `UpdateLegalDocumentSchema` | `issueDate` obligatoria si `DECLARACION_RENTA_101`; `expiryDate` omitido para tipos locked / Form 101. **Los campos de texto/fecha no cambian**; el archivo NO entra al schema JSON (no es serializable por Zod de forma útil) |
 | `LegalDocumentAttachmentSchema` (v2) | `z.instanceof(File)` **opcional**; `.refine` tipo ∈ {`application/pdf`,`image/jpeg`,`image/png`}; `.refine` `size ≤ 5 * 1024 * 1024`; `size > 0`. Se valida en cliente (UX) y se **re-valida en la action** (defensa). Mensajes: "Formato no permitido (solo PDF, JPG o PNG)" / "El archivo supera los 5 MB" |
 | `UpdateLegalDocumentSchema` (v2) | Se añade `removeFile: z.boolean().optional()`. `.refine`: `removeFile` y `file` son mutuamente excluyentes (si hay archivo nuevo se ignora `removeFile`) |
@@ -239,6 +241,20 @@ Todas devuelven un tipo de resultado discriminado (`{ success: true; data } | { 
 - 🚦 Gate: `harness:audit`, `harness:lint:changed`, `harness:typecheck` ✅
 - [x] 9.10 **Verificación:** suite de tests automatizada pasando al 100% (94 tests unitarios pasando, 15 test files)
 - [x] 9.11 Cierre: `npm run harness:verify` ✅, tipos TypeScript sin errores, cero any, cero violaciones AST
+
+### Capa 10 — Tipo de Valor Dinámico en Parámetros de Nómina (v3)
+> Prerrequisito: backend de RFC-028 con campo `value_type` / `valueType`.
+
+- [x] 10.1 **Contrato:** asegurar enum `TipoValorParametro` (`CURRENCY`, `PERCENTAGE`, `HOURS`, `DAYS`) en `src/@core/types/tenant-config.types.ts` y tipos de creación/respuesta.
+- [x] 10.2 **Utils puros:** funciones de conversión y formateo de horas (`timeStringToDecimalHours`, `decimalHoursToTimeString`) y parseo numérico con comas/puntos en `_lib/payroll-value-format.ts` + tests unitarios.
+- [x] 10.3 **Schemas:** actualizar `CreatePayrollParameterSchema` en `_schemas/payroll-parameter.schema.ts` para validar `valueType` y aplicar refinamientos condicionales (enteros para `DAYS`, rango 0-100 para `PERCENTAGE`) + tests unitarios.
+- [x] 10.4 **Componente Modal:** actualizar `PayrollParameterDialog.tsx` con input reactivo según `valueType` seleccionado:
+  - `CURRENCY`: Input numérico con puntos de miles (`formatNumberWithDots`, `font-mono`).
+  - `PERCENTAGE`: Input numérico con soporte de coma decimal y sufijo `%`.
+  - `DAYS`: Input numérico restringido a enteros y sufijo `días`.
+  - `HOURS`: Input con formato de tiempo `HH:MM` o selector de hora, convirtiendo a decimal en el submit.
+- [x] 10.5 **Componente Tabla:** formatear la columna "Valor" en `PayrollParametersTable.tsx` de acuerdo a su `valueType` (ej. `Gs. 3.044.000`, `16,5%`, `30 días`, `08:00 hs`).
+- [x] 10.6 **Verificación:** ejecutar `npm run harness:test:changed`, `npm run harness:lint:changed` y `npm run harness:verify` asegurando 100% cumplimiento constitucional.
 
 ---
 
