@@ -1,5 +1,6 @@
 import axios from "axios";
 import { unstable_rethrow } from "next/navigation";
+import { z } from "zod";
 import type { ActionError } from "@/@core";
 
 export function handleActionError(
@@ -95,5 +96,37 @@ export function handleActionError(
     success: false,
     statusCode: 500,
     error: fallbackMessage,
+  };
+}
+
+export type ActionValidationResult<T> =
+  { success: true; data: T } | { success: false; errorResponse: ActionError };
+
+/**
+ * Valida la entrada de un Server Action contra un esquema Zod.
+ * Si la validación falla, produce automáticamente la respuesta de error normalizada (HTTP 422).
+ */
+export function validateActionInput<T>(
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+  data: unknown,
+  fallbackMessage = "Datos de formulario inválidos",
+): ActionValidationResult<T> {
+  const result = schema.safeParse(data);
+
+  if (!result.success) {
+    return {
+      success: false,
+      errorResponse: {
+        success: false,
+        statusCode: 422,
+        error: fallbackMessage,
+        details: result.error.flatten().fieldErrors as Record<string, string[]>,
+      },
+    };
+  }
+
+  return {
+    success: true,
+    data: result.data,
   };
 }

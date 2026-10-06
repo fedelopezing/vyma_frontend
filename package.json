@@ -10,7 +10,14 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:cov": "echo 'No tests defined yet'"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "harness:verify": "tsx scripts/harness/harness-verify.ts",
+    "harness:audit": "tsx scripts/harness/constitution-audit.ts",
+    "harness:typecheck": "tsc --noEmit",
+    "harness:lint:changed": "tsx scripts/harness/lint-changed.ts",
+    "harness:test:changed": "tsx scripts/harness/test-changed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -63,14 +70,23 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^22.20.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^3.0.7",
     "eslint": "^9",
     "eslint-config-next": "^16.3.4",
+    "jsdom": "^26.0.0",
     "postcss": "^8",
     "prettier": "^3.9.7",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^3.0.7"
   }
 }

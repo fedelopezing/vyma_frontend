@@ -12,4 +12,8 @@ export {
 export { api, clearAuthCache, setAuthCache } from "@/lib/axios";
 export { getAuthHeaders } from "@/lib/auth-headers";
 export { signIn, signOut } from "@/lib/auth";
-export { handleActionError } from "@/lib/api-error";
+export {
+  handleActionError,
+  validateActionInput,
+  type ActionValidationResult,
+} from "@/lib/api-error";

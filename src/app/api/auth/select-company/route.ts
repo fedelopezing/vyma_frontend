@@ -8,9 +8,11 @@ export async function POST(req: Request) {
   try {
     const session = await auth();
 
-    if (!session?.selectionToken) {
+    const token = session?.accessToken || session?.selectionToken;
+
+    if (!token) {
       return NextResponse.json(
-        { message: "No autorizado. Requiere token temporal de selección." },
+        { message: "No autorizado. No se encontró token de sesión." },
         { status: 401 },
       );
     }
@@ -29,7 +31,7 @@ export async function POST(req: Request) {
       },
       {
         headers: {
-          Authorization: `Bearer ${session.selectionToken}`,
+          Authorization: `Bearer ${token}`,
         },
       },
     );

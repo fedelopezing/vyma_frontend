@@ -23,6 +23,7 @@ export interface DatePickerProps {
   maxDate?: Date;
   id?: string;
   name?: string;
+  modal?: boolean;
 }
 
 function parseIsoDate(val?: string | Date | null): Date | undefined {
@@ -65,6 +66,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
       maxDate,
       id,
       name,
+      modal = true,
     },
     ref,
   ) => {
@@ -89,7 +91,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     const endMonth = React.useMemo(() => new Date(toYear, 11), [toYear]);
 
     return (
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover open={open} onOpenChange={setOpen} modal={modal}>
         <PopoverTrigger asChild>
           <Button
             ref={ref}
@@ -124,7 +126,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             )}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0 border-border/60 shadow-lg z-50" align="start">
+        <PopoverContent className="w-auto p-0 border-border/60 shadow-lg z-[60]" align="start">
           <Calendar
             mode="single"
             selected={parsedDate}

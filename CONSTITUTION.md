@@ -265,3 +265,14 @@ try {
 - **Micro-animaciones:** Los elementos interactivos (botones, enlaces, tarjetas, menús desplegables) deben poseer transiciones suaves en hover y focus (`transition-all duration-200 ease-in-out`).
 - **Imágenes:** Utilizar siempre el componente `Image` de `next/image` en lugar de la etiqueta nativa `<img>` para asegurar la optimización de tamaño, formato moderno (WebP) y evitar desplazamientos de diseño (Layout Shift).
 - **Tipografía:** Usar fuentes optimizadas mediante `next/font` integradas en el ecosistema de Tailwind CSS.
+
+### 9.1. Regla Mandatoria para Campos y Valores Monetarios / Numéricos
+
+- **Separador de miles obligatorio:** Todos los campos de entrada de moneda, precios o importes (ej: guaraníes `PYG`, salarios mínimos `SMLV`, tarifas de servicios, contratos) deben formatearse en tiempo real con separador de miles con punto (`.`), por ejemplo `2.798.309`.
+- **Prohibición de `<input type="number">` para importes monetarios:** Queda estrictamente prohibido utilizar `<input type="number">` para valores monetarios o montos financieros. Este tipo nativo de HTML no admite separadores de miles y genera comportamientos defectuosos como ceros iniciales (`020000`).
+- **Patrón Canónico en Formularios:**
+  - Usar `<Input type="text" inputMode="numeric" className="font-mono" ... />`.
+  - Integrar con `react-hook-form` mediante `<Controller>` utilizando las utilidades canónicas de `@/lib`:
+    - `formatNumberWithDots(field.value)` para el atributo `value` del input.
+    - `e.target.value.replace(/\D/g, "")` y conversión numérica (`Number(clean)`) en el evento `onChange`.
+
