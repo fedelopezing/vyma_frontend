@@ -6,6 +6,8 @@ import {
   saveEmployerRegistration,
   getPayrollParameters,
   createRepresentative,
+  createLegalDocument,
+  updateLegalDocument,
   deleteLegalDocument,
 } from "./index";
 import { api, getAuthHeaders } from "@/lib";
@@ -186,6 +188,73 @@ describe("Empresa Module Server Actions", () => {
   });
 
   describe("legal-documents.actions", () => {
+    it("createLegalDocument procesa FormData con archivo y llama a POST", async () => {
+      const mockDoc = {
+        id: "doc-1",
+        documentType: "CEDULA_TRIBUTARIA",
+        fileUrl: "https://cloudinary.com/test.pdf",
+      };
+      vi.mocked(api.post).mockResolvedValueOnce({ data: mockDoc });
+
+      const formData = new FormData();
+      formData.append("documentType", "CEDULA_TRIBUTARIA");
+      const fakeFile = new File(["test pdf content"], "cedula.pdf", {
+        type: "application/pdf",
+      });
+      formData.append("file", fakeFile);
+
+      const res = await createLegalDocument(formData);
+      expect(res.success).toBe(true);
+      if (res.success) {
+        expect(res.data.id).toBe("doc-1");
+      }
+      expect(api.post).toHaveBeenCalledWith(
+        "/tenant-config/legal-documents",
+        expect.any(FormData),
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            "Content-Type": "multipart/form-data",
+          }),
+        }),
+      );
+    });
+
+    it("createLegalDocument rechaza archivo que excede el límite antes de llamar al backend", async () => {
+      const formData = new FormData();
+      formData.append("documentType", "CONSTANCIA_SET");
+      // Simular un archivo mayor a 5 MB
+      const bigFile = new File(["a"], "big.pdf", { type: "application/pdf" });
+      Object.defineProperty(bigFile, "size", { value: 6 * 1024 * 1024 });
+      formData.append("file", bigFile);
+
+      const res = await createLegalDocument(formData);
+      expect(res.success).toBe(false);
+      if (!res.success) {
+        expect(res.error).toBe("El archivo supera los 5 MB");
+      }
+      expect(api.post).not.toHaveBeenCalled();
+    });
+
+    it("updateLegalDocument procesa removeFile='true' y llama a PATCH", async () => {
+      const mockDoc = {
+        id: "doc-1",
+        fileUrl: null,
+      };
+      vi.mocked(api.patch).mockResolvedValueOnce({ data: mockDoc });
+
+      const formData = new FormData();
+      formData.append("referenceNumber", "REF-ACTUALIZADA");
+      formData.append("removeFile", "true");
+
+      const res = await updateLegalDocument("doc-1", formData);
+      expect(res.success).toBe(true);
+      expect(api.patch).toHaveBeenCalledWith(
+        "/tenant-config/legal-documents/doc-1",
+        expect.any(FormData),
+        expect.anything(),
+      );
+    });
+
     it("deleteLegalDocument llama a DELETE con el ID", async () => {
       vi.mocked(api.delete).mockResolvedValueOnce({ data: {} });
 

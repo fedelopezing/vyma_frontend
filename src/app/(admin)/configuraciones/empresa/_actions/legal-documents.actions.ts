@@ -5,9 +5,11 @@ import { api, getAuthHeaders, handleActionError, validateActionInput } from "@/l
 import {
   CreateLegalDocumentSchema,
   UpdateLegalDocumentSchema,
+  LegalDocumentAttachmentSchema,
   type CreateLegalDocumentFormData,
   type UpdateLegalDocumentFormData,
 } from "../_schemas";
+import { buildLegalDocumentFormData } from "../_lib/legal-document-form-data";
 import type { ActionResult, LegalDocument } from "@/@core";
 
 const MODULE_PATH = "/configuraciones/empresa";
@@ -28,24 +30,63 @@ export async function getLegalDocuments(): Promise<ActionResult<LegalDocument[]>
 }
 
 /**
- * Registra un nuevo Documento Legal.
+ * Registra un nuevo Documento Legal con archivo adjunto opcional.
  */
 export async function createLegalDocument(
-  data: CreateLegalDocumentFormData,
+  data: FormData | (CreateLegalDocumentFormData & { file?: File | Blob | null }),
 ): Promise<ActionResult<LegalDocument>> {
+  let textData: Record<string, unknown> = {};
+  let file: File | Blob | null = null;
+
+  if (data instanceof FormData) {
+    for (const [key, value] of data.entries()) {
+      if (key === "file") {
+        if (value instanceof Blob && value.size > 0) {
+          file = value;
+        }
+      } else {
+        textData[key] = value;
+      }
+    }
+  } else {
+    textData = { ...data };
+    delete textData.file;
+    if (data.file instanceof Blob && data.file.size > 0) {
+      file = data.file;
+    }
+  }
+
   const validation = validateActionInput(
     CreateLegalDocumentSchema,
-    data,
+    textData,
     "Datos del documento inválidos",
   );
   if (!validation.success) return validation.errorResponse;
 
+  const fileValidation = LegalDocumentAttachmentSchema.safeParse(file);
+  if (!fileValidation.success) {
+    return {
+      success: false,
+      statusCode: 422,
+      error:
+        fileValidation.error.errors[0]?.message ||
+        "El archivo adjunto no es válido",
+    };
+  }
+
   try {
     const headers = await getAuthHeaders();
+    const payload = buildLegalDocumentFormData(validation.data, { file });
+
     const res = await api.post<LegalDocument>(
       "/tenant-config/legal-documents",
-      validation.data,
-      { headers },
+      payload,
+      {
+        headers: {
+          ...headers,
+          "Content-Type": "multipart/form-data",
+        },
+      },
     );
     revalidatePath(MODULE_PATH);
     return { success: true, data: res.data };
@@ -55,26 +96,72 @@ export async function createLegalDocument(
 }
 
 /**
- * Actualiza un Documento Legal existente.
+ * Actualiza un Documento Legal existente con reemplazo o eliminación de archivo opcional.
  * Nota: Si el documento tiene vencimiento bloqueado (isExpiryLocked), el backend responderá 422.
  */
 export async function updateLegalDocument(
   id: string,
-  data: UpdateLegalDocumentFormData,
+  data: FormData | (UpdateLegalDocumentFormData & { file?: File | Blob | null }),
 ): Promise<ActionResult<LegalDocument>> {
+  let textData: Record<string, unknown> = {};
+  let file: File | Blob | null = null;
+  let removeFile: boolean | undefined = undefined;
+
+  if (data instanceof FormData) {
+    for (const [key, value] of data.entries()) {
+      if (key === "file") {
+        if (value instanceof Blob && value.size > 0) {
+          file = value;
+        }
+      } else if (key === "removeFile") {
+        removeFile = value === "true";
+      } else {
+        textData[key] = value;
+      }
+    }
+  } else {
+    textData = { ...data };
+    delete textData.file;
+    removeFile = data.removeFile;
+    if (data.file instanceof Blob && data.file.size > 0) {
+      file = data.file;
+    }
+  }
+
   const validation = validateActionInput(
     UpdateLegalDocumentSchema,
-    data,
+    { ...textData, removeFile },
     "Datos de actualización inválidos",
   );
   if (!validation.success) return validation.errorResponse;
 
+  const fileValidation = LegalDocumentAttachmentSchema.safeParse(file);
+  if (!fileValidation.success) {
+    return {
+      success: false,
+      statusCode: 422,
+      error:
+        fileValidation.error.errors[0]?.message ||
+        "El archivo adjunto no es válido",
+    };
+  }
+
   try {
     const headers = await getAuthHeaders();
+    const payload = buildLegalDocumentFormData(validation.data, {
+      file,
+      removeFile: validation.data.removeFile,
+    });
+
     const res = await api.patch<LegalDocument>(
       `/tenant-config/legal-documents/${id}`,
-      validation.data,
-      { headers },
+      payload,
+      {
+        headers: {
+          ...headers,
+          "Content-Type": "multipart/form-data",
+        },
+      },
     );
     revalidatePath(MODULE_PATH);
     return { success: true, data: res.data };

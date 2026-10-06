@@ -4,3 +4,6 @@ export * from "./use-ruc-input";
 export * from "./use-representative-form";
 export * from "./use-legal-documents-table";
 export * from "./use-legal-document-form";
+export * from "./use-delete-action";
+export * from "./use-legal-profile-form";
+export * from "./use-employer-registration-form";

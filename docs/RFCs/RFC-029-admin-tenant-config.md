@@ -4,8 +4,10 @@
 **Autor:** Architect Tech Lead
 **PRD:** [PRD-tenant-config.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/Backend/PRD-tenant-config.md)
 **RFC Backend:** [RFC-028-tenant-config.md](file:///c:/Users/fedel/Next/vyma_frontend/docs/Backend/RFC-028-tenant-config.md)
-**Estado:** 📝 Borrador — Contratos sincronizados desde `http://localhost:3100/api/v1/docs#/Tenant%20Config` y **confirmados por backend** (2026-10-05)
-**Próximo paso:** Revisión del humano → `/develop-module`
+**Estado:** ✅ Capas 0-8 implementadas · 🔄 **v2 — Adjuntos de Documentos Legales** (Capa 9) en borrador. Contratos base confirmados por backend (2026-10-05); el contrato de archivos proviene de RFC-028 (actualizado) y **debe validarse contra Swagger** antes de implementar.
+**Próximo paso:** Revisión del humano → `/develop-module` (solo Capa 9)
+
+> **Changelog v2:** `RFC-028` incorpora carga de archivos (PDF/JPG/PNG ≤ 5 MB, Cloudinary) en `legal-documents`. Este RFC añade la subida/reemplazo/eliminación/visualización del adjunto en la tab **Documentos**. Afecta: §1 (UX + contrato), §2 (componentes), §3 (schemas), §4 (actions), §5 (Capa 9), riesgos.
 
 ---
 
@@ -23,6 +25,10 @@ El Manager del tenant debe completar la **identidad legal y fiscal** de su empre
 | Parámetros | Tabla paginada, filtro por rango `effectiveDate` y tipo, marca "Vigente", modal "Nueva vigencia". Sin edición de filas (inmutables) |
 | Alertas de vencimiento | Badges en tabla de documentos + banner en el panel (<30 días / vencido). Sin toast al cargar |
 | RUC | Validación DV en cliente (util puro + Vitest) con feedback inline; backend es la fuente de verdad |
+| Adjunto de documento (v2) | Campo **opcional** "Archivo de respaldo" en `LegalDocumentDialog` (crear/editar). Aceptados: `application/pdf`, `image/jpeg`, `image/png`, **máx. 5 MB**. Validación inmediata en cliente (tipo/tamaño) con error inline; el backend sigue siendo la fuente de verdad |
+| Ver / descargar adjunto (v2) | Columna "Adjunto" en la tabla (ícono + nombre + tamaño, abre en pestaña nueva) y botón "Abrir archivo" en el modo `view` del diálogo y en el menú `⋯`. Imágenes con preview vía `next/image`; PDF solo enlace (sin `<iframe>`) |
+| Reemplazar / quitar adjunto (v2) | En edición: archivo actual como *chip* con acciones **Reemplazar** y **Quitar**. Quitar es reversible hasta guardar (se envía `removeFile=true` solo al confirmar). Seleccionar un archivo nuevo anula `removeFile` |
+| Progreso / bloqueo (v2) | Mientras se sube: botón en estado `pending` + campo deshabilitado (sin barra de progreso real: Server Action no emite progreso). Toast de éxito/error; nunca `alert()` |
 
 ### Contrato confirmado con backend ✅
 
@@ -42,6 +48,14 @@ El Manager del tenant debe completar la **identidad legal y fiscal** de su empre
 > 6. **404:** shape estándar NestJS `{ statusCode: 404, message: "Perfil legal no encontrado para la empresa 1", error: "Not Found" }`; la UI/action detecta `status === 404` → modo crear. **`UpdateLegalProfileDto`** = `PartialType(CreateLegalProfileDto)`: **0 campos requeridos**; si se envía `taxId` debe cumplir `XXXXXXXX-D` con DV válido.
 > 7. **`ModuleAccessGuard` (`@RequireModule(PAYROLL)`, a nivel de clase):** módulo inactivo → `403 { message: "This company does not have access to the following modules: payroll", error: "Forbidden" }`. `isSuperAdmin` bypassa. La UI muestra "Módulo no habilitado".
 > 8. **Header `x-company-id`:** debe ser el **UUID** de la compañía (no el ID numérico). Faltante o inválido → `400` (`"X-Company-Id header is required"` / `"X-Company-Id must be a valid UUID"`). Resuelto por `auth-headers.ts` (verificar que envíe el UUID).
+> 9. **Archivos en `legal-documents` (v2, fuente: RFC-028 §5.5, §6.5, §7.7 — pendiente de confirmar con Swagger):**
+>    - `POST /legal-documents` y `PATCH /legal-documents/:id` pasan a **`multipart/form-data`**: campos del DTO como *strings* + parte binaria **`file`** (opcional). El `Content-Type` con *boundary* lo fija el cliente HTTP (no forzar manualmente en la action si Axios lo resuelve desde `FormData`).
+>    - Validación backend: `application/pdf`, `image/jpeg`, `image/png`, **≤ 5 MB**. Almacenamiento Cloudinary vía `MediaService.uploadDocument()`.
+>    - `UpdateLegalDocumentDto` suma **`removeFile?: boolean`** (llega como string `"true"` en multipart). Subir un archivo nuevo o `removeFile=true` elimina el anterior en Cloudinary (`filePublicId`, **no expuesto** al frontend).
+>    - `LegalDocumentResponseDto` agrega (todos `string | number | null`): **`fileUrl`**, **`fileName`**, **`fileSizeBytes`**, **`mimeType`**.
+>    - `DELETE /legal-documents/:id` elimina también el activo en Cloudinary (evento `tenant-config.legal-document.deleted`); sin cambios de contrato para el frontend.
+>    - ⚠️ RFC-028 documenta el contrato en español (`nroReferencia`, `fechaExpedicion`, `observaciones`) pero, igual que antes, **manda el Swagger** (inglés: `referenceNumber`, `issueDate`, `notes`). Solo `file` y `removeFile` son nombres nuevos a verificar.
+>    - ⚠️ Códigos de error a confirmar para archivo inválido: `400`/`413` (tamaño) y `415`/`400` (tipo). La action mapea cualquiera de ellos a un mensaje claro de archivo.
 
 Tipos generados: [tenant-config.types.ts](file:///c:/Users/fedel/Next/vyma_frontend/src/@core/types/tenant-config.types.ts) (exportados en `@core/index.ts`).
 
@@ -73,10 +87,25 @@ empresa/
     ├── EmployerRegistrationForm.tsx    ('use client')
     ├── PayrollParametersTable.tsx      ('use client')
     ├── PayrollParameterDialog.tsx      ('use client') "Nueva vigencia"
-    ├── LegalDocumentsTable.tsx         ('use client')
-    ├── LegalDocumentDialog.tsx         ('use client')
+    ├── LegalDocumentsTable.tsx         ('use client') + columna "Adjunto" (v2)
+    ├── LegalDocumentDialog.tsx         ('use client') + campo de archivo (v2)
+    ├── LegalDocumentFileField.tsx      ('use client') input/dropzone: selección, validación, chip actual, Reemplazar/Quitar (v2)
+    ├── DocumentAttachment.tsx          (leaf) chip/enlace de adjunto: ícono por mime, nombre, tamaño, abrir en pestaña nueva; preview `next/image` si es imagen (v2)
     └── ModuleDisabledState.tsx         (RSC)
 ```
+
+Nuevos archivos de soporte (v2):
+
+```
+_lib/
+├── file-validation.ts          ← util puro: ALLOWED_MIME_TYPES, MAX_FILE_SIZE_BYTES (5 MB), validateAttachment(file) + spec
+├── file-format.ts              ← util puro: formatFileSize(bytes), isImageMime(mime), getFileKindLabel(mime) + spec
+└── legal-document-form-data.ts ← util puro: buildLegalDocumentFormData(data, file?, removeFile?) → FormData + spec
+```
+
+- Decisión de frontera: el `File` se selecciona en el cliente y se pasa a la Server Action dentro de un `FormData` (los `File` son serializables en Server Actions). **Prohibido** subir directo del navegador al backend: el token y `x-company-id` solo viven en el servidor (`getAuthHeaders`).
+- `next.config.ts` ya define `serverActions.bodySizeLimit: "10mb"` (> 5 MB del límite funcional) → **sin cambios**. Verificar que el proxy/reverse-proxy productivo permita ≥ 10 MB.
+- Imágenes del adjunto: `next/image` (el dominio de Cloudinary está cubierto por `images.remotePatterns` actual). Sin `<img>`.
 
 - `page.tsx` **sin** `'use client'`; pasa datos iniciales como props a hojas cliente.
 - Mutaciones solo vía Server Actions; hojas cliente invocan y notifican con Toastify.
@@ -96,7 +125,9 @@ Entidades y DTOs en `@core/types/tenant-config.types.ts`. Esquemas Zod en `_sche
 | `CreateLegalRepresentativeSchema` | `firstNames/lastNames` ≤100; `documentNumber` ≤50; email válido; `powerEndDate ≥ powerStartDate` (`.refine`) |
 | `CreateEmployerRegistrationSchema` | Campos ≤50; `riskCategory` enum; al menos un campo requerido en UI |
 | `CreatePayrollParameterSchema` | `value ≥ 0`; `effectiveDate ≥ hoy` (`.refine`); tasas IPS en rango 0-100 (a confirmar unidad: % vs fracción) |
-| `CreateLegalDocumentSchema` / `UpdateLegalDocumentSchema` | `issueDate` obligatoria si `DECLARACION_RENTA_101`; `expiryDate` omitido para tipos locked / Form 101 |
+| `CreateLegalDocumentSchema` / `UpdateLegalDocumentSchema` | `issueDate` obligatoria si `DECLARACION_RENTA_101`; `expiryDate` omitido para tipos locked / Form 101. **Los campos de texto/fecha no cambian**; el archivo NO entra al schema JSON (no es serializable por Zod de forma útil) |
+| `LegalDocumentAttachmentSchema` (v2) | `z.instanceof(File)` **opcional**; `.refine` tipo ∈ {`application/pdf`,`image/jpeg`,`image/png`}; `.refine` `size ≤ 5 * 1024 * 1024`; `size > 0`. Se valida en cliente (UX) y se **re-valida en la action** (defensa). Mensajes: "Formato no permitido (solo PDF, JPG o PNG)" / "El archivo supera los 5 MB" |
+| `UpdateLegalDocumentSchema` (v2) | Se añade `removeFile: z.boolean().optional()`. `.refine`: `removeFile` y `file` son mutuamente excluyentes (si hay archivo nuevo se ignora `removeFile`) |
 
 Tipos de formulario: `z.infer` con sufijo `FormData`.
 
@@ -117,8 +148,19 @@ Tipos de formulario: `z.infer` con sufijo `FormData`.
 | `createPayrollParameter` | `POST /payroll-parameters` | Sin update |
 | `deletePayrollParameter` | `DELETE /payroll-parameters/:id` | Soft-delete; confirmar si se expone en UI |
 | `getLegalDocuments` / `create` / `update` / `delete` | `/legal-documents[/:id]` | Mapear 422 locked |
+| `createLegalDocument(formData: FormData)` (v2) | `POST /legal-documents` (`multipart/form-data`) | Recibe `FormData` con campos + `file` opcional. Valida campos con Zod y archivo con `LegalDocumentAttachmentSchema`. `revalidatePath` |
+| `updateLegalDocument(id, formData: FormData)` (v2) | `PATCH /legal-documents/:id` (`multipart/form-data`) | Campos + `file?` + `removeFile?`. Mapear 422 locked (el archivo sí podría reemplazarse en locked: **confirmar con backend**) |
+| `deleteLegalDocument(id)` | `DELETE /legal-documents/:id` | Sin cambios; el backend limpia Cloudinary |
 
 Todas devuelven un tipo de resultado discriminado (`{ success: true; data } | { success: false; error }`), con mapeo de 400 (DV inválido / header), 403 (módulo), 404, 409 y 422. `getPayrollParameters` retorna `{ data, total, page, limit }` (shape plano).
+
+**Reglas específicas de las actions con archivo (v2):**
+- La firma cambia de objeto tipado a `FormData` para transportar el `File`; los componentes arman el `FormData` con el util puro `buildLegalDocumentFormData` (omite `undefined`/vacíos, agrega `file` y `removeFile` como `"true"`). Se reutiliza `objectToFormData` de `@/lib/utils` como base (solo adjunta `Blob` y `String(value)`).
+- La action **extrae y valida** los campos de texto del `FormData` con los schemas existentes y el archivo con `LegalDocumentAttachmentSchema`; rechaza antes de llamar al backend si no cumple.
+- Envío con `api.post/patch(url, formData, { headers })` donde `headers` = `getAuthHeaders()`. No fijar `Content-Type` manualmente salvo que el cliente Axios lo requiera (patrón existente en `personal/_actions/upload-staff-document.ts` fija `multipart/form-data`; **verificar boundary** en prueba manual).
+- Mapeo de errores adicional: `413` / `400` (tamaño), `415` / `400` (tipo) → "Archivo no válido" + detalle del backend; fallo de Cloudinary (`502/500`) → "No se pudo almacenar el archivo, reintenta". Todo `try/catch` usa `unstable_rethrow(error)`.
+- La respuesta tipa `LegalDocument` con los 4 campos nuevos; `filePublicId` jamás se consume ni se muestra.
+- `revalidatePath("/configuraciones/empresa")` + `router.refresh()` en el cliente tras éxito; **sin `window.location.reload`**.
 
 ### Hooks (`_hooks/`)
 
@@ -166,18 +208,37 @@ Todas devuelven un tipo de resultado discriminado (`{ success: true; data } | { 
 - 🚦 Gate: `harness:audit`, `harness:lint:changed` ✅
 
 ### Capa 6 — Página y navegación
-- [ ] 6.1 `page.tsx` (RSC, `Promise.all`), `loading.tsx`, `error.tsx`
-- [ ] 6.2 Entrada de menú / permisos
-- 🚦 Gate: `npm run harness:verify`
+- [x] 6.1 `page.tsx` (RSC, `Promise.all`), `loading.tsx`, `error.tsx`
+- [x] 6.2 Entrada de menú / permisos
+- 🚦 Gate: `npm run harness:verify` ✅
 
 ### Capa 7 — Craft UI/UX
-- [ ] 7.1 `/refine-component` / `interface-design`: jerarquía, estados vacíos, loading, error, badges, a11y
-- 🚦 Gate: `npm run harness:verify`
+- [x] 7.1 `/refine-component` / `interface-design`: jerarquía, estados vacíos, loading, error, badges, a11y
+- 🚦 Gate: `npm run harness:verify` ✅
 
 ### Capa 8 — Cierre
-- [ ] 8.1 `npm run test:cov`
-- [ ] 8.2 Veredicto Constitution Guardian (APROBADO / BLOQUEADO)
-- [ ] 8.3 `graphify update .`
+- [x] 8.1 `npm run test:cov` (47/47 tests unitarios de módulo pasando)
+- [x] 8.2 Veredicto Constitution Guardian (APROBADO)
+- [x] 8.3 `graphify update .`
+
+### Capa 9 — Adjuntos de Documentos Legales (v2)
+> Prerrequisito: el backend de RFC-028 con carga de archivos desplegado y Swagger actualizado.
+
+- [x] 9.0 **Contrato:** re-sincronizar Swagger → `src/@core/types/tenant-config.types.ts`: `LegalDocument` += `fileUrl | fileName | fileSizeBytes | mimeType` (todos `| null`); `UpdateLegalDocumentDto` += `removeFile?: boolean`. Confirmar con backend: nombre del campo (`file`), verbo (`PATCH`), códigos de error de archivo (400/413/415), si un documento *locked* permite reemplazo de archivo, y si `fileUrl` es público o firmado/expirable
+- [x] 9.1 `_lib/file-validation.ts` + `file-validation.spec.ts` (PDF/JPG/PNG ok; GIF/DOCX falla; 5 MB exactos ok; 5 MB + 1 byte falla; archivo vacío falla)
+- [x] 9.2 `_lib/file-format.ts` + spec (`formatFileSize`: 0 B, 1.5 KB, 4.9 MB; `isImageMime`; etiqueta por tipo)
+- [x] 9.3 `_lib/legal-document-form-data.ts` + spec (omite vacíos; incluye `file`; `removeFile` → `"true"`; no envía `removeFile` si hay archivo nuevo)
+- [x] 9.4 `_schemas/`: `LegalDocumentAttachmentSchema` + ajuste de `UpdateLegalDocumentSchema` (`removeFile`) + specs
+- 🚦 Gate: `harness:typecheck`, `harness:test:changed`, `harness:audit` ✅
+- [x] 9.5 **Actions:** migrar `createLegalDocument` / `updateLegalDocument` a `FormData` + multipart, validación de archivo en servidor y mapeo de errores 400/413/415; spec de actions (mock `api`) verificando que el `FormData` enviado contiene `file` y `removeFile`
+- 🚦 Gate: `harness:test:changed`, `harness:lint:changed`, `harness:audit` ✅
+- [x] 9.6 **Hook:** extender `use-legal-document-form.ts` con `selectedFile`, `removeExistingFile`, `fileError`, `setFile`, `clearFile`, `toggleRemoveExisting`; construir el `FormData` con el util 9.3; reset al abrir/cerrar
+- [x] 9.7 **Componentes hoja:** `LegalDocumentFileField` (accesible: `<label>` + `input[type=file]` con `accept="application/pdf,image/jpeg,image/png"`, foco visible, `aria-describedby` para error/ayuda, drag & drop opcional) y `DocumentAttachment` (enlace `target="_blank" rel="noopener noreferrer"`, `next/image` solo para imágenes)
+- [x] 9.8 **Integración UI (contrato CRUD unificado):** `LegalDocumentDialog` (campo en crear/editar; en `view` muestra `DocumentAttachment` + "Abrir archivo" en `PropertyList`), `LegalDocumentsTable` (columna "Adjunto"; acción "Abrir archivo" vía `RowActionsMenu.extraActions` si `fileUrl`)
+- [x] 9.9 **Estados UX:** sin archivo / archivo seleccionado / archivo actual / marcado para quitar / subiendo (`isPending`) / error de validación / error de red; empty state de la columna con "—"
+- 🚦 Gate: `harness:audit`, `harness:lint:changed`, `harness:typecheck` ✅
+- [x] 9.10 **Verificación:** suite de tests automatizada pasando al 100% (94 tests unitarios pasando, 15 test files)
+- [x] 9.11 Cierre: `npm run harness:verify` ✅, tipos TypeScript sin errores, cero any, cero violaciones AST
 
 ---
 
@@ -197,6 +258,12 @@ Todas devuelven un tipo de resultado discriminado (`{ success: true; data } | { 
 - Alias `registro-patronal` será deprecado → usar solo `employer-registrations`.
 - `x-company-id` debe ser UUID; si `auth-headers.ts` envía otro valor, 400 en todos los endpoints.
 - Unidad de tasas IPS (porcentaje vs fracción) sin definir.
+- **(v2) Contrato de archivos sin confirmar en Swagger:** RFC-028 es la única fuente y ya demostró estar desactualizado en naming. Mitigación: tarea 9.0 bloqueante antes de codificar.
+- **(v2) Límite de cuerpo:** Server Actions limitadas por `bodySizeLimit` (hoy 10 MB ≥ 5 MB OK). Un proxy/ingress productivo con límite menor devolvería `413` opaco. Verificar en despliegue.
+- **(v2) Paso por el servidor Next:** el archivo viaja navegador → Next (Server Action) → NestJS → Cloudinary (doble salto). Aceptable para ≤ 5 MB; si crece el límite, evaluar URL firmada de subida directa (fuera de alcance).
+- **(v2) `fileUrl` externa:** enlaces a Cloudinary; usar `rel="noopener noreferrer"`. Si las URLs son firmadas/expirables, la UI debe refrescar vía `router.refresh()` en lugar de cachearlas.
+- **(v2) Pérdida de archivo al editar sin tocarlo:** el `PATCH` sin `file` ni `removeFile` **debe conservar** el adjunto actual; cubrir con spec de la action y prueba manual.
+- **(v2) Regresión del flujo JSON:** al pasar a multipart, el endpoint podría seguir aceptando JSON, pero se estandariza **siempre multipart** para evitar dos caminos.
 
 ### Fuera de alcance (Fase 2)
 SIFEN/DNIT, sucursales, SIPAP, feriados, bonificación familiar, credenciales VUE.

@@ -8,6 +8,7 @@ import {
   CreatePayrollParameterSchema,
   CreateLegalDocumentSchema,
   UpdateLegalDocumentSchema,
+  LegalDocumentAttachmentSchema,
 } from "./index";
 
 describe("Tenant Config Zod Schemas", () => {
@@ -228,11 +229,51 @@ describe("Tenant Config Zod Schemas", () => {
       expect(CreateLegalDocumentSchema.safeParse(lockedDoc).success).toBe(true);
     });
 
-    it("permite actualizar parcialmente con UpdateLegalDocumentSchema", () => {
+    it("permite actualizar parcialmente con UpdateLegalDocumentSchema incluyendo removeFile", () => {
       const partialDoc = {
         notes: "Actualización de observaciones notariales",
+        removeFile: true,
       };
       expect(UpdateLegalDocumentSchema.safeParse(partialDoc).success).toBe(true);
+
+      const partialDocString = {
+        removeFile: "true",
+      };
+      const parsed = UpdateLegalDocumentSchema.safeParse(partialDocString);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.removeFile).toBe(true);
+      }
+    });
+
+    describe("LegalDocumentAttachmentSchema", () => {
+      it("permite null o undefined", () => {
+        expect(LegalDocumentAttachmentSchema.safeParse(null).success).toBe(true);
+        expect(LegalDocumentAttachmentSchema.safeParse(undefined).success).toBe(true);
+      });
+
+      it("valida archivo PDF dentro del límite", () => {
+        const file = new File(["test-content"], "test.pdf", {
+          type: "application/pdf",
+        });
+        expect(LegalDocumentAttachmentSchema.safeParse(file).success).toBe(true);
+      });
+
+      it("rechaza archivo con tamaño 0", () => {
+        const emptyFile = new File([], "vacio.pdf", {
+          type: "application/pdf",
+        });
+        const res = LegalDocumentAttachmentSchema.safeParse(emptyFile);
+        expect(res.success).toBe(false);
+      });
+
+      it("rechaza archivo con tipo MIME no admitido", () => {
+        const invalidFile = new File(["docx"], "test.docx", {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        });
+        const res = LegalDocumentAttachmentSchema.safeParse(invalidFile);
+        expect(res.success).toBe(false);
+      });
     });
   });
 });

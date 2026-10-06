@@ -31,6 +31,12 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 170 74% 38%;
+    --success: 142 72% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
     --chart-1: 170 74% 45%;
     --chart-2: 199 89% 60%;
     --chart-3: 239 84% 67%;
@@ -70,6 +76,12 @@
     --border: 215 28% 17%;
     --input: 215 28% 17%;
     --ring: 170 74% 50%;
+    --success: 142 70% 45%;
+    --success-foreground: 222 47% 6%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+    --info: 199 89% 48%;
+    --info-foreground: 222 47% 6%;
     --chart-1: 170 74% 50%;
     --chart-2: 199 89% 60%;
     --chart-3: 239 84% 67%;

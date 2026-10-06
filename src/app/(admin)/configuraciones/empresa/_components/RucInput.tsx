@@ -4,7 +4,7 @@ import React, { useId } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRucInput } from "../_hooks/use-ruc-input";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 interface RucInputProps {
   value?: string;
@@ -14,6 +14,7 @@ interface RucInputProps {
   label?: string;
   required?: boolean;
   placeholder?: string;
+  isLoading?: boolean;
 }
 
 export const RucInput: React.FC<RucInputProps> = ({
@@ -24,6 +25,7 @@ export const RucInput: React.FC<RucInputProps> = ({
   label = "RUC / Identificación Tributaria",
   required = true,
   placeholder = "80000013-7",
+  isLoading = false,
 }) => {
   const inputId = useId();
   const { isValid, isSuggested, suggestedFormatted, errorMessage, applySuggested } =
@@ -51,8 +53,14 @@ export const RucInput: React.FC<RucInputProps> = ({
           }`}
         />
         <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-          {isValid && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
-          {errorMessage && <AlertCircle className="w-4 h-4 text-destructive" />}
+          {isLoading ? (
+            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+          ) : (
+            <>
+              {isValid && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+              {errorMessage && <AlertCircle className="w-4 h-4 text-destructive" />}
+            </>
+          )}
         </div>
       </div>
 

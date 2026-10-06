@@ -1,10 +1,47 @@
 import { z } from "zod";
+import {
+  ALLOWED_MIME_TYPES,
+  type AllowedMimeType,
+  MAX_FILE_SIZE_BYTES,
+} from "../_lib/file-validation";
 
 const DOCUMENT_TYPES = [
   "CEDULA_TRIBUTARIA",
   "CONSTANCIA_SET",
   "DECLARACION_RENTA_101",
 ] as const;
+
+/**
+ * Esquema de validación para el archivo adjunto de un documento legal.
+ */
+export const LegalDocumentAttachmentSchema = z
+  .custom<File | Blob | null | undefined>((val) => {
+    if (val === null || val === undefined) return true;
+    return typeof Blob !== "undefined" && val instanceof Blob;
+  }, "Archivo inválido")
+  .optional()
+  .nullable()
+  .refine(
+    (file) => {
+      if (!file) return true;
+      return file.size > 0;
+    },
+    { message: "El archivo está vacío" }
+  )
+  .refine(
+    (file) => {
+      if (!file) return true;
+      return file.size <= MAX_FILE_SIZE_BYTES;
+    },
+    { message: "El archivo supera los 5 MB" }
+  )
+  .refine(
+    (file) => {
+      if (!file) return true;
+      return ALLOWED_MIME_TYPES.includes(file.type as AllowedMimeType);
+    },
+    { message: "Formato no permitido (solo PDF, JPG o PNG)" }
+  );
 
 /**
  * Esquema de validación para registrar un Documento Legal del Tenant.
@@ -106,6 +143,9 @@ export const UpdateLegalDocumentSchema = z
       .optional()
       .or(z.literal(""))
       .transform((val) => (val ? val : undefined)),
+    removeFile: z
+      .union([z.boolean(), z.string().transform((v) => v === "true")])
+      .optional(),
   })
   .refine(
     (data) => {
@@ -130,3 +170,4 @@ export type CreateLegalDocumentFormData = z.infer<
 export type UpdateLegalDocumentFormData = z.infer<
   typeof UpdateLegalDocumentSchema
 >;
+

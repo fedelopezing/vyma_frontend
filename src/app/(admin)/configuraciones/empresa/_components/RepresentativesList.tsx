@@ -1,15 +1,7 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
 import {
   Table,
   TableHeader,
@@ -18,23 +10,20 @@ import {
   TableBody,
   TableCell,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { RepresentativeDrawer } from "./RepresentativeDrawer";
-import { deleteRepresentative } from "../_actions";
+  SectionCard,
+  StatusBadge,
+  EntityEmptyState,
+  RowActionsMenu,
+  ConfirmDeleteDialog,
+} from "./shared";
+import { RepresentativeDialog } from "./RepresentativeDialog";
+import { useDeleteAction } from "../_hooks/use-delete-action";
+import { getRepresentatives, deleteRepresentative } from "../_actions";
 import type { LegalRepresentative } from "@/@core";
 import { formatDate } from "@/lib/utils";
-import { Plus, Users, Edit2, Trash2, Loader2, UserCheck, AlertTriangle } from "lucide-react";
+import { Plus, Users, UserCheck } from "lucide-react";
 
 interface RepresentativesListProps {
   initialRepresentatives: LegalRepresentative[];
@@ -46,197 +35,183 @@ export const RepresentativesList: React.FC<RepresentativesListProps> = ({
   const [representatives, setRepresentatives] = useState<LegalRepresentative[]>(
     initialRepresentatives,
   );
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [prevInitialReps, setPrevInitialReps] = useState(initialRepresentatives);
+
+  if (initialRepresentatives !== prevInitialReps) {
+    setPrevInitialReps(initialRepresentatives);
+    setRepresentatives(initialRepresentatives);
+  }
+
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedRep, setSelectedRep] = useState<LegalRepresentative | null>(null);
-  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
-  const [isDeleting, startDeleteTransition] = useTransition();
+  const [dialogMode, setDialogMode] = useState<"view" | "edit" | "create">("create");
 
   const router = useRouter();
 
+  const handleModalSuccess = async () => {
+    router.refresh();
+    const res = await getRepresentatives();
+    if (res.success && res.data) {
+      setRepresentatives(res.data);
+    }
+  };
+
+  const {
+    isDialogOpen: isDeleteDialogOpen,
+    isPending: isDeleting,
+    requestDelete,
+    cancelDelete,
+    confirmDelete,
+  } = useDeleteAction({
+    action: deleteRepresentative,
+    successMessage: "Representante legal eliminado exitosamente",
+    onDeleted: (deletedId) => {
+      setRepresentatives((prev) => prev.filter((r) => r.id !== deletedId));
+      router.refresh();
+    },
+  });
+
   const handleOpenCreate = () => {
     setSelectedRep(null);
-    setDrawerOpen(true);
+    setDialogMode("create");
+    setDialogOpen(true);
+  };
+
+  const handleOpenView = (rep: LegalRepresentative) => {
+    setSelectedRep(rep);
+    setDialogMode("view");
+    setDialogOpen(true);
   };
 
   const handleOpenEdit = (rep: LegalRepresentative) => {
     setSelectedRep(rep);
-    setDrawerOpen(true);
-  };
-
-  const confirmDelete = () => {
-    if (!deleteTargetId) return;
-
-    startDeleteTransition(async () => {
-      const res = await deleteRepresentative(deleteTargetId);
-      if (res.success) {
-        toast.success("Representante legal eliminado");
-        setRepresentatives((prev) => prev.filter((r) => r.id !== deleteTargetId));
-        setDeleteTargetId(null);
-      } else {
-        toast.error(res.error);
-      }
-    });
+    setDialogMode("edit");
+    setDialogOpen(true);
   };
 
   return (
     <>
-      <Card className="border border-border/80 shadow-xs">
-        <CardHeader className="border-b border-border/40 pb-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-md bg-primary/10 text-primary">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <CardTitle className="text-lg font-semibold">
-                  Representantes Legales y Apoderados
-                </CardTitle>
-                <CardDescription className="text-sm text-muted-foreground">
-                  Personas físicas o jurídicas facultadas legalmente ante entidades fiscales y bancarias.
-                </CardDescription>
-              </div>
-            </div>
-            <Button onClick={handleOpenCreate} className="gap-2">
-              <Plus className="w-4 h-4" />
-              <span>Nuevo Representante</span>
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="p-0">
-          {representatives.length === 0 ? (
-            <div className="py-12 px-4 text-center">
-              <div className="w-12 h-12 rounded-full bg-muted/60 flex items-center justify-center mx-auto mb-3 text-muted-foreground">
-                <Users className="w-6 h-6" />
-              </div>
-              <h4 className="text-sm font-semibold mb-1">Sin representantes asignados</h4>
-              <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-4">
-                No hay apoderados o firmantes registrados para esta empresa. Agregue el primer representante legal.
-              </p>
+      <SectionCard
+        icon={<Users className="w-5 h-5" />}
+        title="Representantes Legales y Apoderados"
+        description="Personas físicas o jurídicas facultadas legalmente ante entidades fiscales y bancarias."
+        padded={false}
+        action={
+          <Button onClick={handleOpenCreate} className="gap-2">
+            <Plus className="w-4 h-4" />
+            <span>Nuevo Representante</span>
+          </Button>
+        }
+      >
+        {representatives.length === 0 ? (
+          <EntityEmptyState
+            icon={<Users className="w-6 h-6" />}
+            title="Sin representantes asignados"
+            description="No hay apoderados o firmantes registrados para esta empresa. Registre el primer representante legal para validar la personería."
+            action={
               <Button onClick={handleOpenCreate} variant="outline" size="sm" className="gap-2">
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar Representante</span>
               </Button>
-            </div>
-          ) : (
+            }
+          />
+        ) : (
+          <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead>Nombre y Apellido</TableHead>
-                  <TableHead>Identificación</TableHead>
-                  <TableHead>Contacto</TableHead>
-                  <TableHead>Inicio Poder</TableHead>
-                  <TableHead>Fin Poder</TableHead>
-                  <TableHead>Estado</TableHead>
-                  <TableHead className="text-right">Acciones</TableHead>
+                <TableRow className="hover:bg-transparent border-b border-border/40">
+                  <TableHead className="font-semibold">Nombre y Apellido</TableHead>
+                  <TableHead className="font-semibold">Identificación</TableHead>
+                  <TableHead className="font-semibold">Contacto</TableHead>
+                  <TableHead className="font-semibold">Inicio Poder</TableHead>
+                  <TableHead className="font-semibold">Fin Poder</TableHead>
+                  <TableHead className="font-semibold">Estado</TableHead>
+                  <TableHead className="text-right font-semibold">Acciones</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {representatives.map((rep) => (
-                  <TableRow key={rep.id}>
+                  <TableRow
+                    key={rep.id}
+                    onClick={() => handleOpenView(rep)}
+                    className="cursor-pointer hover:bg-muted/30 transition-colors border-b border-border/40"
+                  >
                     <TableCell className="font-medium">
-                      <div className="flex items-center gap-2">
-                        <UserCheck className="w-4 h-4 text-muted-foreground" />
-                        <span>
-                          {rep.firstNames} {rep.lastNames}
-                        </span>
+                      <div className="flex items-center gap-2.5">
+                        <div className="p-1 rounded bg-muted/60 text-muted-foreground shrink-0">
+                          <UserCheck className="w-3.5 h-3.5" />
+                        </div>
+                        <div>
+                          <div className="font-semibold text-foreground">
+                            {rep.firstNames} {rep.lastNames}
+                          </div>
+                          {rep.profession && (
+                            <div className="text-xs text-muted-foreground">{rep.profession}</div>
+                          )}
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <span className="text-xs font-mono bg-muted/50 px-2 py-0.5 rounded-sm">
+                      <span className="text-xs font-mono bg-muted/50 px-2 py-0.5 rounded border border-border/40">
                         {rep.documentType} {rep.documentNumber}
                       </span>
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">
-                      <div>{rep.email || "-"}</div>
+                      <div className="truncate max-w-44">{rep.email || "—"}</div>
                       <div>{rep.phone || ""}</div>
                     </TableCell>
-                    <TableCell className="text-xs">{formatDate(rep.powerStartDate)}</TableCell>
-                    <TableCell className="text-xs">
+                    <TableCell className="text-xs font-mono tabular-nums">
+                      {formatDate(rep.powerStartDate)}
+                    </TableCell>
+                    <TableCell className="text-xs font-mono tabular-nums">
                       {rep.powerEndDate ? formatDate(rep.powerEndDate) : "Indefinido"}
                     </TableCell>
                     <TableCell>
-                      {rep.isVigente ? (
-                        <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 bg-emerald-500/10">
-                          Vigente
-                        </Badge>
-                      ) : (
-                        <Badge variant="outline" className="border-amber-500/30 text-amber-600 bg-amber-500/10 flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3" />
-                          <span>Poder vencido</span>
-                        </Badge>
-                      )}
+                      <StatusBadge
+                        status={rep.isVigente ? "active" : "expired"}
+                        label={rep.isVigente ? "Vigente" : "Poder vencido"}
+                        showDot
+                      />
                     </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-foreground"
-                          onClick={() => handleOpenEdit(rep)}
-                          title="Editar"
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                          onClick={() => setDeleteTargetId(rep.id)}
-                          title="Eliminar"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
+                    <TableCell
+                      className="text-right"
+                      onClick={(e) => e.stopPropagation()}
+                      onPointerDown={(e) => e.stopPropagation()}
+                    >
+                      <RowActionsMenu
+                        onView={() => handleOpenView(rep)}
+                        onEdit={() => handleOpenEdit(rep)}
+                        onDelete={() => requestDelete(rep.id)}
+                        ariaLabel={`Acciones para ${rep.firstNames} ${rep.lastNames}`}
+                      />
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          )}
-        </CardContent>
-      </Card>
+          </div>
+        )}
+      </SectionCard>
 
-      {/* Drawer para Crear / Editar */}
-      <RepresentativeDrawer
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
+      {/* Modal para Ver / Crear / Editar */}
+      <RepresentativeDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
         representative={selectedRep}
-        onSuccess={() => {
-          router.refresh();
-        }}
+        mode={dialogMode}
+        onModeChange={setDialogMode}
+        onSuccess={handleModalSuccess}
       />
 
       {/* Diálogo de Confirmación de Borrado */}
-      <AlertDialog
-        open={Boolean(deleteTargetId)}
-        onOpenChange={(open) => !open && setDeleteTargetId(null)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>¿Eliminar representante legal?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Esta acción revocará la ficha del representante legal en el sistema. Los registros históricos o firmas previas no se verán afectados.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={confirmDelete}
-              disabled={isDeleting}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 gap-2"
-            >
-              {isDeleting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Eliminando...</span>
-                </>
-              ) : (
-                "Eliminar"
-              )}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDeleteDialog
+        open={isDeleteDialogOpen}
+        onOpenChange={(open) => !open && cancelDelete()}
+        title="¿Eliminar representante legal?"
+        description="Esta acción revocará la ficha del representante legal en el sistema. Los registros históricos o firmas previas no se verán afectados."
+        isPending={isDeleting}
+        onConfirm={confirmDelete}
+      />
     </>
   );
 };

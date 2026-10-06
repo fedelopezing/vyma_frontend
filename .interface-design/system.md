@@ -55,3 +55,29 @@ Todo componente interactivo debe proveer:
 ### Tablas de Datos
 - Encabezados: `text-xs font-semibold text-muted-foreground uppercase tracking-wider bg-muted/40 py-3 px-4`
 - Filas: `hover:bg-muted/30 transition-colors border-b border-border/40`
+
+### Cabecera Unificada de Sección (`SectionCard`)
+- Clases: `border border-border/80 shadow-xs rounded-xl` con header `border-b border-border/40 pb-4`.
+- Uso: Encabezado idéntico en las 5 tabs del módulo con icono de 40px en `p-2.5 rounded-lg bg-primary/10 text-primary`, título `text-lg font-semibold tracking-tight` y descripción `text-sm text-muted-foreground`.
+
+### Ficha de Expediente (`PropertyList` y `PropertyItem`)
+- Clases: Grid `dl` responsive (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5`).
+- Etiquetas: `text-[11px] font-medium uppercase tracking-wider text-muted-foreground`.
+- Valores: `text-sm font-semibold text-foreground` (con `font-mono tabular-nums` para RUC, identificadores y fechas). Botón copiar accesible con hit-area extendida y toast de confirmación.
+
+### Insignia de Estado Semántica (`StatusBadge`)
+- Variantes: `active` (`success`), `upcoming` (`info`), `expiring` (`warning`), `expired` (`destructive`), `neutral` (`muted`).
+- Clases: `rounded-full px-2.5 py-0.5 text-xs font-medium border` sin colores crudos arbitrarios.
+
+### Diálogo Centrado Unificado (`EntityDialog`)
+- Clases: `max-w-[95vw] sm:max-w-lg` o `sm:max-w-xl` centrado, con header estructurado e icono, scroll interior en body (`max-h-[78vh]`) y soporte para modos `create`, `edit` y `view`.
+
+### Menú de Acciones de Fila y Confirmación de Baja (`RowActionsMenu` & `ConfirmDeleteDialog`)
+- `RowActionsMenu`: Botón de 32×32 con icono `MoreHorizontal` desplegando opciones "Ver detalles", "Editar" y "Eliminar" (en `text-destructive`).
+- `ConfirmDeleteDialog`: `AlertDialog` compartido con `useTransition` y loader para feedback determinista.
+
+### Campos Monetarios y Numéricos con Separador de Miles
+- Clases: `<Input type="text" inputMode="numeric" className="font-mono text-left" />`
+- Comportamiento: Formateo con separador de miles con punto (`.`), e.g., `2.798.309`, mediante `formatNumberWithDots()` de `@/lib`.
+- Prohibición: Nunca usar `<input type="number">` para monedas/precios en guaraníes para evitar prefijos como `020000` y falta de legibilidad.
+

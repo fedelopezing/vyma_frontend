@@ -3,12 +3,13 @@
 import React, { useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { LegalProfileForm } from "./LegalProfileForm";
+import { LegalProfileCard } from "./LegalProfileCard";
 import { RepresentativesList } from "./RepresentativesList";
-import { EmployerRegistrationForm } from "./EmployerRegistrationForm";
+import { EmployerRegistrationCard } from "./EmployerRegistrationCard";
 import { PayrollParametersTable } from "./PayrollParametersTable";
 import { LegalDocumentsTable } from "./LegalDocumentsTable";
 import { ExpiryAlertBanner } from "./ExpiryAlertBanner";
+import { getDocumentExpiryInfo } from "../_lib/document-expiry";
 import type { EmpresaModuleInitialData, EmpresaTab } from "../_types";
 import {
   Building2,
@@ -37,16 +38,21 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
     });
   };
 
+  const hasExpiringOrExpiredDocs = initialData.legalDocuments.some((doc) => {
+    const info = getDocumentExpiryInfo(doc.expiryDate, { isLocked: doc.isExpiryLocked });
+    return info.status === "vencido" || info.status === "por_vencer";
+  });
+
   return (
     <div className="space-y-6">
       {/* Banner de alerta de vencimiento en documentos */}
       <ExpiryAlertBanner documents={initialData.legalDocuments} />
 
       <Tabs value={currentTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full h-auto p-1 bg-muted/60 border border-border/50 rounded-lg">
+        <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full h-auto p-1.5 bg-muted/50 border border-border/60 rounded-xl gap-1">
           <TabsTrigger
             value="perfil"
-            className="flex items-center gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
           >
             <Building2 className="w-4 h-4 shrink-0" />
             <span>Perfil Legal</span>
@@ -54,12 +60,12 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
 
           <TabsTrigger
             value="representantes"
-            className="flex items-center gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
           >
             <Users className="w-4 h-4 shrink-0" />
             <span>Representantes</span>
             {initialData.representatives.length > 0 && (
-              <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground font-semibold">
+              <span className="ml-0.5 text-[10px] px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground font-semibold font-mono tabular-nums">
                 {initialData.representatives.length}
               </span>
             )}
@@ -67,7 +73,7 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
 
           <TabsTrigger
             value="registro"
-            className="flex items-center gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
           >
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>Reg. Patronal</span>
@@ -75,7 +81,7 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
 
           <TabsTrigger
             value="parametros"
-            className="flex items-center gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
           >
             <Sliders className="w-4 h-4 shrink-0" />
             <span>Parámetros</span>
@@ -83,21 +89,27 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
 
           <TabsTrigger
             value="documentos"
-            className="flex items-center gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs sm:text-sm font-medium transition-all relative"
           >
             <FileText className="w-4 h-4 shrink-0" />
             <span>Documentos</span>
             {initialData.legalDocuments.length > 0 && (
-              <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground font-semibold">
+              <span className="ml-0.5 text-[10px] px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground font-semibold font-mono tabular-nums">
                 {initialData.legalDocuments.length}
               </span>
+            )}
+            {hasExpiringOrExpiredDocs && (
+              <span
+                className="w-2 h-2 rounded-full bg-warning ring-2 ring-background absolute top-1.5 right-1.5"
+                title="Atención: Documentos próximos a vencer o vencidos"
+              />
             )}
           </TabsTrigger>
         </TabsList>
 
         <div className="mt-6">
           <TabsContent value="perfil" className="focus-visible:outline-none focus-visible:ring-0">
-            <LegalProfileForm initialProfile={initialData.legalProfile} />
+            <LegalProfileCard initialProfile={initialData.legalProfile} />
           </TabsContent>
 
           <TabsContent value="representantes" className="focus-visible:outline-none focus-visible:ring-0">
@@ -105,7 +117,7 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
           </TabsContent>
 
           <TabsContent value="registro" className="focus-visible:outline-none focus-visible:ring-0">
-            <EmployerRegistrationForm initialRegistration={initialData.employerRegistration} />
+            <EmployerRegistrationCard initialRegistration={initialData.employerRegistration} />
           </TabsContent>
 
           <TabsContent value="parametros" className="focus-visible:outline-none focus-visible:ring-0">

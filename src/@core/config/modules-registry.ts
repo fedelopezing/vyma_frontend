@@ -25,6 +25,7 @@ export enum CompanyModule {
   SERVICES = "SERVICES",
   STAFF = "STAFF",
   CLIENTS = "CLIENTS",
+  PAYROLL = "PAYROLL",
 }
 
 /**
@@ -116,6 +117,7 @@ export const MODULE_NAV_REGISTRY: Record<string, MenuItemType> = {
     items: [
       { title: "Servicios", url: "/configuraciones/servicios" },
       { title: "Puestos / Cargos", url: "/configuraciones/puestos" },
+      { title: "Datos de la Empresa", url: "/configuraciones/empresa" },
     ],
   },
   [CompanyModule.STAFF]: {

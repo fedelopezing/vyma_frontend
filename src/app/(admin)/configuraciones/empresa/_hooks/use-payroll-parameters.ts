@@ -13,6 +13,13 @@ export function usePayrollParameters(
   filters?: PayrollParameterFilters,
   initialData?: PaginatedPayrollParametersResponse,
 ) {
+  const hasFilters = Boolean(
+    filters?.parameterType ||
+      filters?.dateFrom ||
+      filters?.dateTo ||
+      (filters?.page && filters.page > 1)
+  );
+
   return useQuery<PaginatedPayrollParametersResponse>({
     queryKey: ["payroll-parameters", filters],
     queryFn: async () => {
@@ -23,10 +30,7 @@ export function usePayrollParameters(
       return result.data;
     },
     placeholderData: keepPreviousData,
-    initialData:
-      initialData && (!filters?.page || filters.page === 1)
-        ? initialData
-        : undefined,
+    initialData: initialData && !hasFilters ? initialData : undefined,
     staleTime: 30_000,
   });
 }

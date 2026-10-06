@@ -190,6 +190,10 @@ export interface LegalDocument {
   expiryDate: string; // "9999-12-31" para locked
   isExpiryLocked: boolean;
   notes: string | null;
+  fileUrl: string | null;
+  fileName: string | null;
+  fileSizeBytes: number | null;
+  mimeType: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -200,6 +204,7 @@ export interface CreateLegalDocumentDto {
   issueDate?: string; // obligatoria para DECLARACION_RENTA_101
   expiryDate?: string; // ignorada/rechazada si locked o Form 101
   notes?: string;
+  file?: File | Blob;
 }
 
 /** PATCH /tenant-config/legal-documents/:id */
@@ -208,4 +213,6 @@ export interface UpdateLegalDocumentDto {
   issueDate?: string;
   expiryDate?: string; // 422 si isExpiryLocked
   notes?: string;
+  file?: File | Blob;
+  removeFile?: boolean;
 }
