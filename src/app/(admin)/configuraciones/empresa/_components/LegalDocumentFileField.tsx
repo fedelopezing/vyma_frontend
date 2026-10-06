@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useRef } from "react";
-import { UploadCloud, X, RefreshCw, FileText, Image as ImageIcon, Trash2, Undo } from "lucide-react";
+import {
+  UploadCloud,
+  X,
+  RefreshCw,
+  FileText,
+  Image as ImageIcon,
+  Trash2,
+  Undo,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { DocumentAttachment } from "./DocumentAttachment";
@@ -66,7 +74,8 @@ export function LegalDocumentFileField({
   return (
     <div className="space-y-2">
       <Label htmlFor={id} className="text-sm font-medium">
-        Archivo de respaldo <span className="text-muted-foreground text-xs font-normal">(opcional)</span>
+        Archivo de respaldo{" "}
+        <span className="text-muted-foreground text-xs font-normal">(opcional)</span>
       </Label>
 
       {/* Input de archivo oculto pero accesible */}

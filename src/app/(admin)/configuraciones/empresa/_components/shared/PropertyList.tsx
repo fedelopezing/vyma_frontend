@@ -54,7 +54,7 @@ export const PropertyItem: React.FC<PropertyItemProps> = ({
             mono && "font-mono tabular-nums",
             value === undefined || value === null || value === ""
               ? "text-muted-foreground/60 font-normal"
-              : ""
+              : "",
           )}
         >
           {displayValue}
@@ -86,11 +86,7 @@ export interface PropertyListProps {
   columns?: 1 | 2 | 3 | 4;
 }
 
-export const PropertyList: React.FC<PropertyListProps> = ({
-  children,
-  className,
-  columns = 3,
-}) => {
+export const PropertyList: React.FC<PropertyListProps> = ({ children, className, columns = 3 }) => {
   const colsClass = {
     1: "grid-cols-1",
     2: "grid-cols-1 sm:grid-cols-2",
@@ -98,9 +94,5 @@ export const PropertyList: React.FC<PropertyListProps> = ({
     4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
   }[columns];
 
-  return (
-    <dl className={cn("grid gap-x-8 gap-y-5", colsClass, className)}>
-      {children}
-    </dl>
-  );
+  return <dl className={cn("grid gap-x-8 gap-y-5", colsClass, className)}>{children}</dl>;
 };

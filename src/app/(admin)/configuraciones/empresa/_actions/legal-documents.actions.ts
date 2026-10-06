@@ -68,9 +68,7 @@ export async function createLegalDocument(
     return {
       success: false,
       statusCode: 422,
-      error:
-        fileValidation.error.errors[0]?.message ||
-        "El archivo adjunto no es válido",
+      error: fileValidation.error.errors[0]?.message || "El archivo adjunto no es válido",
     };
   }
 
@@ -78,16 +76,12 @@ export async function createLegalDocument(
     const headers = await getAuthHeaders();
     const payload = buildLegalDocumentFormData(validation.data, { file });
 
-    const res = await api.post<LegalDocument>(
-      "/tenant-config/legal-documents",
-      payload,
-      {
-        headers: {
-          ...headers,
-          "Content-Type": "multipart/form-data",
-        },
+    const res = await api.post<LegalDocument>("/tenant-config/legal-documents", payload, {
+      headers: {
+        ...headers,
+        "Content-Type": "multipart/form-data",
       },
-    );
+    });
     revalidatePath(MODULE_PATH);
     return { success: true, data: res.data };
   } catch (error) {
@@ -140,9 +134,7 @@ export async function updateLegalDocument(
     return {
       success: false,
       statusCode: 422,
-      error:
-        fileValidation.error.errors[0]?.message ||
-        "El archivo adjunto no es válido",
+      error: fileValidation.error.errors[0]?.message || "El archivo adjunto no es válido",
     };
   }
 
@@ -153,16 +145,12 @@ export async function updateLegalDocument(
       removeFile: validation.data.removeFile,
     });
 
-    const res = await api.patch<LegalDocument>(
-      `/tenant-config/legal-documents/${id}`,
-      payload,
-      {
-        headers: {
-          ...headers,
-          "Content-Type": "multipart/form-data",
-        },
+    const res = await api.patch<LegalDocument>(`/tenant-config/legal-documents/${id}`, payload, {
+      headers: {
+        ...headers,
+        "Content-Type": "multipart/form-data",
       },
-    );
+    });
     revalidatePath(MODULE_PATH);
     return { success: true, data: res.data };
   } catch (error) {
@@ -173,9 +161,7 @@ export async function updateLegalDocument(
 /**
  * Elimina un Documento Legal por ID.
  */
-export async function deleteLegalDocument(
-  id: string,
-): Promise<ActionResult<void>> {
+export async function deleteLegalDocument(id: string): Promise<ActionResult<void>> {
   try {
     const headers = await getAuthHeaders();
     await api.delete(`/tenant-config/legal-documents/${id}`, { headers });

@@ -84,20 +84,20 @@ export const EmployerRegistrationForm: React.FC<EmployerRegistrationFormProps> =
             name="riskCategory"
             control={control}
             render={({ field }) => (
-              <Select
-                onValueChange={field.onChange}
-                value={field.value || ""}
-                disabled={isPending}
-              >
+              <Select onValueChange={field.onChange} value={field.value || ""} disabled={isPending}>
                 <SelectTrigger id="riskCategory" className="w-full">
                   <SelectValue placeholder="Seleccione categoría de riesgo" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="MINIMO">Mínimo (Oficina / Servicios administrativos)</SelectItem>
+                  <SelectItem value="MINIMO">
+                    Mínimo (Oficina / Servicios administrativos)
+                  </SelectItem>
                   <SelectItem value="BAJO">Bajo</SelectItem>
                   <SelectItem value="MEDIO">Medio (Comercio / Logística liviana)</SelectItem>
                   <SelectItem value="ALTO">Alto</SelectItem>
-                  <SelectItem value="MUY_ALTO">Muy Alto (Construcción / Industria pesada)</SelectItem>
+                  <SelectItem value="MUY_ALTO">
+                    Muy Alto (Construcción / Industria pesada)
+                  </SelectItem>
                 </SelectContent>
               </Select>
             )}
@@ -110,12 +110,7 @@ export const EmployerRegistrationForm: React.FC<EmployerRegistrationFormProps> =
 
       <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/40">
         {onCancel && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={isPending}
-          >
+          <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
             Cancelar
           </Button>
         )}

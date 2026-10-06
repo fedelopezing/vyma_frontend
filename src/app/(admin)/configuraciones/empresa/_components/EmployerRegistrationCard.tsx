@@ -13,10 +13,7 @@ import {
   EntityDialog,
 } from "./shared";
 import { EmployerRegistrationForm } from "./EmployerRegistrationForm";
-import {
-  formatRiskCategory,
-  RISK_CATEGORY_BADGE_VARIANTS,
-} from "../_lib/employer-formatters";
+import { formatRiskCategory, RISK_CATEGORY_BADGE_VARIANTS } from "../_lib/employer-formatters";
 import type { EmployerRegistration } from "../_types";
 
 export interface EmployerRegistrationCardProps {
@@ -80,9 +77,7 @@ export const EmployerRegistrationCard: React.FC<EmployerRegistrationCardProps> =
   }
 
   const riskCategory = initialRegistration?.riskCategory;
-  const riskBadgeVariant = riskCategory
-    ? RISK_CATEGORY_BADGE_VARIANTS[riskCategory]
-    : "neutral";
+  const riskBadgeVariant = riskCategory ? RISK_CATEGORY_BADGE_VARIANTS[riskCategory] : "neutral";
 
   return (
     <>
@@ -121,11 +116,7 @@ export const EmployerRegistrationCard: React.FC<EmployerRegistrationCardProps> =
               value={formatRiskCategory(riskCategory)}
               badge={
                 riskCategory ? (
-                  <StatusBadge
-                    status={riskBadgeVariant}
-                    label={riskCategory}
-                    showDot
-                  />
+                  <StatusBadge status={riskBadgeVariant} label={riskCategory} showDot />
                 ) : null
               }
             />

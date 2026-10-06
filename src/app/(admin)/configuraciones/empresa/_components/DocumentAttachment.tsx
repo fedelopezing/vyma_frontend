@@ -49,13 +49,7 @@ export function DocumentAttachment({
     >
       {showThumbnail && isImg ? (
         <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded border border-border/80 bg-muted">
-          <Image
-            src={fileUrl}
-            alt={displayName}
-            fill
-            sizes="32px"
-            className="object-cover"
-          />
+          <Image src={fileUrl} alt={displayName} fill sizes="32px" className="object-cover" />
         </div>
       ) : isImg ? (
         <ImageIcon className="h-4 w-4 shrink-0 text-blue-500" aria-hidden="true" />
@@ -66,9 +60,7 @@ export function DocumentAttachment({
       )}
 
       <div className="flex flex-col min-w-0 text-left">
-        <span className="truncate font-medium max-w-40 sm:max-w-56">
-          {displayName}
-        </span>
+        <span className="truncate font-medium max-w-40 sm:max-w-56">{displayName}</span>
         <span className="text-[10px] text-muted-foreground">
           {kindLabel} • {sizeLabel}
         </span>

@@ -24,7 +24,7 @@ describe("DocumentAttachment", () => {
         fileName="constancia-set.pdf"
         fileSizeBytes={1024 * 500}
         mimeType="application/pdf"
-      />
+      />,
     );
 
     const link = screen.getByRole("link");
@@ -43,7 +43,7 @@ describe("DocumentAttachment", () => {
         fileSizeBytes={1024 * 1024}
         mimeType="image/png"
         showThumbnail={true}
-      />
+      />,
     );
 
     const img = screen.getByRole("img");

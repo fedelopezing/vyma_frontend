@@ -125,7 +125,9 @@ describe("payroll-value-format utilities", () => {
       // Horas devueltas como string "8.0000", "7.5000"
       expect(formatPayrollValue("8.0000", "HOURS")).toBe("08:00 hs");
       expect(formatPayrollValue("7.5000", "HOURS")).toBe("07:30 hs");
-      expect(formatPayrollValue("8.0000", undefined, "PYG", "LIMITE_HORAS_DIURNA")).toBe("08:00 hs");
+      expect(formatPayrollValue("8.0000", undefined, "PYG", "LIMITE_HORAS_DIURNA")).toBe(
+        "08:00 hs",
+      );
     });
   });
 });

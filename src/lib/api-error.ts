@@ -100,8 +100,7 @@ export function handleActionError(
 }
 
 export type ActionValidationResult<T> =
-  | { success: true; data: T }
-  | { success: false; errorResponse: ActionError };
+  { success: true; data: T } | { success: false; errorResponse: ActionError };
 
 /**
  * Valida la entrada de un Server Action contra un esquema Zod.

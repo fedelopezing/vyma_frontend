@@ -74,9 +74,7 @@ export function useLegalDocumentForm({
         referenceNumber: document.referenceNumber || "",
         issueDate: document.issueDate?.split("T")[0] || "",
         expiryDate:
-          document.expiryDate === "9999-12-31"
-            ? ""
-            : document.expiryDate?.split("T")[0] || "",
+          document.expiryDate === "9999-12-31" ? "" : document.expiryDate?.split("T")[0] || "",
         notes: document.notes || "",
       });
     } else {
@@ -131,9 +129,10 @@ export function useLegalDocumentForm({
         removeFile: removeExistingFile,
       });
 
-      const res = isEditing && document
-        ? await updateLegalDocument(document.id, formData)
-        : await createLegalDocument(formData);
+      const res =
+        isEditing && document
+          ? await updateLegalDocument(document.id, formData)
+          : await createLegalDocument(formData);
 
       if (res.success) {
         toast.success(

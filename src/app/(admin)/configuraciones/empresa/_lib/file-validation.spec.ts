@@ -1,9 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  validateAttachment,
-  ALLOWED_MIME_TYPES,
-  MAX_FILE_SIZE_BYTES,
-} from "./file-validation";
+import { validateAttachment, ALLOWED_MIME_TYPES, MAX_FILE_SIZE_BYTES } from "./file-validation";
 
 describe("file-validation", () => {
   it("permite null o undefined (archivo opcional)", () => {

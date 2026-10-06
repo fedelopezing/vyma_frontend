@@ -65,7 +65,7 @@ export const EntityDialog: React.FC<EntityDialogProps> = ({
         className={cn(
           "max-w-[95vw] p-0 overflow-hidden gap-0 rounded-xl border-border/80 shadow-lg",
           maxWidthMap[maxWidth],
-          className
+          className,
         )}
       >
         <DialogHeader className="p-6 pb-4 border-b border-border/40 text-left">
@@ -76,9 +76,7 @@ export const EntityDialog: React.FC<EntityDialogProps> = ({
               </div>
             )}
             <div>
-              <DialogTitle className="text-lg font-semibold tracking-tight">
-                {title}
-              </DialogTitle>
+              <DialogTitle className="text-lg font-semibold tracking-tight">{title}</DialogTitle>
               {description && (
                 <DialogDescription className="text-sm text-muted-foreground mt-0.5">
                   {description}
@@ -88,9 +86,7 @@ export const EntityDialog: React.FC<EntityDialogProps> = ({
           </div>
         </DialogHeader>
 
-        <div className="p-6 max-h-[78vh] overflow-y-auto">
-          {children}
-        </div>
+        <div className="p-6 max-h-[78vh] overflow-y-auto">{children}</div>
       </DialogContent>
     </Dialog>
   );

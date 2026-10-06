@@ -28,8 +28,11 @@ export const RucInput: React.FC<RucInputProps> = ({
   isLoading = false,
 }) => {
   const inputId = useId();
-  const { isValid, isSuggested, suggestedFormatted, errorMessage, applySuggested } =
-    useRucInput({ value, onChange, externalError: error });
+  const { isValid, isSuggested, suggestedFormatted, errorMessage, applySuggested } = useRucInput({
+    value,
+    onChange,
+    externalError: error,
+  });
 
   return (
     <div className="space-y-1.5">

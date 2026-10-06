@@ -13,12 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  EntityDialog,
-  PropertyList,
-  PropertyItem,
-  StatusBadge,
-} from "./shared";
+import { EntityDialog, PropertyList, PropertyItem, StatusBadge } from "./shared";
 import { useRepresentativeForm } from "../_hooks/use-representative-form";
 import type { LegalRepresentative } from "@/@core";
 import { formatDate } from "@/lib/utils";
@@ -65,8 +60,8 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
     activeMode === "view"
       ? "Expediente del Representante Legal"
       : activeMode === "edit"
-      ? "Editar Representante Legal"
-      : "Nuevo Representante Legal";
+        ? "Editar Representante Legal"
+        : "Nuevo Representante Legal";
 
   const dialogDescription =
     activeMode === "view"
@@ -121,10 +116,7 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
               value={representative.phone}
               copyable={Boolean(representative.phone)}
             />
-            <PropertyItem
-              label="Profesión / Ocupación"
-              value={representative.profession}
-            />
+            <PropertyItem label="Profesión / Ocupación" value={representative.profession} />
             <PropertyItem
               label="Inicio de Poder"
               value={formatDate(representative.powerStartDate)}
@@ -142,18 +134,10 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
           </PropertyList>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/40">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cerrar
             </Button>
-            <Button
-              type="button"
-              onClick={() => setMode("edit")}
-              className="gap-2"
-            >
+            <Button type="button" onClick={() => setMode("edit")} className="gap-2">
               <Edit2 className="w-4 h-4" />
               <span>Editar Representante</span>
             </Button>
@@ -171,11 +155,7 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
                 name="personType"
                 control={control}
                 render={({ field }) => (
-                  <Select
-                    onValueChange={field.onChange}
-                    value={field.value}
-                    disabled={isPending}
-                  >
+                  <Select onValueChange={field.onChange} value={field.value} disabled={isPending}>
                     <SelectTrigger id="personType" className="w-full">
                       <SelectValue placeholder="Seleccione personería" />
                     </SelectTrigger>
@@ -200,11 +180,7 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
                 name="documentType"
                 control={control}
                 render={({ field }) => (
-                  <Select
-                    onValueChange={field.onChange}
-                    value={field.value}
-                    disabled={isPending}
-                  >
+                  <Select onValueChange={field.onChange} value={field.value} disabled={isPending}>
                     <SelectTrigger id="documentType" className="w-full">
                       <SelectValue placeholder="Tipo Doc." />
                     </SelectTrigger>
@@ -299,9 +275,7 @@ export const RepresentativeDialog: React.FC<RepresentativeDialogProps> = ({
                 placeholder="carlos.benitez@empresa.com.py"
                 className={errors.email ? "border-destructive" : ""}
               />
-              {errors.email && (
-                <p className="text-xs text-destructive">{errors.email.message}</p>
-              )}
+              {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
             </div>
 
             {/* Teléfono */}

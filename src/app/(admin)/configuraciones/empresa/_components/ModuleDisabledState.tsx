@@ -20,12 +20,15 @@ export const ModuleDisabledState: React.FC<ModuleDisabledStateProps> = ({
           </div>
           <CardTitle className="text-xl font-bold">Módulo no habilitado</CardTitle>
           <CardDescription className="text-sm text-muted-foreground mt-1.5">
-            Su empresa no tiene activo el módulo de <strong className="text-foreground">{moduleName}</strong>.
+            Su empresa no tiene activo el módulo de{" "}
+            <strong className="text-foreground">{moduleName}</strong>.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-2">
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Para gestionar la ficha fiscal, registros patronales IPS/MTESS y vigencias salariales, solicite la activación de este módulo a su asesor comercial o al administrador del sistema.
+            Para gestionar la ficha fiscal, registros patronales IPS/MTESS y vigencias salariales,
+            solicite la activación de este módulo a su asesor comercial o al administrador del
+            sistema.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 border-t border-border/40">
             <Button variant="outline" asChild className="w-full sm:w-auto gap-2">

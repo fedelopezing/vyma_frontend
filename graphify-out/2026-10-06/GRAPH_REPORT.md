@@ -1,7 +1,7 @@
 # Graph Report - vyma_frontend  (2026-10-06)
 
 ## Corpus Check
-- 613 files · ~275,428 words
+- 613 files · ~275,693 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 73 file(s) not represented in the graph (top: .csv 51, .bak 12, (none) 4)
 

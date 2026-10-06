@@ -29,19 +29,13 @@ export const CreateEmployerRegistrationSchema = z
       .or(z.literal(""))
       .transform((val) => (val ? (val as IpsRiskCategory) : undefined)),
   })
-  .refine(
-    (data) => Boolean(data.ipsEmployerNumber || data.mtessReopNumber || data.riskCategory),
-    {
-      message: "Debe ingresar al menos un dato del registro patronal (IPS, MTESS o Categoría de Riesgo)",
-      path: ["ipsEmployerNumber"],
-    },
-  );
+  .refine((data) => Boolean(data.ipsEmployerNumber || data.mtessReopNumber || data.riskCategory), {
+    message:
+      "Debe ingresar al menos un dato del registro patronal (IPS, MTESS o Categoría de Riesgo)",
+    path: ["ipsEmployerNumber"],
+  });
 
 export const UpdateEmployerRegistrationSchema = CreateEmployerRegistrationSchema;
 
-export type CreateEmployerRegistrationFormData = z.infer<
-  typeof CreateEmployerRegistrationSchema
->;
-export type UpdateEmployerRegistrationFormData = z.infer<
-  typeof UpdateEmployerRegistrationSchema
->;
+export type CreateEmployerRegistrationFormData = z.infer<typeof CreateEmployerRegistrationSchema>;
+export type UpdateEmployerRegistrationFormData = z.infer<typeof UpdateEmployerRegistrationSchema>;

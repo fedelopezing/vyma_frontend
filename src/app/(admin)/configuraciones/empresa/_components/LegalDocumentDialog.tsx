@@ -14,11 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  EntityDialog,
-  PropertyList,
-  PropertyItem,
-} from "./shared";
+import { EntityDialog, PropertyList, PropertyItem } from "./shared";
 import { DocumentExpiryBadge } from "./DocumentExpiryBadge";
 import { DocumentAttachment } from "./DocumentAttachment";
 import { LegalDocumentFileField } from "./LegalDocumentFileField";
@@ -76,8 +72,8 @@ export const LegalDocumentDialog: React.FC<LegalDocumentDialogProps> = ({
     activeMode === "view"
       ? "Expediente del Documento Legal"
       : activeMode === "edit"
-      ? "Editar Documento Legal"
-      : "Registrar Documento Legal";
+        ? "Editar Documento Legal"
+        : "Registrar Documento Legal";
 
   const dialogDescription =
     activeMode === "view"
@@ -131,8 +127,8 @@ export const LegalDocumentDialog: React.FC<LegalDocumentDialogProps> = ({
                 document.isExpiryLocked
                   ? "Sin vencimiento"
                   : document.expiryDate
-                  ? formatDate(document.expiryDate)
-                  : "No definida"
+                    ? formatDate(document.expiryDate)
+                    : "No definida"
               }
               mono
             />
@@ -157,27 +153,15 @@ export const LegalDocumentDialog: React.FC<LegalDocumentDialogProps> = ({
               />
             )}
             {document.notes && (
-              <PropertyItem
-                label="Observaciones"
-                value={document.notes}
-                className="col-span-2"
-              />
+              <PropertyItem label="Observaciones" value={document.notes} className="col-span-2" />
             )}
           </PropertyList>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/40">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cerrar
             </Button>
-            <Button
-              type="button"
-              onClick={() => setMode("edit")}
-              className="gap-2"
-            >
+            <Button type="button" onClick={() => setMode("edit")} className="gap-2">
               <Edit2 className="w-4 h-4" />
               <span>Editar Documento</span>
             </Button>
@@ -205,7 +189,9 @@ export const LegalDocumentDialog: React.FC<LegalDocumentDialogProps> = ({
                   <SelectContent>
                     <SelectItem value="CEDULA_TRIBUTARIA">Cédula Tributaria (SET/DNIT)</SelectItem>
                     <SelectItem value="CONSTANCIA_SET">Constancia de RUC (SET/DNIT)</SelectItem>
-                    <SelectItem value="DECLARACION_RENTA_101">Declaración Jurada Renta (Formulario 101)</SelectItem>
+                    <SelectItem value="DECLARACION_RENTA_101">
+                      Declaración Jurada Renta (Formulario 101)
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               )}

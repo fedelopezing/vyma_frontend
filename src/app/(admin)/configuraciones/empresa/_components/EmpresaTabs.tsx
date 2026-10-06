@@ -11,13 +11,7 @@ import { LegalDocumentsTable } from "./LegalDocumentsTable";
 import { ExpiryAlertBanner } from "./ExpiryAlertBanner";
 import { getDocumentExpiryInfo } from "../_lib/document-expiry";
 import type { EmpresaModuleInitialData, EmpresaTab } from "../_types";
-import {
-  Building2,
-  Users,
-  ShieldCheck,
-  Sliders,
-  FileText,
-} from "lucide-react";
+import { Building2, Users, ShieldCheck, Sliders, FileText } from "lucide-react";
 
 interface EmpresaTabsProps {
   initialData: EmpresaModuleInitialData;
@@ -112,7 +106,10 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
             <LegalProfileCard initialProfile={initialData.legalProfile} />
           </TabsContent>
 
-          <TabsContent value="representantes" className="focus-visible:outline-none focus-visible:ring-0">
+          <TabsContent
+            value="representantes"
+            className="focus-visible:outline-none focus-visible:ring-0"
+          >
             <RepresentativesList initialRepresentatives={initialData.representatives} />
           </TabsContent>
 
@@ -120,11 +117,17 @@ export const EmpresaTabs: React.FC<EmpresaTabsProps> = ({ initialData }) => {
             <EmployerRegistrationCard initialRegistration={initialData.employerRegistration} />
           </TabsContent>
 
-          <TabsContent value="parametros" className="focus-visible:outline-none focus-visible:ring-0">
+          <TabsContent
+            value="parametros"
+            className="focus-visible:outline-none focus-visible:ring-0"
+          >
             <PayrollParametersTable initialParameters={initialData.payrollParameters} />
           </TabsContent>
 
-          <TabsContent value="documentos" className="focus-visible:outline-none focus-visible:ring-0">
+          <TabsContent
+            value="documentos"
+            className="focus-visible:outline-none focus-visible:ring-0"
+          >
             <LegalDocumentsTable initialDocuments={initialData.legalDocuments} />
           </TabsContent>
         </div>

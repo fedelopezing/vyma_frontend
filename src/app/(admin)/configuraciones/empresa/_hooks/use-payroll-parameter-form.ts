@@ -17,10 +17,7 @@ interface UsePayrollParameterFormProps {
   onClose?: () => void;
 }
 
-export function usePayrollParameterForm({
-  onSuccess,
-  onClose,
-}: UsePayrollParameterFormProps = {}) {
+export function usePayrollParameterForm({ onSuccess, onClose }: UsePayrollParameterFormProps = {}) {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<CreatePayrollParameterFormData>({
@@ -48,9 +45,7 @@ export function usePayrollParameterForm({
   const selectedValueType: ParameterValueType =
     rawValueType || getDefaultValueTypeForParameter(selectedParamType);
 
-  const handleParamTypeChange = (
-    newParamType: CreatePayrollParameterFormData["parameterType"],
-  ) => {
+  const handleParamTypeChange = (newParamType: CreatePayrollParameterFormData["parameterType"]) => {
     form.setValue("parameterType", newParamType);
     const nextValType = getDefaultValueTypeForParameter(newParamType);
     form.setValue("valueType", nextValType);
@@ -59,11 +54,7 @@ export function usePayrollParameterForm({
       form.setValue("value", 8);
     } else if (nextValType === "PERCENTAGE") {
       const defaultRate =
-        newParamType === "TASA_IPS_PATRONAL"
-          ? 16.5
-          : newParamType === "TASA_IPS_OBRERO"
-            ? 9
-            : 0;
+        newParamType === "TASA_IPS_PATRONAL" ? 16.5 : newParamType === "TASA_IPS_OBRERO" ? 9 : 0;
       form.setValue("value", defaultRate);
     } else {
       form.setValue("value", 0);

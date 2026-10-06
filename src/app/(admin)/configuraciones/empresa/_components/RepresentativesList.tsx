@@ -32,9 +32,8 @@ interface RepresentativesListProps {
 export const RepresentativesList: React.FC<RepresentativesListProps> = ({
   initialRepresentatives,
 }) => {
-  const [representatives, setRepresentatives] = useState<LegalRepresentative[]>(
-    initialRepresentatives,
-  );
+  const [representatives, setRepresentatives] =
+    useState<LegalRepresentative[]>(initialRepresentatives);
   const [prevInitialReps, setPrevInitialReps] = useState(initialRepresentatives);
 
   if (initialRepresentatives !== prevInitialReps) {

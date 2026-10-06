@@ -63,10 +63,7 @@ export const PayrollParameterDialog: React.FC<PayrollParameterDialogProps> = ({
         icon={<Sliders className="w-5 h-5" />}
         maxWidth="md"
       >
-        <PayrollParameterDetailView
-          parameter={parameter}
-          onClose={() => onOpenChange(false)}
-        />
+        <PayrollParameterDetailView parameter={parameter} onClose={() => onOpenChange(false)} />
       </EntityDialog>
     );
   }
@@ -101,7 +98,9 @@ export const PayrollParameterDialog: React.FC<PayrollParameterDialogProps> = ({
                 <SelectContent>
                   <SelectItem value="SMLV">Salario Mínimo Legal Vigente (SMLV)</SelectItem>
                   <SelectItem value="TASA_IPS_OBRERO">Tasa Aporte IPS Obrero (9%)</SelectItem>
-                  <SelectItem value="TASA_IPS_PATRONAL">Tasa Aporte IPS Patronal (16.5%)</SelectItem>
+                  <SelectItem value="TASA_IPS_PATRONAL">
+                    Tasa Aporte IPS Patronal (16.5%)
+                  </SelectItem>
                   <SelectItem value="LIMITE_HORAS_DIURNA">Límite Horas Diurna (8hs)</SelectItem>
                   <SelectItem value="LIMITE_HORAS_NOCTURNA">Límite Horas Nocturna (7hs)</SelectItem>
                   <SelectItem value="LIMITE_HORAS_MIXTA">Límite Horas Mixta (7.5hs)</SelectItem>

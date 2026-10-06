@@ -27,12 +27,7 @@ describe("LegalDocumentFileField", () => {
       type: "application/pdf",
     });
 
-    render(
-      <LegalDocumentFileField
-        {...defaultProps}
-        selectedFile={fakeFile}
-      />
-    );
+    render(<LegalDocumentFileField {...defaultProps} selectedFile={fakeFile} />);
 
     expect(screen.getByText("nuevo-documento.pdf")).toBeInTheDocument();
     expect(screen.getByText(/Nuevo adjunto/i)).toBeInTheDocument();
@@ -50,7 +45,7 @@ describe("LegalDocumentFileField", () => {
         existingFileName="existente.pdf"
         existingFileSize={1024 * 300}
         existingMimeType="application/pdf"
-      />
+      />,
     );
 
     expect(screen.getByText("existente.pdf")).toBeInTheDocument();
@@ -68,11 +63,11 @@ describe("LegalDocumentFileField", () => {
         existingFileUrl="https://cloudinary.com/existente.pdf"
         existingFileName="existente.pdf"
         removeExistingFile={true}
-      />
+      />,
     );
 
     expect(
-      screen.getByText(/El archivo adjunto se eliminará al guardar los cambios/i)
+      screen.getByText(/El archivo adjunto se eliminará al guardar los cambios/i),
     ).toBeInTheDocument();
 
     const undoBtn = screen.getByRole("button", { name: /Deshacer/i });
@@ -81,12 +76,7 @@ describe("LegalDocumentFileField", () => {
   });
 
   it("muestra mensaje de error inline", () => {
-    render(
-      <LegalDocumentFileField
-        {...defaultProps}
-        fileError="El archivo supera los 5 MB"
-      />
-    );
+    render(<LegalDocumentFileField {...defaultProps} fileError="El archivo supera los 5 MB" />);
 
     expect(screen.getByText("El archivo supera los 5 MB")).toBeInTheDocument();
   });

@@ -117,9 +117,7 @@ describe("Tenant Config Zod Schemas", () => {
       const result = CreateEmployerRegistrationSchema.safeParse(empty);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.errors[0]?.message).toContain(
-          "Debe ingresar al menos un dato",
-        );
+        expect(result.error.errors[0]?.message).toContain("Debe ingresar al menos un dato");
       }
     });
 

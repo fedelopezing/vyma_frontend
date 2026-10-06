@@ -28,12 +28,7 @@ interface LeafInputProps {
   hasError?: boolean;
 }
 
-const CurrencyInput: React.FC<LeafInputProps> = ({
-  value,
-  onChange,
-  disabled,
-  hasError,
-}) => {
+const CurrencyInput: React.FC<LeafInputProps> = ({ value, onChange, disabled, hasError }) => {
   return (
     <Input
       id="value"
@@ -51,15 +46,8 @@ const CurrencyInput: React.FC<LeafInputProps> = ({
   );
 };
 
-const PercentageInput: React.FC<LeafInputProps> = ({
-  value,
-  onChange,
-  disabled,
-  hasError,
-}) => {
-  const [localText, setLocalText] = useState(() =>
-    value > 0 ? formatPercentage(value) : "",
-  );
+const PercentageInput: React.FC<LeafInputProps> = ({ value, onChange, disabled, hasError }) => {
+  const [localText, setLocalText] = useState(() => (value > 0 ? formatPercentage(value) : ""));
 
   return (
     <div className="relative">
@@ -84,12 +72,7 @@ const PercentageInput: React.FC<LeafInputProps> = ({
   );
 };
 
-const DaysInput: React.FC<LeafInputProps> = ({
-  value,
-  onChange,
-  disabled,
-  hasError,
-}) => {
+const DaysInput: React.FC<LeafInputProps> = ({ value, onChange, disabled, hasError }) => {
   return (
     <div className="relative">
       <Input
@@ -112,12 +95,7 @@ const DaysInput: React.FC<LeafInputProps> = ({
   );
 };
 
-const HoursInput: React.FC<LeafInputProps> = ({
-  value,
-  onChange,
-  disabled,
-  hasError,
-}) => {
+const HoursInput: React.FC<LeafInputProps> = ({ value, onChange, disabled, hasError }) => {
   const timeStr = value > 0 ? decimalHoursToTimeString(value) : "08:00";
 
   return (
@@ -217,9 +195,7 @@ export const PayrollParameterValueField: React.FC<PayrollParameterValueFieldProp
           }
         }}
       />
-      {errors.value && (
-        <p className="text-xs text-destructive">{errors.value.message}</p>
-      )}
+      {errors.value && <p className="text-xs text-destructive">{errors.value.message}</p>}
     </div>
   );
 };

@@ -64,9 +64,10 @@ export function useRepresentativeForm({
 
   const onSubmit = (data: CreateLegalRepresentativeFormData) => {
     startTransition(async () => {
-      const result = isEditing && representative
-        ? await updateRepresentative(representative.id, data)
-        : await createRepresentative(data);
+      const result =
+        isEditing && representative
+          ? await updateRepresentative(representative.id, data)
+          : await createRepresentative(data);
 
       if (result.success) {
         toast.success(

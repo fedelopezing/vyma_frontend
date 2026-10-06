@@ -50,13 +50,11 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
       className={cn(
         "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full transition-colors",
         styles.badge,
-        className
+        className,
       )}
     >
       {icon}
-      {showDot && !icon && (
-        <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", styles.dot)} />
-      )}
+      {showDot && !icon && <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", styles.dot)} />}
       <span>{label}</span>
     </Badge>
   );

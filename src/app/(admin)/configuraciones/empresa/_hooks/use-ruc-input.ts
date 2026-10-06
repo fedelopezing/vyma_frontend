@@ -59,9 +59,7 @@ export function useRucInput({
 
   const cleanDigits = (value || "").trim().replace(/\D/g, "");
   const suggestedFormatted =
-    analysis.isSuggested && analysis.expectedDv
-      ? `${cleanDigits}-${analysis.expectedDv}`
-      : null;
+    analysis.isSuggested && analysis.expectedDv ? `${cleanDigits}-${analysis.expectedDv}` : null;
 
   const applySuggested = () => {
     if (suggestedFormatted) {

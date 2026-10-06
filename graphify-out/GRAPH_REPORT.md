@@ -1,7 +1,7 @@
 # Graph Report - vyma_frontend  (2026-10-06)
 
 ## Corpus Check
-- 613 files · ~275,693 words
+- 613 files · ~275,581 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 73 file(s) not represented in the graph (top: .csv 51, .bak 12, (none) 4)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `60df101c`
+- Built from commit: `3b8b3bff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

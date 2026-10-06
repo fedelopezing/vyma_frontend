@@ -29,10 +29,7 @@ import { PayrollParameterDialog } from "./PayrollParameterDialog";
 import { usePayrollTable } from "../_hooks/use-payroll-table";
 import { useDeleteAction } from "../_hooks/use-delete-action";
 import { deletePayrollParameter } from "../_actions";
-import {
-  PARAMETER_TYPE_LABELS,
-  formatPayrollParameterValue,
-} from "../_lib/payroll-formatters";
+import { PARAMETER_TYPE_LABELS, formatPayrollParameterValue } from "../_lib/payroll-formatters";
 import type { PaginatedPayrollParametersResponse, PayrollParameter } from "@/@core";
 import { formatDate } from "@/lib/utils";
 import { Sliders, Plus, Calendar, Filter, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -168,7 +165,12 @@ export const PayrollParametersTable: React.FC<PayrollParametersTableProps> = ({
             title="Sin vigencias registradas"
             description="No se encontraron parámetros con los filtros aplicados o aún no se han configurado los valores de cálculo salarial."
             action={
-              <Button onClick={() => setDialogOpen(true)} variant="outline" size="sm" className="gap-2">
+              <Button
+                onClick={() => setDialogOpen(true)}
+                variant="outline"
+                size="sm"
+                className="gap-2"
+              >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Registrar Parámetro</span>
               </Button>
@@ -211,7 +213,9 @@ export const PayrollParametersTable: React.FC<PayrollParametersTableProps> = ({
                       <TableCell className="text-xs">
                         <div className="flex items-center gap-2">
                           <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                          <span className="font-mono tabular-nums">{formatDate(param.effectiveDate)}</span>
+                          <span className="font-mono tabular-nums">
+                            {formatDate(param.effectiveDate)}
+                          </span>
                           <StatusBadge
                             status={isFuture ? "upcoming" : "active"}
                             label={isFuture ? "Futura" : "Activa"}

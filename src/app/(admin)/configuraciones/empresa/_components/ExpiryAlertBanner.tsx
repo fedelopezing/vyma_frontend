@@ -9,9 +9,7 @@ interface ExpiryAlertBannerProps {
   documents: LegalDocument[];
 }
 
-export const ExpiryAlertBanner: React.FC<ExpiryAlertBannerProps> = ({
-  documents,
-}) => {
+export const ExpiryAlertBanner: React.FC<ExpiryAlertBannerProps> = ({ documents }) => {
   const { expiredDocs, expiringDocs } = useMemo(() => {
     const expired: Array<{ doc: LegalDocument; label: string }> = [];
     const expiring: Array<{ doc: LegalDocument; label: string }> = [];
@@ -74,9 +72,7 @@ export const ExpiryAlertBanner: React.FC<ExpiryAlertBannerProps> = ({
         <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-amber-700 dark:text-amber-400">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <h5 className="font-semibold mb-1">
-              Documentos próximos a vencer (&lt; 30 días)
-            </h5>
+            <h5 className="font-semibold mb-1">Documentos próximos a vencer (&lt; 30 días)</h5>
             <ul className="list-disc list-inside space-y-0.5 text-xs">
               {expiringDocs.map(({ doc, label }) => (
                 <li key={doc.id}>

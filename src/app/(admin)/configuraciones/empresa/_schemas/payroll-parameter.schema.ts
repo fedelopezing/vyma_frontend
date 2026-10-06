@@ -72,8 +72,7 @@ export const CreatePayrollParameterSchema = z
 
     // Regla retrocompatible para tasas IPS por tipo de parámetro
     if (
-      (data.parameterType === "TASA_IPS_OBRERO" ||
-        data.parameterType === "TASA_IPS_PATRONAL") &&
+      (data.parameterType === "TASA_IPS_OBRERO" || data.parameterType === "TASA_IPS_PATRONAL") &&
       effectiveValueType !== "PERCENTAGE"
     ) {
       if (data.value < 0 || data.value > 100) {
@@ -86,6 +85,4 @@ export const CreatePayrollParameterSchema = z
     }
   });
 
-export type CreatePayrollParameterFormData = z.infer<
-  typeof CreatePayrollParameterSchema
->;
+export type CreatePayrollParameterFormData = z.infer<typeof CreatePayrollParameterSchema>;

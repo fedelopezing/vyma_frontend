@@ -19,9 +19,7 @@ export interface LegalProfileCardProps {
   initialProfile: LegalProfile | null;
 }
 
-export const LegalProfileCard: React.FC<LegalProfileCardProps> = ({
-  initialProfile,
-}) => {
+export const LegalProfileCard: React.FC<LegalProfileCardProps> = ({ initialProfile }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
 
@@ -105,7 +103,8 @@ export const LegalProfileCard: React.FC<LegalProfileCardProps> = ({
               </div>
               {initialProfile.tradeName && (
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  Nombre comercial: <span className="font-medium text-foreground">{initialProfile.tradeName}</span>
+                  Nombre comercial:{" "}
+                  <span className="font-medium text-foreground">{initialProfile.tradeName}</span>
                 </p>
               )}
             </div>
@@ -123,16 +122,8 @@ export const LegalProfileCard: React.FC<LegalProfileCardProps> = ({
               label="País de Residencia Fiscal"
               value={initialProfile.country ? `${initialProfile.country} · Paraguay` : "PY"}
             />
-            <PropertyItem
-              label="Cuenta Catastral"
-              value={initialProfile.cadastralAccount}
-              mono
-            />
-            <PropertyItem
-              label="N° de Padrón o Finca"
-              value={initialProfile.propertyNumber}
-              mono
-            />
+            <PropertyItem label="Cuenta Catastral" value={initialProfile.cadastralAccount} mono />
+            <PropertyItem label="N° de Padrón o Finca" value={initialProfile.propertyNumber} mono />
           </PropertyList>
         </div>
       </SectionCard>

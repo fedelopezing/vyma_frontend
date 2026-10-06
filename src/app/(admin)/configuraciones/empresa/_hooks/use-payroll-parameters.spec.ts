@@ -45,10 +45,9 @@ describe("usePayrollParameters hook", () => {
       limit: 10,
     };
 
-    const { result } = renderHook(
-      () => usePayrollParameters({ page: 1 }, initialData),
-      { wrapper },
-    );
+    const { result } = renderHook(() => usePayrollParameters({ page: 1 }, initialData), {
+      wrapper,
+    });
 
     expect(result.current.data).toEqual(initialData);
   });

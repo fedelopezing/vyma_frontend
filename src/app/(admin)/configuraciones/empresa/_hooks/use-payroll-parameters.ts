@@ -15,9 +15,9 @@ export function usePayrollParameters(
 ) {
   const hasFilters = Boolean(
     filters?.parameterType ||
-      filters?.dateFrom ||
-      filters?.dateTo ||
-      (filters?.page && filters.page > 1)
+    filters?.dateFrom ||
+    filters?.dateTo ||
+    (filters?.page && filters.page > 1),
   );
 
   return useQuery<PaginatedPayrollParametersResponse>({

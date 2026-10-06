@@ -20,10 +20,9 @@ export async function getEmployerRegistration(): Promise<
 > {
   try {
     const headers = await getAuthHeaders();
-    const res = await api.get<EmployerRegistration>(
-      "/tenant-config/employer-registrations",
-      { headers },
-    );
+    const res = await api.get<EmployerRegistration>("/tenant-config/employer-registrations", {
+      headers,
+    });
     return { success: true, data: res.data };
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {

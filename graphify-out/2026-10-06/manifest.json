@@ -1758,9 +1758,9 @@
     "semantic_hash": "882ec48c6586b622ed8a802094f77966"
   },
   "src/lib/utils.ts": {
-    "mtime": 1789837738.5654867,
-    "seen": 1790100519.1719975,
-    "ast_hash": "85156db86c69068051ecdc51570bcf31",
+    "mtime": 1791323517.8993936,
+    "seen": 1791323812.226656,
+    "ast_hash": "f3082a674de9f79f5727ae538c2fba1a",
     "semantic_hash": ""
   },
   "src/proxy.ts": {
@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/payroll-parameters.actions.ts": {
-    "mtime": 1791207991.4849184,
-    "seen": 1791312541.3081758,
-    "ast_hash": "d6f973108eeaa114b25fba6b073db1ae",
+    "mtime": 1791323669.425645,
+    "seen": 1791323812.226274,
+    "ast_hash": "f403fe6d8d17caea9b453bde931f2cbc",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/representatives.actions.ts": {
@@ -3528,9 +3528,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-formatters.ts": {
-    "mtime": 1791321968.6659615,
-    "seen": 1791322566.2887766,
-    "ast_hash": "0d591502b8ee56f8dc425898908d088e",
+    "mtime": 1791323601.7083926,
+    "seen": 1791323812.2263525,
+    "ast_hash": "b1c34af2a141aeab2183fe4ddc1ed702",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/error.tsx": {
@@ -3732,15 +3732,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.spec.ts": {
-    "mtime": 1791321998.3553421,
-    "seen": 1791322566.2887788,
-    "ast_hash": "4f79cc1067e6b5229ff6a5c834fe234f",
+    "mtime": 1791323690.8674495,
+    "seen": 1791323812.2263536,
+    "ast_hash": "b3fdc20a73ceba74c6a74308f2b724e4",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.ts": {
-    "mtime": 1791321952.2053275,
-    "seen": 1791322566.2887802,
-    "ast_hash": "86775432a4d997de6112a6ca8584106b",
+    "mtime": 1791323552.7859044,
+    "seen": 1791323812.2263546,
+    "ast_hash": "77d6615101cb8052538fd43defab2adb",
     "semantic_hash": ""
   },
   "docs/Backend/RFC-028-tenant-config.md": {

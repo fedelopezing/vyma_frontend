@@ -26,9 +26,7 @@ export function formatFileSize(bytes: number | null | undefined): string {
 
   const formatted = (bytes / Math.pow(k, i)).toFixed(1);
   // Si termina en .0, remover el decimal redundante (ej: 1.0 KB -> 1 KB) salvo que se prefiera uniforme
-  const cleanFormatted = formatted.endsWith(".0")
-    ? formatted.slice(0, -2)
-    : formatted;
+  const cleanFormatted = formatted.endsWith(".0") ? formatted.slice(0, -2) : formatted;
 
   return `${cleanFormatted} ${sizes[i]}`;
 }
@@ -39,11 +37,7 @@ export function formatFileSize(bytes: number | null | undefined): string {
 export function isImageMime(mime: string | null | undefined): boolean {
   if (!mime) return false;
   const normalized = mime.toLowerCase().trim();
-  return (
-    normalized === "image/jpeg" ||
-    normalized === "image/jpg" ||
-    normalized === "image/png"
-  );
+  return normalized === "image/jpeg" || normalized === "image/jpg" || normalized === "image/png";
 }
 
 /**

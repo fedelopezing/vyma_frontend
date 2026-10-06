@@ -19,13 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function EmpresaPage() {
-  const [
-    legalProfileRes,
-    employerRegRes,
-    repsRes,
-    docsRes,
-    payrollParamsRes,
-  ] = await Promise.all([
+  const [legalProfileRes, employerRegRes, repsRes, docsRes, payrollParamsRes] = await Promise.all([
     getLegalProfile(),
     getEmployerRegistration(),
     getRepresentatives(),
@@ -85,7 +79,8 @@ export default async function EmpresaPage() {
           Configuración de la Empresa
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Ficha fiscal, registro patronal MTESS/IPS, representantes autorizados, parámetros de nómina y comprobantes oficiales.
+          Ficha fiscal, registro patronal MTESS/IPS, representantes autorizados, parámetros de
+          nómina y comprobantes oficiales.
         </p>
       </div>
 

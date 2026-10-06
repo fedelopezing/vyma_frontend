@@ -15,15 +15,12 @@ const MODULE_PATH = "/configuraciones/empresa";
 /**
  * Obtiene la lista de Representantes Legales del Tenant.
  */
-export async function getRepresentatives(): Promise<
-  ActionResult<LegalRepresentative[]>
-> {
+export async function getRepresentatives(): Promise<ActionResult<LegalRepresentative[]>> {
   try {
     const headers = await getAuthHeaders();
-    const res = await api.get<LegalRepresentative[]>(
-      "/tenant-config/legal-representatives",
-      { headers },
-    );
+    const res = await api.get<LegalRepresentative[]>("/tenant-config/legal-representatives", {
+      headers,
+    });
     return { success: true, data: res.data };
   } catch (error) {
     return handleActionError(error, "Error al obtener representantes legales");
@@ -88,9 +85,7 @@ export async function updateRepresentative(
 /**
  * Elimina un Representante Legal por ID.
  */
-export async function deleteRepresentative(
-  id: string,
-): Promise<ActionResult<void>> {
+export async function deleteRepresentative(id: string): Promise<ActionResult<void>> {
   try {
     const headers = await getAuthHeaders();
     await api.delete(`/tenant-config/legal-representatives/${id}`, { headers });

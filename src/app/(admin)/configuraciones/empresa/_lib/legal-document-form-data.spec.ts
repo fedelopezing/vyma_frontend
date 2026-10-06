@@ -27,7 +27,7 @@ describe("legal-document-form-data", () => {
 
     const formData = buildLegalDocumentFormData(
       { documentType: "CONSTANCIA_SET" },
-      { file: fakeFile }
+      { file: fakeFile },
     );
 
     expect(formData.has("file")).toBe(true);
@@ -39,7 +39,7 @@ describe("legal-document-form-data", () => {
   it("agrega removeFile='true' si removeFile es true y no hay archivo nuevo", () => {
     const formData = buildLegalDocumentFormData(
       { referenceNumber: "REF-001" },
-      { removeFile: true }
+      { removeFile: true },
     );
 
     expect(formData.get("removeFile")).toBe("true");
@@ -53,7 +53,7 @@ describe("legal-document-form-data", () => {
 
     const formData = buildLegalDocumentFormData(
       { referenceNumber: "REF-002" },
-      { file: fakeFile, removeFile: true }
+      { file: fakeFile, removeFile: true },
     );
 
     expect(formData.has("file")).toBe(true);

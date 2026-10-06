@@ -2,13 +2,7 @@ import { z } from "zod";
 import type { Gender, MaritalStatus } from "@/@core";
 
 const GENDERS = ["M", "F", "NO_BINARIO"] as const;
-const MARITAL_STATUSES = [
-  "SOLTERO",
-  "CASADO",
-  "DIVORCIADO",
-  "VIUDO",
-  "UNION_DE_HECHO",
-] as const;
+const MARITAL_STATUSES = ["SOLTERO", "CASADO", "DIVORCIADO", "VIUDO", "UNION_DE_HECHO"] as const;
 
 /**
  * Esquema de validación para la creación de un Representante Legal (1-a-N).
@@ -168,9 +162,5 @@ export const UpdateLegalRepresentativeSchema = z
     },
   );
 
-export type CreateLegalRepresentativeFormData = z.infer<
-  typeof CreateLegalRepresentativeSchema
->;
-export type UpdateLegalRepresentativeFormData = z.infer<
-  typeof UpdateLegalRepresentativeSchema
->;
+export type CreateLegalRepresentativeFormData = z.infer<typeof CreateLegalRepresentativeSchema>;
+export type UpdateLegalRepresentativeFormData = z.infer<typeof UpdateLegalRepresentativeSchema>;

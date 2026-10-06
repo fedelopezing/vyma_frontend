@@ -15,12 +15,7 @@ export type CompanyType = "FISICA" | "JURIDICA";
 export type PersonType = "FISICA" | "JURIDICA";
 export type IdentityDocumentType = "CI" | "PASAPORTE";
 export type Gender = "M" | "F" | "NO_BINARIO";
-export type MaritalStatus =
-  | "SOLTERO"
-  | "CASADO"
-  | "DIVORCIADO"
-  | "VIUDO"
-  | "UNION_DE_HECHO";
+export type MaritalStatus = "SOLTERO" | "CASADO" | "DIVORCIADO" | "VIUDO" | "UNION_DE_HECHO";
 export type IpsRiskCategory = "MINIMO" | "BAJO" | "MEDIO" | "ALTO" | "MUY_ALTO";
 export type PayrollParameterType =
   | "SMLV"
@@ -31,16 +26,8 @@ export type PayrollParameterType =
   | "LIMITE_HORAS_MIXTA";
 export type ParameterValueType = "CURRENCY" | "PERCENTAGE" | "HOURS" | "DAYS";
 export type TipoValorParametro = ParameterValueType;
-export const PARAMETER_VALUE_TYPES = [
-  "CURRENCY",
-  "PERCENTAGE",
-  "HOURS",
-  "DAYS",
-] as const;
-export type LegalDocumentType =
-  | "CEDULA_TRIBUTARIA"
-  | "CONSTANCIA_SET"
-  | "DECLARACION_RENTA_101";
+export const PARAMETER_VALUE_TYPES = ["CURRENCY", "PERCENTAGE", "HOURS", "DAYS"] as const;
+export type LegalDocumentType = "CEDULA_TRIBUTARIA" | "CONSTANCIA_SET" | "DECLARACION_RENTA_101";
 
 // ─── Legal Profile (1-a-1) ───────────────────────────────────────────────────
 

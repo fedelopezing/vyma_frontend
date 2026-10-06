@@ -105,10 +105,7 @@ export function getDocumentExpiryInfo(
 /**
  * Determina si un documento está vencido a la fecha de referencia.
  */
-export function isDocumentExpired(
-  expiryDate: string,
-  options?: ExpiryCalculationOptions,
-): boolean {
+export function isDocumentExpired(expiryDate: string, options?: ExpiryCalculationOptions): boolean {
   return getDocumentExpiryInfo(expiryDate, options).status === "vencido";
 }
 

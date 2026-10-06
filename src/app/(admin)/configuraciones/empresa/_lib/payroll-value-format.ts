@@ -25,10 +25,7 @@ export function timeStringToDecimalHours(timeStr: string): number {
  * Ej: 8.5 -> "08:30", 8 -> "08:00", 7.25 -> "07:15"
  */
 export function decimalHoursToTimeString(decimalHours: number | string): string {
-  const num =
-    typeof decimalHours === "number"
-      ? decimalHours
-      : parseFloat(String(decimalHours));
+  const num = typeof decimalHours === "number" ? decimalHours : parseFloat(String(decimalHours));
 
   if (isNaN(num) || num < 0) {
     return "00:00";
@@ -102,8 +99,7 @@ export function formatPayrollValue(
   const num = isNaN(rawNum) ? 0 : rawNum;
 
   const effectiveType =
-    valueType ||
-    (parameterType ? getDefaultValueTypeForParameter(parameterType) : "CURRENCY");
+    valueType || (parameterType ? getDefaultValueTypeForParameter(parameterType) : "CURRENCY");
 
   switch (effectiveType) {
     case "CURRENCY": {

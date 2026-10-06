@@ -5,11 +5,7 @@ import {
   MAX_FILE_SIZE_BYTES,
 } from "../_lib/file-validation";
 
-const DOCUMENT_TYPES = [
-  "CEDULA_TRIBUTARIA",
-  "CONSTANCIA_SET",
-  "DECLARACION_RENTA_101",
-] as const;
+const DOCUMENT_TYPES = ["CEDULA_TRIBUTARIA", "CONSTANCIA_SET", "DECLARACION_RENTA_101"] as const;
 
 /**
  * Esquema de validación para el archivo adjunto de un documento legal.
@@ -26,21 +22,21 @@ export const LegalDocumentAttachmentSchema = z
       if (!file) return true;
       return file.size > 0;
     },
-    { message: "El archivo está vacío" }
+    { message: "El archivo está vacío" },
   )
   .refine(
     (file) => {
       if (!file) return true;
       return file.size <= MAX_FILE_SIZE_BYTES;
     },
-    { message: "El archivo supera los 5 MB" }
+    { message: "El archivo supera los 5 MB" },
   )
   .refine(
     (file) => {
       if (!file) return true;
       return ALLOWED_MIME_TYPES.includes(file.type as AllowedMimeType);
     },
-    { message: "Formato no permitido (solo PDF, JPG o PNG)" }
+    { message: "Formato no permitido (solo PDF, JPG o PNG)" },
   );
 
 /**
@@ -96,11 +92,7 @@ export const CreateLegalDocumentSchema = z
   .refine(
     (data) => {
       // Si ambas fechas existen y no es locked (9999-12-31), vencimiento no puede ser menor a expedición
-      if (
-        data.issueDate &&
-        data.expiryDate &&
-        data.expiryDate !== "9999-12-31"
-      ) {
+      if (data.issueDate && data.expiryDate && data.expiryDate !== "9999-12-31") {
         return data.expiryDate >= data.issueDate;
       }
       return true;
@@ -143,17 +135,11 @@ export const UpdateLegalDocumentSchema = z
       .optional()
       .or(z.literal(""))
       .transform((val) => (val ? val : undefined)),
-    removeFile: z
-      .union([z.boolean(), z.string().transform((v) => v === "true")])
-      .optional(),
+    removeFile: z.union([z.boolean(), z.string().transform((v) => v === "true")]).optional(),
   })
   .refine(
     (data) => {
-      if (
-        data.issueDate &&
-        data.expiryDate &&
-        data.expiryDate !== "9999-12-31"
-      ) {
+      if (data.issueDate && data.expiryDate && data.expiryDate !== "9999-12-31") {
         return data.expiryDate >= data.issueDate;
       }
       return true;
@@ -164,10 +150,5 @@ export const UpdateLegalDocumentSchema = z
     },
   );
 
-export type CreateLegalDocumentFormData = z.infer<
-  typeof CreateLegalDocumentSchema
->;
-export type UpdateLegalDocumentFormData = z.infer<
-  typeof UpdateLegalDocumentSchema
->;
-
+export type CreateLegalDocumentFormData = z.infer<typeof CreateLegalDocumentSchema>;
+export type UpdateLegalDocumentFormData = z.infer<typeof UpdateLegalDocumentSchema>;

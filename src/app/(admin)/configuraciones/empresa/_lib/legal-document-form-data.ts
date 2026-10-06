@@ -18,7 +18,7 @@ export interface BuildLegalDocumentFormDataOptions {
  */
 export function buildLegalDocumentFormData(
   data: Record<string, unknown>,
-  options?: BuildLegalDocumentFormDataOptions
+  options?: BuildLegalDocumentFormDataOptions,
 ): FormData {
   const cleanData: Record<string, unknown> = {};
 

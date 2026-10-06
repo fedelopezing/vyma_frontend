@@ -18,10 +18,7 @@ interface UseLegalProfileFormProps {
   onSuccess?: () => void;
 }
 
-export function useLegalProfileForm({
-  initialProfile,
-  onSuccess,
-}: UseLegalProfileFormProps) {
+export function useLegalProfileForm({ initialProfile, onSuccess }: UseLegalProfileFormProps) {
   const [isPending, startTransition] = useTransition();
   const isEditing = Boolean(initialProfile);
 
@@ -51,8 +48,7 @@ export function useLegalProfileForm({
 
   // Don't auto-lookup on mount if it's the already saved initialProfile taxId
   const shouldLookup = Boolean(
-    debouncedTaxId &&
-      (!initialProfile || debouncedTaxId !== initialProfile.taxId)
+    debouncedTaxId && (!initialProfile || debouncedTaxId !== initialProfile.taxId),
   );
 
   const {
@@ -87,24 +83,18 @@ export function useLegalProfileForm({
 
       form.setValue("country", "PY", { shouldValidate: true });
 
-      toast.success(
-        `Contribuyente encontrado: ${taxpayerData.businessName || taxpayerData.ruc}`
-      );
+      toast.success(`Contribuyente encontrado: ${taxpayerData.businessName || taxpayerData.ruc}`);
     } else if (taxpayerData.manualEntryRequired) {
       if (taxpayerData.ruc) {
         form.setValue("taxId", taxpayerData.ruc, { shouldValidate: false });
       }
-      toast.warning(
-        "Contribuyente no encontrado en el padrón. Completa los datos manualmente."
-      );
+      toast.warning("Contribuyente no encontrado en el padrón. Completa los datos manualmente.");
     }
   }, [taxpayerData, shouldLookup, form]);
 
   useEffect(() => {
     if (shouldLookup && isLookupError) {
-      toast.warning(
-        "No se pudo consultar el padrón tributario. Ingresa los datos manualmente."
-      );
+      toast.warning("No se pudo consultar el padrón tributario. Ingresa los datos manualmente.");
     }
   }, [isLookupError, shouldLookup]);
 
@@ -115,7 +105,7 @@ export function useLegalProfileForm({
         toast.success(
           isEditing
             ? "Perfil legal actualizado exitosamente"
-            : "Perfil legal registrado exitosamente"
+            : "Perfil legal registrado exitosamente",
         );
         onSuccess?.();
       } else {

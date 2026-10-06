@@ -19,12 +19,7 @@ describe("PayrollParameterDetailView", () => {
 
   it("renderiza correctamente los datos del parámetro en modo detalle", () => {
     const handleClose = vi.fn();
-    render(
-      <PayrollParameterDetailView
-        parameter={mockParameter}
-        onClose={handleClose}
-      />
-    );
+    render(<PayrollParameterDetailView parameter={mockParameter} onClose={handleClose} />);
 
     expect(screen.getAllByText("Salario Mínimo (SMLV)")).toHaveLength(2);
     expect(screen.getByText("3.044.000 PYG")).toBeInTheDocument();
@@ -45,12 +40,7 @@ describe("PayrollParameterDetailView", () => {
       createdAt: "2026-09-25T10:00:00.000Z",
     };
 
-    render(
-      <PayrollParameterDetailView
-        parameter={ipsParam}
-        onClose={vi.fn()}
-      />
-    );
+    render(<PayrollParameterDetailView parameter={ipsParam} onClose={vi.fn()} />);
 
     expect(screen.getAllByText("Aporte IPS Obrero")).toHaveLength(2);
     expect(screen.getByText("9%")).toBeInTheDocument();
@@ -70,12 +60,7 @@ describe("PayrollParameterDetailView", () => {
       createdAt: "2026-09-25T10:00:00.000Z",
     };
 
-    render(
-      <PayrollParameterDetailView
-        parameter={hoursParam}
-        onClose={vi.fn()}
-      />
-    );
+    render(<PayrollParameterDetailView parameter={hoursParam} onClose={vi.fn()} />);
 
     expect(screen.getAllByText("Límite Horas Diurna")).toHaveLength(2);
     expect(screen.getByText("08:00 hs")).toBeInTheDocument();

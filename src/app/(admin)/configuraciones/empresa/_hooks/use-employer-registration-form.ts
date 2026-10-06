@@ -39,7 +39,7 @@ export function useEmployerRegistrationForm({
         toast.success(
           isEditing
             ? "Registro patronal actualizado correctamente"
-            : "Registro patronal guardado correctamente"
+            : "Registro patronal guardado correctamente",
         );
         onSuccess?.();
       } else {

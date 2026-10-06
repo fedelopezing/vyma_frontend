@@ -23,8 +23,7 @@ export const PayrollParameterDetailView: React.FC<PayrollParameterDetailViewProp
 }) => {
   const isFuture = new Date(parameter.effectiveDate) > new Date();
   const effectiveType =
-    parameter.valueType ||
-    getDefaultValueTypeForParameter(parameter.parameterType);
+    parameter.valueType || getDefaultValueTypeForParameter(parameter.parameterType);
 
   const unitLabel =
     effectiveType === "CURRENCY"
@@ -67,21 +66,9 @@ export const PayrollParameterDetailView: React.FC<PayrollParameterDetailViewProp
           label="Tipo de Valor"
           value={VALUE_TYPE_LABELS[effectiveType] || effectiveType}
         />
-        <PropertyItem
-          label="Unidad / Moneda"
-          value={unitLabel}
-          mono
-        />
-        <PropertyItem
-          label="Inicio de Vigencia"
-          value={formatDate(parameter.effectiveDate)}
-          mono
-        />
-        <PropertyItem
-          label="Registrado el"
-          value={formatDate(parameter.createdAt)}
-          mono
-        />
+        <PropertyItem label="Unidad / Moneda" value={unitLabel} mono />
+        <PropertyItem label="Inicio de Vigencia" value={formatDate(parameter.effectiveDate)} mono />
+        <PropertyItem label="Registrado el" value={formatDate(parameter.createdAt)} mono />
         <PropertyItem
           label="Justificación / Norma"
           value={parameter.description || "Sin descripción"}

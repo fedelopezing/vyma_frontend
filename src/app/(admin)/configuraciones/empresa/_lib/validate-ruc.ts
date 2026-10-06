@@ -77,7 +77,8 @@ export function validateRuc(taxId: string): RucValidationResult {
   if (!/^\d{6,8}-\d$/.test(trimmed)) {
     return {
       isValid: false,
-      error: "Formato de RUC inválido. Debe tener entre 6 y 8 dígitos seguidos de guión y un dígito (ej: 80000013-7)",
+      error:
+        "Formato de RUC inválido. Debe tener entre 6 y 8 dígitos seguidos de guión y un dígito (ej: 80000013-7)",
     };
   }
 

@@ -18,13 +18,7 @@ export const DocumentExpiryBadge: React.FC<DocumentExpiryBadgeProps> = ({
   });
 
   if (info.isLocked) {
-    return (
-      <StatusBadge
-        status="neutral"
-        label="Sin vencimiento"
-        className={className}
-      />
-    );
+    return <StatusBadge status="neutral" label="Sin vencimiento" className={className} />;
   }
 
   if (info.status === "vencido") {
@@ -49,12 +43,5 @@ export const DocumentExpiryBadge: React.FC<DocumentExpiryBadgeProps> = ({
     );
   }
 
-  return (
-    <StatusBadge
-      status="active"
-      label="Vigente"
-      showDot
-      className={className}
-    />
-  );
+  return <StatusBadge status="active" label="Vigente" showDot className={className} />;
 };

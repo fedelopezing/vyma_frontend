@@ -50,12 +50,7 @@ export type {
 } from "@/@core";
 
 // 4. Tipos específicos de UI / Estado del Módulo
-export type EmpresaTab =
-  | "perfil"
-  | "representantes"
-  | "registro"
-  | "parametros"
-  | "documentos";
+export type EmpresaTab = "perfil" | "representantes" | "registro" | "parametros" | "documentos";
 
 export interface PayrollParameterFilters {
   parameterType?: import("@/@core").PayrollParameterType;

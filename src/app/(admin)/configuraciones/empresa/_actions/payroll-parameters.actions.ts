@@ -2,10 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { api, getAuthHeaders, handleActionError, validateActionInput } from "@/lib";
-import {
-  CreatePayrollParameterSchema,
-  type CreatePayrollParameterFormData,
-} from "../_schemas";
+import { CreatePayrollParameterSchema, type CreatePayrollParameterFormData } from "../_schemas";
 import type {
   ActionResult,
   PayrollParameter,
@@ -59,10 +56,10 @@ export async function getCurrentPayrollParameter(
 ): Promise<ActionResult<PayrollParameter>> {
   try {
     const headers = await getAuthHeaders();
-    const res = await api.get<PayrollParameter>(
-      "/tenant-config/payroll-parameters/current",
-      { headers, params: query },
-    );
+    const res = await api.get<PayrollParameter>("/tenant-config/payroll-parameters/current", {
+      headers,
+      params: query,
+    });
     const sanitized: PayrollParameter = {
       ...res.data,
       value: typeof res.data.value === "number" ? res.data.value : Number(res.data.value) || 0,
@@ -103,9 +100,7 @@ export async function createPayrollParameter(
 /**
  * Elimina una vigencia de parámetro por ID (soft-delete).
  */
-export async function deletePayrollParameter(
-  id: string,
-): Promise<ActionResult<void>> {
+export async function deletePayrollParameter(id: string): Promise<ActionResult<void>> {
   try {
     const headers = await getAuthHeaders();
     await api.delete(`/tenant-config/payroll-parameters/${id}`, { headers });

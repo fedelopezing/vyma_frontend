@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "src/lib/api-error.ts": {
-    "mtime": 1791207870.813999,
-    "seen": 1791208096.4090776,
-    "ast_hash": "b8c80966c5d3a235bb71bfe75261bc39",
+    "mtime": 1791324920.4425466,
+    "seen": 1791325158.7391095,
+    "ast_hash": "10b9cd9a8b92529888b7d741ac06c58b",
     "semantic_hash": ""
   },
   "src/lib/auth-headers.ts": {
@@ -1740,9 +1740,9 @@
     "semantic_hash": ""
   },
   "src/lib/index.ts": {
-    "mtime": 1791207885.8494258,
-    "seen": 1791208096.4090927,
-    "ast_hash": "22b29a62582f9a32efee94d7361a9ca1",
+    "mtime": 1791324920.481757,
+    "seen": 1791325158.739119,
+    "ast_hash": "2700e29139f4c1dd0eab023ccb1a0e61",
     "semantic_hash": ""
   },
   "src/lib/payment.ts": {
@@ -3156,9 +3156,9 @@
     "semantic_hash": ""
   },
   "src/lib/__tests__/utils.spec.ts": {
-    "mtime": 1791202758.5640464,
-    "seen": 1791203002.051852,
-    "ast_hash": "266b7087498d84321f02f2b06892c394",
+    "mtime": 1791324920.4329748,
+    "seen": 1791325158.7391074,
+    "ast_hash": "d4862f75e52ab7a31d85da486bbfb079",
     "semantic_hash": ""
   },
   "vitest.config.ts": {
@@ -3252,9 +3252,9 @@
     "semantic_hash": ""
   },
   "src/@core/types/tenant-config.types.ts": {
-    "mtime": 1791321905.004161,
-    "seen": 1791322566.2886033,
-    "ast_hash": "57df98ab123ac36b555dcb9f3dd3a891",
+    "mtime": 1791324917.7119565,
+    "seen": 1791325158.738343,
+    "ast_hash": "aa296712048572892b7a5cbe55fafacd",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/document-expiry.spec.ts": {
@@ -3264,9 +3264,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/document-expiry.ts": {
-    "mtime": 1791205996.1887085,
-    "seen": 1791206560.8820987,
-    "ast_hash": "76bdcebe48482fae66704aecac83176c",
+    "mtime": 1791324918.8635943,
+    "seen": 1791325158.7386234,
+    "ast_hash": "c2479355fa802904578986e41e81f0cc",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/validate-ruc.spec.ts": {
@@ -3276,15 +3276,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/validate-ruc.ts": {
-    "mtime": 1791205977.422718,
-    "seen": 1791206560.8821008,
-    "ast_hash": "f186388470c054455cbf0fa0541151ce",
+    "mtime": 1791324919.080982,
+    "seen": 1791325158.7386413,
+    "ast_hash": "d2a0ed258b87f8d96b06c478649d0571",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/employer-registration.schema.ts": {
-    "mtime": 1791206031.0250485,
-    "seen": 1791206560.8821015,
-    "ast_hash": "d9bd4c6291f3ae39333ddb639c952c61",
+    "mtime": 1791324919.1305003,
+    "seen": 1791325158.7386427,
+    "ast_hash": "767bea446fc2d910757eeb439144ef64",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/index.ts": {
@@ -3294,9 +3294,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/legal-document.schema.ts": {
-    "mtime": 1791222098.383514,
-    "seen": 1791222721.07148,
-    "ast_hash": "80af480dd873b1adfbc7f0aa3c2751cb",
+    "mtime": 1791324919.3230171,
+    "seen": 1791325158.738645,
+    "ast_hash": "9a6e187d15ec4863c2c9b8fba1dc79c8",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/legal-profile.schema.ts": {
@@ -3306,27 +3306,27 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/legal-representative.schema.ts": {
-    "mtime": 1791206019.645326,
-    "seen": 1791206560.8821054,
-    "ast_hash": "87f5e6fbc152bff02d664e6bedee8863",
+    "mtime": 1791324919.3991525,
+    "seen": 1791325158.7386477,
+    "ast_hash": "741d81b0991601fe6ed6c34e4721b4d4",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/payroll-parameter.schema.ts": {
-    "mtime": 1791322167.2160244,
-    "seen": 1791322566.2887917,
-    "ast_hash": "49e9062d7fd80449a82eeddb6eb68bcf",
+    "mtime": 1791324919.446917,
+    "seen": 1791325158.7386487,
+    "ast_hash": "dd856ec3fa0b990da865a44c6481a2bf",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_schemas/tenant-config.schemas.spec.ts": {
-    "mtime": 1791322185.0361805,
-    "seen": 1791322566.2887928,
-    "ast_hash": "479954c42132eef0d9bd76dfc2b7aa49",
+    "mtime": 1791324919.481297,
+    "seen": 1791325158.7386496,
+    "ast_hash": "bb871b5cc1e67320cfb977c736732c93",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_types/index.ts": {
-    "mtime": 1791321922.36464,
-    "seen": 1791322566.2887938,
-    "ast_hash": "d8c5272ae8634622568d7dba285d8a36",
+    "mtime": 1791324919.494395,
+    "seen": 1791325158.7386508,
+    "ast_hash": "73ae093bd97d6cb86bad10c02f1a21d3",
     "semantic_hash": ""
   },
   "docs/RFCs/RFC-029-admin-tenant-config.md": {
@@ -3342,9 +3342,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/employer-registration.actions.ts": {
-    "mtime": 1791207920.4556222,
-    "seen": 1791208096.4078712,
-    "ast_hash": "a5f6621890d31ab8f5fffe91353202cd",
+    "mtime": 1791324918.251951,
+    "seen": 1791325158.738496,
+    "ast_hash": "6f3f5a1269e2dc23b01382e3b30c68bc",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/index.ts": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/legal-documents.actions.ts": {
-    "mtime": 1791222205.4208145,
-    "seen": 1791222721.0713959,
-    "ast_hash": "5e7b5115976e0ee9f779ac28f8becae0",
+    "mtime": 1791324918.3133528,
+    "seen": 1791325158.738506,
+    "ast_hash": "eb18801c74bd3fc02d8c5243b4a120e7",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/legal-profile.actions.ts": {
@@ -3366,69 +3366,69 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/payroll-parameters.actions.ts": {
-    "mtime": 1791323669.425645,
-    "seen": 1791323812.226274,
-    "ast_hash": "f403fe6d8d17caea9b453bde931f2cbc",
+    "mtime": 1791324918.3816743,
+    "seen": 1791325158.7385142,
+    "ast_hash": "ea6b1c73022baa233f27d1f9889e4661",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_actions/representatives.actions.ts": {
-    "mtime": 1791207970.8824234,
-    "seen": 1791208096.407893,
-    "ast_hash": "f2815b0d1655f77bd4bead26191d0484",
+    "mtime": 1791324918.4026434,
+    "seen": 1791325158.7385159,
+    "ast_hash": "4b5beec8422777e8b0c5bc59ea92ede6",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/EmployerRegistrationForm.tsx": {
-    "mtime": 1791211216.3869276,
-    "seen": 1791211771.215927,
-    "ast_hash": "b1c52438ef38b4d728cd5302f4ed0db0",
+    "mtime": 1791324921.5666108,
+    "seen": 1791325158.7385247,
+    "ast_hash": "ba2968fb13f1f17ec1c331605580dc96",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/EmpresaTabs.tsx": {
-    "mtime": 1791211391.4491074,
-    "seen": 1791211771.215928,
-    "ast_hash": "ad9b2bf9f973b17adfd924eb4e57ba2c",
+    "mtime": 1791324921.6433423,
+    "seen": 1791325158.738526,
+    "ast_hash": "f066661ba9baab0b0d6d1523e114ba65",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/ExpiryAlertBanner.tsx": {
-    "mtime": 1791206832.26269,
-    "seen": 1791207166.2271473,
-    "ast_hash": "3602fc645b142acbecaf783280238ec0",
+    "mtime": 1791324921.6668694,
+    "seen": 1791325158.738528,
+    "ast_hash": "a077469b432774828961bfb3973afda7",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalDocumentDialog.tsx": {
-    "mtime": 1791312080.0463736,
-    "seen": 1791312541.3081994,
-    "ast_hash": "ca5f235146f98db5f2850e664d203390",
+    "mtime": 1791324921.6961653,
+    "seen": 1791325158.7385294,
+    "ast_hash": "ff8e7c60e7da0f77f455bc8cc7b40574",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalDocumentsTable.tsx": {
-    "mtime": 1791317562.1099465,
-    "seen": 1791317763.3683612,
-    "ast_hash": "a7ef95e2dbeadd687ccb64cf360d308d",
+    "mtime": 1791324921.785714,
+    "seen": 1791325158.7385337,
+    "ast_hash": "d821067659c3bcf873657ef8f0dfb3cb",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalProfileForm.tsx": {
-    "mtime": 1791312028.47884,
-    "seen": 1791312541.3082108,
-    "ast_hash": "a65a06e46a2c971f5fef2f703ea7c2e2",
+    "mtime": 1791324921.8450632,
+    "seen": 1791325158.7385361,
+    "ast_hash": "558613ebe88331446c0864e1c8abeda2",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/ModuleDisabledState.tsx": {
-    "mtime": 1791206852.5697272,
-    "seen": 1791207166.2271512,
-    "ast_hash": "93b3af8cabf456aecaa923bf0093696f",
+    "mtime": 1791324921.851062,
+    "seen": 1791325158.7385375,
+    "ast_hash": "c33fa2bdb6e73a9209d8fb5efbacf2f0",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDialog.tsx": {
-    "mtime": 1791322746.895673,
-    "seen": 1791322950.2831702,
-    "ast_hash": "b2154314e9b9eafc562e7428333d9166",
+    "mtime": 1791324922.1141305,
+    "seen": 1791325158.738542,
+    "ast_hash": "3f05d781c2a31b757ab92917234e5df8",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParametersTable.tsx": {
-    "mtime": 1791322312.066791,
-    "seen": 1791322566.288726,
-    "ast_hash": "df7cea902ee5c0a4e7007740eda7d5b9",
+    "mtime": 1791324922.1481676,
+    "seen": 1791325158.7385442,
+    "ast_hash": "5c7640bdd308960655ce43ed0191a52b",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RepresentativeDrawer.tsx": {
@@ -3438,9 +3438,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RepresentativesList.tsx": {
-    "mtime": 1791317532.7339888,
-    "seen": 1791317763.3683715,
-    "ast_hash": "cad253300eded8712f4ff954947530df",
+    "mtime": 1791324922.252864,
+    "seen": 1791325158.7385485,
+    "ast_hash": "d9d943ceadaf34c35a44fdc90a249d9c",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RucInput.spec.tsx": {
@@ -3450,9 +3450,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RucInput.tsx": {
-    "mtime": 1791311972.6233985,
-    "seen": 1791312541.3082285,
-    "ast_hash": "c501e29dbfd43a79639c69e03cd3d1a5",
+    "mtime": 1791324922.2758236,
+    "seen": 1791325158.7385561,
+    "ast_hash": "c9f1239039aa36357dfad83053c17e40",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/index.ts": {
@@ -3468,15 +3468,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-parameters.spec.ts": {
-    "mtime": 1791206936.8109787,
-    "seen": 1791207166.2271602,
-    "ast_hash": "0c9f293c6d7ee4347d8d24cc3735b213",
+    "mtime": 1791324918.6497238,
+    "seen": 1791325158.7385983,
+    "ast_hash": "7904d70efc566584cdcb43de603624d8",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-parameters.ts": {
-    "mtime": 1791312192.0629735,
-    "seen": 1791312541.308273,
-    "ast_hash": "7d04f60213c59ee090651f1f2f4237b1",
+    "mtime": 1791324918.7154949,
+    "seen": 1791325158.738601,
+    "ast_hash": "40e71b4087f19bdb3149466a03d17d1d",
     "semantic_hash": ""
   },
   "src/lib/__tests__/api-error.spec.ts": {
@@ -3486,15 +3486,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/DocumentExpiryBadge.tsx": {
-    "mtime": 1791211527.1081812,
-    "seen": 1791211771.2159238,
-    "ast_hash": "c65a2dbac365354ce87f53640e1877e3",
+    "mtime": 1791324921.5213575,
+    "seen": 1791325158.7385216,
+    "ast_hash": "992cdae54ee85c83150340333a5c85df",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-legal-document-form.ts": {
-    "mtime": 1791223525.2446985,
-    "seen": 1791312541.3082645,
-    "ast_hash": "b8a084ec1933b89ef199ec9009a7b0a5",
+    "mtime": 1791324918.5447068,
+    "seen": 1791325158.7385929,
+    "ast_hash": "3c7e9cac2c53a587338fa83dafc64231",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-legal-documents-table.ts": {
@@ -3504,21 +3504,21 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-table.ts": {
-    "mtime": 1791208357.8960445,
-    "seen": 1791208962.6635444,
-    "ast_hash": "3ba3a4c498b63ce5c68c20c2a6eef8a5",
+    "mtime": 1791324918.7510562,
+    "seen": 1791325158.7386053,
+    "ast_hash": "69e15be9bf94f52b589b54833aef3bcf",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-representative-form.ts": {
-    "mtime": 1791208296.518377,
-    "seen": 1791208962.6635466,
-    "ast_hash": "f091283be497192d1c848ae10479a359",
+    "mtime": 1791324918.7868,
+    "seen": 1791325158.7386093,
+    "ast_hash": "a70e94edf48052f5a74b4a6c36ff8b03",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-ruc-input.ts": {
-    "mtime": 1791208276.209804,
-    "seen": 1791208962.6635485,
-    "ast_hash": "ee08ce38f0d99d8c42926253e0317538",
+    "mtime": 1791324918.8054757,
+    "seen": 1791325158.7386124,
+    "ast_hash": "5a674489a2fbfcaa7d166003dbaa8f7e",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/document-formatters.ts": {
@@ -3546,27 +3546,27 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/page.tsx": {
-    "mtime": 1791317101.3694882,
-    "seen": 1791317160.9352307,
-    "ast_hash": "770b621c437d5cf5465eac529c0814d3",
+    "mtime": 1791324922.4928446,
+    "seen": 1791325158.7386553,
+    "ast_hash": "d3a590b7b0b06731954ee845f2d50365",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/EmployerRegistrationCard.tsx": {
-    "mtime": 1791211238.332138,
-    "seen": 1791211771.2159255,
-    "ast_hash": "10f7f0559288befd1453e4123cf506e4",
+    "mtime": 1791324921.541957,
+    "seen": 1791325158.7385235,
+    "ast_hash": "767cdac0e2bc852d8f0190160c2b2124",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalProfileCard.tsx": {
-    "mtime": 1791211188.592999,
-    "seen": 1791211771.2159324,
-    "ast_hash": "8b04c5154c442a1ab72788960f4b8faa",
+    "mtime": 1791324921.8006606,
+    "seen": 1791325158.738535,
+    "ast_hash": "3319a8914d1fab2c7ee933f3b2ae925c",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/RepresentativeDialog.tsx": {
-    "mtime": 1791312146.0006342,
-    "seen": 1791312541.3082192,
-    "ast_hash": "dda4d0d08e495d2fd9a5cb0ae00febd3",
+    "mtime": 1791324922.2273083,
+    "seen": 1791325158.738546,
+    "ast_hash": "8c9db04ab3ea0571f60570540e4031a4",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/ConfirmDeleteDialog.tsx": {
@@ -3576,39 +3576,39 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/EntityDialog.tsx": {
-    "mtime": 1791213390.4039702,
-    "seen": 1791213594.3600726,
-    "ast_hash": "8d60032c1a0bde260c674646e77d2d6b",
+    "mtime": 1791324922.2966037,
+    "seen": 1791325158.7385662,
+    "ast_hash": "dd05f9d4f06c29f7f48488853e2f416f",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/EntityEmptyState.tsx": {
-    "mtime": 1791211076.9660037,
-    "seen": 1791211771.2159479,
-    "ast_hash": "79bc92dacaf36eae29c992706572f002",
+    "mtime": 1791324922.31401,
+    "seen": 1791325158.7385674,
+    "ast_hash": "0d6c388fad969716d2b43870692d3968",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/PropertyList.tsx": {
-    "mtime": 1791211649.0072956,
-    "seen": 1791211771.2159488,
-    "ast_hash": "fe9919a08a34189b5fc5ab3d13943fc7",
+    "mtime": 1791324922.3339882,
+    "seen": 1791325158.7385693,
+    "ast_hash": "839e3ff00b0d05d429247e3e816fa1b0",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/RowActionsMenu.tsx": {
-    "mtime": 1791213381.3319905,
-    "seen": 1791213594.3600764,
-    "ast_hash": "8964a672bd73c29970744db01a6ce776",
+    "mtime": 1791324922.3547447,
+    "seen": 1791325158.7385702,
+    "ast_hash": "9fd31b063a2693fa69b518d62b05d09e",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/SectionCard.tsx": {
-    "mtime": 1791211049.599166,
-    "seen": 1791211771.215951,
-    "ast_hash": "349d54099ba9f189984605de5b64544c",
+    "mtime": 1791324922.3682578,
+    "seen": 1791325158.7385714,
+    "ast_hash": "0f2454f0e97cc5f821f7784057fb4b6c",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/StatusBadge.tsx": {
-    "mtime": 1791211069.698657,
-    "seen": 1791211771.2159517,
-    "ast_hash": "0c2c9e7744e13792baed845ace4d499b",
+    "mtime": 1791324922.3981893,
+    "seen": 1791325158.7385726,
+    "ast_hash": "47129050a445c4c1ea2b63382417ae3b",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/index.ts": {
@@ -3618,9 +3618,9 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/shared/shared-components.spec.tsx": {
-    "mtime": 1791211656.2364912,
-    "seen": 1791211771.2159534,
-    "ast_hash": "b1e09388ebae171bc42082283fedae43",
+    "mtime": 1791324922.3827214,
+    "seen": 1791325158.7385752,
+    "ast_hash": "d0a214ea251bbf33265834e16e7d5f7a",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-delete-action.spec.ts": {
@@ -3636,15 +3636,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-employer-registration-form.ts": {
-    "mtime": 1791211205.9041898,
-    "seen": 1791211771.215958,
-    "ast_hash": "6c62dfdb39feaadbf35f7bf3ced7c5d0",
+    "mtime": 1791324918.496073,
+    "seen": 1791325158.7385912,
+    "ast_hash": "675ec6eeec1905caed5e3430a75a20a9",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-legal-profile-form.ts": {
-    "mtime": 1791311997.7031195,
-    "seen": 1791312541.3082688,
-    "ast_hash": "5aec017fae9a2c04c156ea1369becbf1",
+    "mtime": 1791324918.5939167,
+    "seen": 1791325158.7385957,
+    "ast_hash": "e69a0c6ebb64f0bebc0f58cf05f9eacb",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/employer-formatters.ts": {
@@ -3654,27 +3654,27 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/DocumentAttachment.spec.tsx": {
-    "mtime": 1791222419.8233123,
-    "seen": 1791222721.071402,
-    "ast_hash": "847c4ac3a49946841812fdcb70512a38",
+    "mtime": 1791324921.4919255,
+    "seen": 1791325158.738518,
+    "ast_hash": "fe42d92c1d134c0102e6f07089da576a",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/DocumentAttachment.tsx": {
-    "mtime": 1791317650.1405728,
-    "seen": 1791317763.3683462,
-    "ast_hash": "73d62950e208a7d2fc8d044ea8ee4797",
+    "mtime": 1791324921.4986365,
+    "seen": 1791325158.73852,
+    "ast_hash": "2cec53edfa1be2b5c5278ea9126861ef",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalDocumentFileField.spec.tsx": {
-    "mtime": 1791222405.5610085,
-    "seen": 1791222721.071414,
-    "ast_hash": "96d86fcc1aad0b2f700d38afc54cbac6",
+    "mtime": 1791324921.7113788,
+    "seen": 1791325158.7385306,
+    "ast_hash": "b4e7a236a99c75274878fed122cf2808",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/LegalDocumentFileField.tsx": {
-    "mtime": 1791222966.3108034,
-    "seen": 1791312541.3082037,
-    "ast_hash": "d7f1fb1620ae948e4918b9675f38eec2",
+    "mtime": 1791324921.7543688,
+    "seen": 1791325158.738532,
+    "ast_hash": "5076fd65c887c8608f634632ae4494ee",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/file-format.spec.ts": {
@@ -3684,33 +3684,33 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/file-format.ts": {
-    "mtime": 1791222055.1329608,
-    "seen": 1791222721.071468,
-    "ast_hash": "1cbaf67e89707e5ec4dd203d9380644b",
+    "mtime": 1791324918.915136,
+    "seen": 1791325158.7386303,
+    "ast_hash": "6ad30044c75cc5c9370e7f100b8fa993",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/file-validation.spec.ts": {
-    "mtime": 1791222044.8004215,
-    "seen": 1791222721.071469,
-    "ast_hash": "8ec949d7dad83d0bf0a3533660dc87cb",
+    "mtime": 1791324918.9265532,
+    "seen": 1791325158.7386317,
+    "ast_hash": "a3d4b547d9a6c7dbb5d1010f12c3e2f8",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/file-validation.ts": {
-    "mtime": 1791222038.1190875,
-    "seen": 1791222721.07147,
-    "ast_hash": "a68c160ec68868e2357df06af4340581",
+    "mtime": 1791324918.9437294,
+    "seen": 1791325158.7386327,
+    "ast_hash": "c08a01bcac9c304f60a1e9051bff4ddc",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/legal-document-form-data.spec.ts": {
-    "mtime": 1791222082.9277058,
-    "seen": 1791222721.0714712,
-    "ast_hash": "765962f9a03e62d495d51e98410c3fcd",
+    "mtime": 1791324918.9537287,
+    "seen": 1791325158.7386336,
+    "ast_hash": "fff20cff5a6ed5d147f8a384376d14f5",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/legal-document-form-data.ts": {
-    "mtime": 1791222076.3761387,
-    "seen": 1791222721.0714722,
-    "ast_hash": "d662e1b3025d0c8bf0b9c68ad7fac0b5",
+    "mtime": 1791324918.965955,
+    "seen": 1791325158.7386348,
+    "ast_hash": "21d7964c8c8d780ccaaa4272b765eed9",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-taxpayer-lookup.ts": {
@@ -3732,15 +3732,15 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.spec.ts": {
-    "mtime": 1791323690.8674495,
-    "seen": 1791323812.2263536,
-    "ast_hash": "b3fdc20a73ceba74c6a74308f2b724e4",
+    "mtime": 1791324919.0033162,
+    "seen": 1791325158.7386372,
+    "ast_hash": "1d98e12d2223d8338d92b025935da262",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_lib/payroll-value-format.ts": {
-    "mtime": 1791323552.7859044,
-    "seen": 1791323812.2263546,
-    "ast_hash": "77d6615101cb8052538fd43defab2adb",
+    "mtime": 1791324919.0428581,
+    "seen": 1791325158.7386384,
+    "ast_hash": "814901476b3b7b101d00e06fa811f227",
     "semantic_hash": ""
   },
   "docs/Backend/RFC-028-tenant-config.md": {
@@ -3750,27 +3750,27 @@
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDetailView.tsx": {
-    "mtime": 1791322705.283897,
-    "seen": 1791322950.2831666,
-    "ast_hash": "eb99d39d4064c26184ac4cf105d6a49f",
+    "mtime": 1791324921.8652463,
+    "seen": 1791325158.7385395,
+    "ast_hash": "981ed82bb383e872e89047563e0914d2",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterDialog.spec.tsx": {
-    "mtime": 1791322869.8114684,
-    "seen": 1791322950.2831688,
-    "ast_hash": "9aabc75d2fbd2770281319aac4eeb1f5",
+    "mtime": 1791324922.0354154,
+    "seen": 1791325158.738541,
+    "ast_hash": "29a7a601b4d4ccf4a498f68e04eac817",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_components/PayrollParameterValueField.tsx": {
-    "mtime": 1791322778.7950108,
-    "seen": 1791322950.2831714,
-    "ast_hash": "eca999b78166605b15d304b270643cb8",
+    "mtime": 1791324922.174312,
+    "seen": 1791325158.738543,
+    "ast_hash": "cb08f6df686cebb0beb6e19b196e8cb5",
     "semantic_hash": ""
   },
   "src/app/(admin)/configuraciones/empresa/_hooks/use-payroll-parameter-form.ts": {
-    "mtime": 1791322672.33007,
-    "seen": 1791322950.2832031,
-    "ast_hash": "f65101b051295ff99c1b978278d7113b",
+    "mtime": 1791324918.6101832,
+    "seen": 1791325158.7385972,
+    "ast_hash": "e7941d0dfd24ee467cdd5a15e5f98e47",
     "semantic_hash": ""
   }
 }

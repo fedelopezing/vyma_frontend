@@ -68,11 +68,7 @@ export const LegalProfileForm: React.FC<LegalProfileFormProps> = ({
             name="companyType"
             control={control}
             render={({ field }) => (
-              <Select
-                onValueChange={field.onChange}
-                value={field.value}
-                disabled={isPending}
-              >
+              <Select onValueChange={field.onChange} value={field.value} disabled={isPending}>
                 <SelectTrigger id="companyType" className="w-full">
                   <SelectValue placeholder="Seleccione el tipo de personería" />
                 </SelectTrigger>
@@ -133,9 +129,7 @@ export const LegalProfileForm: React.FC<LegalProfileFormProps> = ({
             placeholder="PY"
             maxLength={3}
           />
-          {errors.country && (
-            <p className="text-xs text-destructive">{errors.country.message}</p>
-          )}
+          {errors.country && <p className="text-xs text-destructive">{errors.country.message}</p>}
         </div>
 
         {/* Cuenta Catastral */}
@@ -167,12 +161,7 @@ export const LegalProfileForm: React.FC<LegalProfileFormProps> = ({
 
       <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/40">
         {onCancel && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={isPending}
-          >
+          <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
             Cancelar
           </Button>
         )}

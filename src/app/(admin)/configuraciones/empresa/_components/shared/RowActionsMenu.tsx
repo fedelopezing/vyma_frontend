@@ -53,7 +53,7 @@ export const RowActionsMenu: React.FC<RowActionsMenuProps> = ({
           aria-label={ariaLabel}
           className={cn(
             "h-8 w-8 p-0 text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors",
-            className
+            className,
           )}
         >
           <MoreHorizontal className="h-4 w-4" />
@@ -61,19 +61,13 @@ export const RowActionsMenu: React.FC<RowActionsMenuProps> = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
         {onView && (
-          <DropdownMenuItem
-            onSelect={() => handleAction(onView)}
-            className="gap-2 cursor-pointer"
-          >
+          <DropdownMenuItem onSelect={() => handleAction(onView)} className="gap-2 cursor-pointer">
             <Eye className="h-4 w-4 text-muted-foreground" />
             <span>{viewLabel}</span>
           </DropdownMenuItem>
         )}
         {onEdit && (
-          <DropdownMenuItem
-            onSelect={() => handleAction(onEdit)}
-            className="gap-2 cursor-pointer"
-          >
+          <DropdownMenuItem onSelect={() => handleAction(onEdit)} className="gap-2 cursor-pointer">
             <Edit2 className="h-4 w-4 text-muted-foreground" />
             <span>{editLabel}</span>
           </DropdownMenuItem>

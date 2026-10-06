@@ -11,12 +11,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  SectionCard,
-  EntityEmptyState,
-  RowActionsMenu,
-  ConfirmDeleteDialog,
-} from "./shared";
+import { SectionCard, EntityEmptyState, RowActionsMenu, ConfirmDeleteDialog } from "./shared";
 import { LegalDocumentDialog } from "./LegalDocumentDialog";
 import { DocumentExpiryBadge } from "./DocumentExpiryBadge";
 import { DocumentAttachment } from "./DocumentAttachment";
@@ -32,9 +27,7 @@ interface LegalDocumentsTableProps {
   initialDocuments: LegalDocument[];
 }
 
-export const LegalDocumentsTable: React.FC<LegalDocumentsTableProps> = ({
-  initialDocuments,
-}) => {
+export const LegalDocumentsTable: React.FC<LegalDocumentsTableProps> = ({ initialDocuments }) => {
   const [documents, setDocuments] = useState<LegalDocument[]>(initialDocuments);
   const [prevInitialDocs, setPrevInitialDocs] = useState(initialDocuments);
 
@@ -160,8 +153,8 @@ export const LegalDocumentsTable: React.FC<LegalDocumentsTableProps> = ({
                       {doc.isExpiryLocked
                         ? "Sin vencimiento"
                         : doc.expiryDate
-                        ? formatDate(doc.expiryDate)
-                        : "—"}
+                          ? formatDate(doc.expiryDate)
+                          : "—"}
                     </TableCell>
                     <TableCell>
                       <DocumentExpiryBadge document={doc} />
@@ -195,11 +188,7 @@ export const LegalDocumentsTable: React.FC<LegalDocumentsTableProps> = ({
                           doc.fileUrl ? (
                             <DropdownMenuItem
                               onSelect={() =>
-                                window.open(
-                                  doc.fileUrl!,
-                                  "_blank",
-                                  "noopener,noreferrer",
-                                )
+                                window.open(doc.fileUrl!, "_blank", "noopener,noreferrer")
                               }
                               className="gap-2 cursor-pointer"
                             >

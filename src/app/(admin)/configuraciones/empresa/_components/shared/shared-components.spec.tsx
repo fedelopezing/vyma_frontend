@@ -25,7 +25,7 @@ describe("Shared Empresa Components", () => {
         <PropertyList columns={2}>
           <PropertyItem label="RUC" value="80012345-6" mono copyable />
           <PropertyItem label="País" value="PY" />
-        </PropertyList>
+        </PropertyList>,
       );
 
       expect(screen.getByText("RUC")).toBeDefined();
@@ -48,7 +48,7 @@ describe("Shared Empresa Components", () => {
           title="Sin datos"
           description="Agregue un registro para comenzar"
           action={<button>Crear</button>}
-        />
+        />,
       );
 
       expect(screen.getByText("Sin datos")).toBeDefined();

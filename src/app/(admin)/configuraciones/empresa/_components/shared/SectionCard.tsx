@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export interface SectionCardProps {
@@ -38,9 +32,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
               {icon}
             </div>
             <div>
-              <CardTitle className="text-lg font-semibold tracking-tight">
-                {title}
-              </CardTitle>
+              <CardTitle className="text-lg font-semibold tracking-tight">{title}</CardTitle>
               <CardDescription className="text-sm text-muted-foreground mt-0.5">
                 {description}
               </CardDescription>

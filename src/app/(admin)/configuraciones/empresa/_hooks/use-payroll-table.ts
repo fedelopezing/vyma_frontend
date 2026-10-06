@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type {
-  PaginatedPayrollParametersResponse,
-  PayrollParameterType,
-} from "@/@core";
+import type { PaginatedPayrollParametersResponse, PayrollParameterType } from "@/@core";
 import { usePayrollParameters } from "./use-payroll-parameters";
 
 interface UsePayrollTableProps {
@@ -21,9 +18,7 @@ export function usePayrollTable({ initialParameters }: UsePayrollTableProps) {
   const filters = {
     page,
     limit: 10,
-    ...(selectedType !== "ALL"
-      ? { parameterType: selectedType as PayrollParameterType }
-      : {}),
+    ...(selectedType !== "ALL" ? { parameterType: selectedType as PayrollParameterType } : {}),
     ...(dateFrom ? { dateFrom } : {}),
     ...(dateTo ? { dateTo } : {}),
   };

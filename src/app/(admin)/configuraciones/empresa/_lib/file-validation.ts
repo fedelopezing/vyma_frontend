@@ -8,11 +8,7 @@
  * - Tamaño mínimo: > 0 bytes (no se permiten archivos vacíos)
  */
 
-export const ALLOWED_MIME_TYPES = [
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-] as const;
+export const ALLOWED_MIME_TYPES = ["application/pdf", "image/jpeg", "image/png"] as const;
 
 export type AllowedMimeType = (typeof ALLOWED_MIME_TYPES)[number];
 
@@ -32,9 +28,7 @@ export interface MinimalFileLike {
  * Valida un archivo adjunto contra las restricciones de formato y tamaño.
  * Si file es null o undefined, se considera válido (el archivo es opcional).
  */
-export function validateAttachment(
-  file?: MinimalFileLike | null
-): FileValidationResult {
+export function validateAttachment(file?: MinimalFileLike | null): FileValidationResult {
   if (!file) {
     return { isValid: true };
   }
@@ -53,9 +47,7 @@ export function validateAttachment(
     };
   }
 
-  const isAllowedMime = ALLOWED_MIME_TYPES.includes(
-    file.type as AllowedMimeType
-  );
+  const isAllowedMime = ALLOWED_MIME_TYPES.includes(file.type as AllowedMimeType);
 
   if (!isAllowedMime) {
     return {
