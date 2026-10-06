@@ -30,7 +30,7 @@ jobs:
       - name: Analizar código (ESLint)
         run: npm run lint
 
-      - name: Ejecutar pruebas unitarias (Jest)
+      - name: Ejecutar pruebas unitarias (Vitest)
         run: npm run test:cov
 
       - name: Compilar proyecto (Build)
